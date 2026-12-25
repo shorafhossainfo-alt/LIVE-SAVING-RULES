@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life Saving Rules — 4 Languages</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#102a56;font-family:system-ui,-apple-system,sans-serif}
+header{background:linear-gradient(135deg,#0b3d91,#1c5cff);color:#fff;padding:22px 16px 16px;text-align:center;border-radius:0 0 22px 22px;box-shadow:0 4px 16px rgba(11,61,145,.2)}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;opacity:.92;font-size:14px}
+.langs{display:flex;gap:6px;justify-content:center;margin:14px 0 0;flex-wrap:wrap}
+.langs button{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:13px}
+.langs button.on{background:#fff;color:#0b3d91}
+.progressBarWrap{max-width:480px;margin:12px auto 0;padding:0 12px}
+.progressCard{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:13px}
+.progressTop{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.barFill{height:100%;background:linear-gradient(90deg,#1c5cff,#00b894);transition:width .3s ease}
+.tabs{display:flex;gap:8px;padding:12px;max-width:480px;margin:0 auto}
+.tabs button{flex:1;padding:11px 6px;border:0;border-radius:12px;background:#fff;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:13px;color:#102a56}
+.tabs button.on{background:#1c5cff;color:#fff}
+main{max-width:480px;margin:0 auto;padding:0 12px 36px}
+.search{width:100%;padding:12px 14px;border:1px solid #d5dded;border-radius:12px;font-size:16px;margin:4px 0 12px;background:#fff}
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:12px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.07);text-align:left;width:100%;border:2px solid transparent}
+.row.done{border-color:#00b894;background:#f4fffb}
+.row .icon{flex:none;line-height:0}
+.row .icon svg{width:76px;height:76px}
+.row .info{flex:1;min-width:0}
+.row .num{font-size:12px;color:#888;font-weight:700}
+.row .name{font-size:17px;font-weight:800;line-height:1.3}
+.row .hint{font-size:12px;color:#1c5cff;margin-top:4px;font-weight:600}
+.row .badge{background:#eef2ff;color:#1c5cff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.row.done .badge{background:#00b894;color:#fff}
+.detail{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.detail .icon{display:block;text-align:center;margin:6px auto 12px;line-height:0}
+.detail .icon svg{width:140px;height:140px}
+.detail h2{text-align:center;font-size:24px;margin:0 0 14px}
+.box{border-radius:14px;padding:14px;margin:10px 0}
+.box.green{background:#e8f8ec;border:1px solid #b8e6c3}
+.box.red{background:#fdecec;border:1px solid #f5b5b5}
+.box.blue{background:#eaf2ff;border:1px solid #a8c6ff}
+.box.yellow{background:#fff8e1;border:1px solid #ffd95e}
+.box.orange{background:#fff1e6;border:1px solid #ffb27a}
+.box h3{margin:0 0 6px;font-size:16px}
+.box p{margin:0;font-size:15px;line-height:1.6}
+.checkPanel{background:#f0f6ff;border:2px dashed #1c5cff;border-radius:16px;padding:14px;margin-top:14px;text-align:center}
+.checkPanel h3{margin:0 0 6px;font-size:16px;color:#0b3d91}
+.checkPanel .sub{font-size:12px;color:#475569;margin-bottom:10px}
+.ticks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.tickBtn{padding:10px 0;border:2px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:800;font-size:14px;color:#475569;cursor:pointer;transition:.15s}
+.tickBtn.checked{background:#00b894;border-color:#00b894;color:#fff;box-shadow:0 2px 6px rgba(0,184,148,.35)}
+.adviceBtn{display:block;width:100%;padding:12px;border:2px solid #1c5cff;border-radius:12px;background:#fff;color:#1c5cff;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+.adviceBox{display:none;background:#fff8e1;border:1px solid #ffd95e;border-radius:14px;padding:14px;margin-top:12px}
+.adviceBox.open{display:block}
+.adviceBox p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.adviceBox b{color:#b26a00}
+.back{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:#1c5cff;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}
+
+.lockBanner{background:#fff8e1;border:1.5px solid #f59e0b;border-radius:14px;padding:12px 14px;margin-bottom:12px;text-align:start;font-size:13px;color:#78350f}
+.lockBannerTop{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:6px;color:#92400e}
+.reqList{background:#fff;border-radius:10px;padding:8px 12px;border:1px solid #fde68a;margin-top:6px}
+.reqItem{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px;font-weight:700;border-bottom:1px solid #fef3c7}
+.reqItem:last-child{border-bottom:0}
+.reqOk{color:#00a37a}
+.reqWait{color:#d97706}
+
+.certWrap{position:relative;background:linear-gradient(145deg,#ffffff,#f0f5ff);border:3px solid #0b3d91;border-radius:20px;padding:8px;box-shadow:0 12px 32px rgba(11,61,145,.18)}
+.certInner{border:2px dashed #1c5cff;border-radius:14px;padding:20px 15px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at top right,rgba(28,92,255,.07),transparent 55%),radial-gradient(circle at bottom left,rgba(0,184,148,.08),transparent 55%)}
+.certRibbon{display:inline-block;background:linear-gradient(135deg,#0b3d91,#1c5cff);color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 14px;border-radius:999px;text-transform:uppercase;margin-bottom:8px}
+.certInner h2{margin:6px 0;font-size:22px;color:#0b3d91}
+.certPledge{font-size:13px;line-height:1.6;color:#334155;margin:8px 0 12px}
+.certNameBox{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border-radius:12px;border-bottom:2px solid #cbd5e1;background:rgba(255,255,255,.75);margin:6px 0 12px;min-width:74%}
+.certNameBox.locked{border:1.5px dashed #f59e0b;background:#fffbeb;color:#92400e}
+.certNameDisplay{font-size:22px;font-weight:900;color:#0b3d91}
+.certNameBox.locked .certNameDisplay{color:#92400e;font-size:17px}
+.certNameInput{width:92%;padding:10px;text-align:center;font-size:17px;font-weight:700;border:1.5px solid #93c5fd;border-radius:10px;background:#fff;color:#0b3d91;margin-bottom:8px}
+.stickers{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px 0}
+.sticker{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.sticker.s1{background:linear-gradient(135deg,#00b894,#00896b)}
+.sticker.s2{background:linear-gradient(135deg,#1c5cff,#0b3d91)}
+.sticker.s3{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.certMeta{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid #dbeafe;border-radius:12px;padding:10px;margin:12px 0;font-size:12px}
+.certMeta div b{display:block;color:#0b3d91;font-size:13px;margin-top:2px}
+.durationBadge{background:#e8f8ec;border:1.5px solid #00b894;color:#065f46;font-weight:800;font-size:14px;padding:10px;border-radius:12px;margin:10px 0}
+.durationBadge.locked{background:#f1f5f9;border-color:#cbd5e1;color:#475569}
+.sealRow{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}
+.digitalSeal{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#f59e0b);display:flex;align-items:center;justify-content:center;text-align:center;color:#78350f;font-weight:900;font-size:10px;line-height:1.2;border:3px double #fff;box-shadow:0 4px 12px rgba(245,158,11,.4)}
+.printBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:0;border-radius:12px;background:#0b3d91;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+.printBtn.locked{background:#64748b;cursor:not-allowed;opacity:.92}
+.lockMsg{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12px;font-weight:700;display:none}
+.lockMsg.show{display:block}
+.certRef{font-size:11px;color:#64748b;margin-top:10px;line-height:1.4}
+@media print{
+  header,.progressBarWrap,.tabs,.printBtn,.certNameInput,.lockBanner,.lockMsg{display:none!important}
+  body{background:#fff}
+  main{max-width:100%;padding:0}
+  .certWrap{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="appTitle">লাইফ সেভিং রুলস</h1>
+  <p id="appSub">নিরাপদে কাজ করি, নিরাপদে বাড়ি ফিরি</p>
+  <div class="langs" id="langs"></div>
+</header>
+<div class="progressBarWrap">
+  <div class="progressCard">
+    <div class="progressTop">
+      <span id="progLabel"></span>
+      <span id="daysLabel"></span>
+    </div>
+    <div class="bar"><div class="barFill" id="barFill" style="width:0%"></div></div>
+  </div>
+</div>
+<div class="tabs">
+  <button id="tabRules" class="on">Life Saving Rules</button>
+  <button id="tabPPE">PPE</button>
+  <button id="tabCert">Certificate</button>
+</div>
+<main><div id="view"></div></main>
+<script>
+const LANGS=[
+  {code:0,label:'বাংলা',locale:'bn-BD',htmlLang:'bn'},
+  {code:1,label:'English',locale:'en-GB',htmlLang:'en'},
+  {code:2,label:'हिन्दी',locale:'hi-IN',htmlLang:'hi'},
+  {code:3,label:'اردو',locale:'ur-PK',htmlLang:'ur'}
+];
+const UI=[
+ {
+  title:'লাইফ সেভিং রুলস',sub:'নিরাপদে কাজ করি, নিরাপদে বাড়ি ফিরি',rules:'লাইফ সেভিং রুলস',ppe:'PPE',cert:'সার্টিফিকেট',
+  search:'খুঁজুন...',tap:'পড়তে ও টিক মার্ক দিতে ট্যাপ করুন →',benefit:'✅ উপকার',danger:'⚠️ অপকার / বিপদ',
+  do:'✅ করণীয়',dont:'❌ করবেন না',check:'📋 কাজের আগে চেকলিস্ট',adviceBtn:'💡 পরামর্শ দেখুন',
+  adviceTitle:'💡 এই কাজের বিশেষ পরামর্শ',back:'← ফিরে যান',name:'আপনার নাম লিখুন',
+  pledge:'আমি সকল লাইফ সেভিং রুল ও PPE নিয়ম পড়ে ১০ বার করে চর্চা ও মেনে চলার অঙ্গীকার করছি।',
+  ref:'তথ্যসূত্র: IOGP লাইফ সেভিং রুলস। এটি ব্যক্তিগত অঙ্গীকার, কোনো অফিসিয়াল যাচাইকৃত সনদ নয়।',
+  certTitle:'আধুনিক অঙ্গীকার সার্টিফিকেট',
+  checkTitle:'✅ ১০ বার পড়ার টিক মার্ক (এই আইটেম)',checkSub:'প্রতিটি বিষয় মনোযোগ দিয়ে পড়ে একটি করে টিক মার্ক দিন।',
+  progText:'মোট সম্পন্ন',dayText:'দিন চলছে',completed:'সম্পন্ন',
+  previewLockTitle:'🔒 প্রিভিউ মোড — নাম এডিট ও PDF লকড',
+  previewLockSub:'আপনি ডিজিটাল স্টিকারসহ সার্টিফিকেট দেখতে পাচ্ছেন, কিন্তু ২৩০টি টিক মার্ক ও ন্যূনতম ৩০ দিন শেষ না হওয়া পর্যন্ত নাম বদলানো এবং PDF ডাউনলোড বন্ধ থাকবে।',
+  lockedNameText:'নাম লকড (সম্পন্ন হলে আনলক হবে)',
+  reqChecks:'২৩০টি টিক মার্ক সম্পন্ন',reqDays:'ন্যূনতম ৩০ দিন অতিক্রম',
+  lockNote:'⏳ ৩০ দিনের পর কোনো সময়সীমা নেই (আনলিমিটেড)। আপনি যেদিন শেষ করবেন, মোট কত দিনে শেষ করেছেন তা সার্টিফিকেটে উল্লেখ থাকবে।',
+  ribbon:'ডিজিটাল ভেরিফায়েড অঙ্গীকার',
+  st1:'২৩/২৩ সম্পন্ন',st2:'ডিজিটাল ভেরিফায়েড',st3:'সেফটি চ্যাম্পিয়ন',
+  startDate:'শুরুর তারিখ',endDate:'শেষের তারিখ',
+  durationText:'মোট সম্পন্ন সময়কাল',pendingDuration:'বাকি আছে (৩০ দিন + ২৩০ টিক)',daysWord:'দিন',
+  sealText:'ডিজিটাল\nস্টিকার\nসিল',
+  printBtn:'🖨️ প্রিন্ট / PDF ডাউনলোড',
+  printBtnLocked:'🔒 PDF ডাউনলোড লকড',
+  pdfBlockedMsg:'🔒 শর্ত পূরণ হয়নি! ২৩০/২৩০ টিক মার্ক এবং কমপক্ষে ৩০ দিন পূর্ণ হলে PDF ডাউনলোড ও নাম এডিট আনলক হবে।'
+ },
+ {
+  title:'Life Saving Rules',sub:'Work safe, return home safe',rules:'Life Saving Rules',ppe:'PPE',cert:'Certificate',
+  search:'Search...',tap:'Tap to read & check off →',benefit:'✅ Benefits',danger:'⚠️ Danger if ignored',
+  do:'✅ Do',dont:"❌ Don't Do",check:'📋 Before Work Checklist',adviceBtn:'💡 See Advice',
+  adviceTitle:'💡 Specific Advice for This Item',back:'← Back',name:'Enter your name',
+  pledge:'I pledge to read, practice 10 times each, and follow all Life Saving Rules and PPE requirements.',
+  ref:'Reference: IOGP Life-Saving Rules. A personal pledge, not an official verified certificate.',
+  certTitle:'Modern Pledge Certificate',
+  checkTitle:'✅ 10-Time Reading Checkmarks',checkSub:'Read each rule carefully and tick off 10 times.',
+  progText:'Total Progress',dayText:'Day',completed:'Done',
+  previewLockTitle:'🔒 Preview Mode — Name Edit & PDF Locked',
+  previewLockSub:'You can preview the certificate and digital stickers, but name editing and PDF download remain locked until 230 checkmarks and 30 days are completed.',
+  lockedNameText:'Name Locked (Unlocks on completion)',
+  reqChecks:'230 checkmarks completed',reqDays:'Minimum 30 days elapsed',
+  lockNote:'⏳ After 30 days, your completion time is unlimited. Your certificate will show the exact number of days taken to finish.',
+  ribbon:'Digital Verified Pledge',
+  st1:'23/23 Completed',st2:'Digital Verified',st3:'Safety Champion',
+  startDate:'Start Date',endDate:'Completion Date',
+  durationText:'Completed in',pendingDuration:'Pending (30 days + 230 ticks)',daysWord:'days',
+  sealText:'DIGITAL\nVERIFIED\nSEAL',
+  printBtn:'🖨️ Print / Download PDF',
+  printBtnLocked:'🔒 PDF Download Locked',
+  pdfBlockedMsg:'🔒 Requirements not met! Complete 230/230 checkmarks and at least 30 days to unlock name editing and PDF download.'
+ },
+ {
+  title:'जीवन रक्षक नियम',sub:'सुरक्षित काम करें, सुरक्षित घर लौटें',rules:'जीवन रक्षक नियम',ppe:'PPE',cert:'प्रमाणपत्र',
+  search:'खोजें...',tap:'पढ़ने और टिक मार्क करने के लिए टैप करें →',benefit:'✅ फ़ायदे',danger:'⚠️ न मानने पर ख़तरा',
+  do:'✅ करें',dont:'❌ न करें',check:'📋 काम से पहले चेकलिस्ट',adviceBtn:'💡 सलाह देखें',
+  adviceTitle:'💡 इस विषय की विशेष सलाह',back:'← वापस',name:'अपना नाम लिखें',
+  pledge:'मैं सभी जीवन रक्षक नियम और PPE को १०-१० बार पढ़कर पालन करने का संकल्प लेता/लेती हूँ।',
+  ref:'संदर्भ: IOGP Life-Saving Rules. यह निजी संकल्प है, आधिकारिक सत्यापित प्रमाणपत्र नहीं।',
+  certTitle:'आधुनिक संकल्प प्रमाणपत्र',
+  checkTitle:'✅ १० बार पढ़ने के टिक मार्क',checkSub:'हर विषय ध्यान से पढ़ें और १० बार टिक मार्क करें।',
+  progText:'कुल प्रगति',dayText:'दिन',completed:'पूर्ण',
+  previewLockTitle:'🔒 प्रीव्यू मोड — नाम एडिट और PDF लॉक',
+  previewLockSub:'आप डिजिटल स्टिकर के साथ प्रमाणपत्र देख सकते हैं, लेकिन २३० टिक मार्क और न्यूनतम ३० दिन पूरे होने तक नाम बदलना व PDF डाउनलोड बंद रहेगा।',
+  lockedNameText:'नाम लॉक (पूरा होने पर खुलेगा)',
+  reqChecks:'२३० टिक मार्क पूर्ण',reqDays:'न्यूनतम ३० दिन पूरे',
+  lockNote:'⏳ ३० दिन के बाद कोई समय सीमा नहीं है (अनलिमिटेड)। आपने कितने दिनों में पूरा किया, यह प्रमाणपत्र पर लिखा होगा।',
+  ribbon:'डिजिटल सत्यापित संकल्प',
+  st1:'२३/२३ पूर्ण',st2:'डिजिटल सत्यापित',st3:'सेफ़्टी चैंपियन',
+  startDate:'शुरू की तारीख',endDate:'समाप्ति की तारीख',
+  durationText:'कुल लगा समय',pendingDuration:'बाकी है (३० दिन + २३० टिक)',daysWord:'दिन',
+  sealText:'डिजिटल\nसत्यापित\nसील',
+  printBtn:'🖨️ प्रिंट / PDF डाउनलोड',
+  printBtnLocked:'🔒 PDF डाउनलोड लॉक',
+  pdfBlockedMsg:'🔒 शर्तें पूरी नहीं हुईं! २३०/२३० टिक मार्क और कम से कम ३० दिन पूरे होने पर नाम एडिट व PDF डाउनलोड खुलेगा।'
+ },
+ {
+  title:'جان بچانے والے اصول',sub:'محفوظ کام کریں، محفوظ گھر لوٹیں',rules:'جان بچانے والے اصول',ppe:'PPE',cert:'سرٹیفکیٹ',
+  search:'تلاش کریں...',tap:'پڑھنے اور ٹک مارک کے لیے ٹیپ کریں →',benefit:'✅ فوائد',danger:'⚠️ نہ ماننے پر خطرہ',
+  do:'✅ کریں',dont:'❌ نہ کریں',check:'📋 کام سے پہلے چیک لسٹ',adviceBtn:'💡 مشورہ دیکھیں',
+  adviceTitle:'💡 اس موضوع کا خاص مشورہ',back:'← واپس',name:'اپنا نام لکھیں',
+  pledge:'میں تمام جان بچانے والے اصولوں اور PPE کو ۱۰، ۱۰ بار پڑھ کر عمل کرنے کا عہد کرتا/کرتی ہوں۔',
+  ref:'حوالہ: IOGP Life-Saving Rules. یہ ذاتی عہد ہے، سرکاری تصدیق شدہ سند نہیں۔',
+  certTitle:'جدید عہد نامہ سرٹیفکیٹ',
+  checkTitle:'✅ ۱۰ بار پڑھنے کے ٹک مارک',checkSub:'ہر اصول توجہ سے پڑھیں اور ۱۰ بار ٹک مارک کریں۔',
+  progText:'کل پیش رفت',dayText:'دن',completed:'مکمل',
+  previewLockTitle:'🔒 پریویو موڈ — نام ایڈٹ اور PDF لاک',
+  previewLockSub:'آپ ڈیجیٹل اسٹیکرز کے ساتھ سرٹیفکیٹ دیکھ سکتے ہیں، لیکن ۲۳۰ ٹک مارک اور کم از کم ۳۰ دن مکمل ہونے تک نام بدلنا اور PDF ڈاؤن لوڈ بند رہے گا۔',
+  lockedNameText:'نام لاک (مکمل ہونے پر کھلے گا)',
+  reqChecks:'۲۳۰ ٹک مارک مکمل',reqDays:'کم از کم ۳۰ دن مکمل',
+  lockNote:'⏳ ۳۰ دن کے بعد وقت کی کوئی قید نہیں (ان لمیٹڈ)۔ آپ نے کتنے دنوں میں مکمل کیا، یہ سرٹیفکیٹ پر درج ہوگا۔',
+  ribbon:'ڈیجیٹل تصدیق شدہ عہد',
+  st1:'۲۳/۲۳ مکمل',st2:'ڈیجیٹل تصدیق شدہ',st3:'سیفٹی چیمپئن',
+  startDate:'شروع کی تاریخ',endDate:'مکمل ہونے کی تاریخ',
+  durationText:'مکمل کرنے کا وقت',pendingDuration:'باقی ہے (۳۰ دن + ۲۳۰ ٹک)',daysWord:'دن',
+  sealText:'ڈیجیٹل\nتصدیق شدہ\nمہر',
+  printBtn:'🖨️ پرنٹ / PDF ڈاؤن لوڈ',
+  printBtnLocked:'🔒 PDF ڈاؤن لوڈ لاک',
+  pdfBlockedMsg:'🔒 شرائط پوری نہیں ہوئیں! ۲۳۰/۲۳۰ ٹک مارک اور کم از کم ۳۰ دن مکمل ہونے پر نام ایڈٹ اور PDF ڈاؤن لوڈ کھلے گا۔'
+ }
+];
+
+const ICONS={
+bypass:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="32" y="22" width="36" height="56" rx="4" fill="white"/><rect x="38" y="30" width="24" height="4" fill="#0b5cff"/><rect x="38" y="40" width="24" height="4" fill="#0b5cff"/><rect x="38" y="50" width="24" height="4" fill="#0b5cff"/><line x1="28" y1="28" x2="72" y2="72" stroke="#ff3b30" stroke-width="5" stroke-linecap="round"/></svg>`,
+confined:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="50" r="24" fill="none" stroke="white" stroke-width="5"/><circle cx="50" cy="42" r="8" fill="white"/><rect x="42" y="52" width="16" height="16" rx="5" fill="white"/><rect x="20" y="68" width="60" height="5" rx="2" fill="white"/></svg>`,
+driving:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="50" r="24" fill="none" stroke="white" stroke-width="5"/><circle cx="50" cy="50" r="6" fill="white"/><rect x="46" y="28" width="8" height="12" rx="3" fill="white"/><rect x="46" y="60" width="8" height="12" rx="3" fill="white"/><rect x="28" y="46" width="12" height="8" rx="3" fill="white"/><rect x="60" y="46" width="12" height="8" rx="3" fill="white"/></svg>`,
+energy:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M50 22 L62 38 L38 38 Z" fill="white"/><path d="M50 78 L38 62 L62 62 Z" fill="white"/><rect x="42" y="42" width="16" height="16" rx="3" fill="white"/></svg>`,
+hotwork:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M50 20 C60 32 70 40 70 54 A20 20 0 1 1 30 54 C30 40 40 32 50 20 Z" fill="white"/><path d="M50 42 C55 48 58 51 58 58 A8 8 0 1 1 42 58 C42 51 45 48 50 42 Z" fill="#0b5cff"/></svg>`,
+lineoffire:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="35" cy="38" r="9" fill="white"/><path d="M25 72 Q35 55 48 68 L62 78" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/><line x1="62" y1="22" x2="78" y2="72" stroke="#ffcc00" stroke-width="5" stroke-linecap="round"/><line x1="55" y1="22" x2="55" y2="72" stroke="white" stroke-width="3" stroke-dasharray="4 4"/></svg>`,
+lifting:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="22" y="26" width="8" height="48" fill="white"/><rect x="22" y="26" width="56" height="7" rx="3" fill="white"/><line x1="70" y1="33" x2="70" y2="52" stroke="white" stroke-width="3"/><rect x="58" y="52" width="24" height="18" rx="3" fill="white"/><rect x="22" y="74" width="56" height="6" rx="3" fill="white"/></svg>`,
+workauth:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="30" y="22" width="40" height="56" rx="5" fill="white"/><rect x="37" y="32" width="26" height="4" fill="#0b5cff"/><rect x="37" y="42" width="26" height="4" fill="#0b5cff"/><path d="M38 58 L48 68 L66 50" fill="none" stroke="#0b5cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+height:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="28" y="68" width="44" height="8" rx="3" fill="white"/><rect x="36" y="30" width="6" height="40" fill="white"/><rect x="58" y="30" width="6" height="40" fill="white"/><rect x="32" y="38" width="36" height="5" rx="2" fill="white"/><rect x="32" y="50" width="36" height="5" rx="2" fill="white"/><circle cx="50" cy="22" r="6" fill="white"/></svg>`,
+stopwork:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#e60000"/><rect x="30" y="38" width="40" height="24" rx="4" fill="white"/><rect x="40" y="30" width="7" height="22" rx="3" fill="white"/><rect x="49" y="28" width="7" height="24" rx="3" fill="white"/><rect x="58" y="30" width="7" height="22" rx="3" fill="white"/></svg>`,
+helmet:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M28 58 A22 22 0 0 1 72 58 Z" fill="white"/><rect x="24" y="58" width="52" height="7" rx="3" fill="white"/></svg>`,
+goggles:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="36" cy="50" r="13" fill="none" stroke="white" stroke-width="5"/><circle cx="64" cy="50" r="13" fill="none" stroke="white" stroke-width="5"/><line x1="49" y1="50" x2="51" y2="50" stroke="white" stroke-width="5"/></svg>`,
+ear:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M38 38 A14 14 0 0 1 38 62 L38 70 L46 70 L46 30 L38 30 Z" fill="white"/><path d="M56 38 Q68 50 56 62" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M62 32 Q76 50 62 68" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>`,
+mask:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M30 42 L70 42 L64 72 L36 72 Z" fill="white"/><rect x="38" y="52" width="24" height="6" rx="3" fill="#0b5cff"/></svg>`,
+gloves:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="38" y="38" width="24" height="36" rx="8" fill="white"/><rect x="38" y="22" width="6" height="20" rx="3" fill="white"/><rect x="46" y="20" width="6" height="22" rx="3" fill="white"/><rect x="54" y="22" width="6" height="20" rx="3" fill="white"/></svg>`,
+shoes:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M28 60 L52 60 L58 48 L72 48 L72 66 A6 6 0 0 1 66 72 L30 72 A6 6 0 0 1 28 66 Z" fill="white"/></svg>`,
+vest:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M34 28 L42 28 L50 42 L58 28 L66 28 L66 74 L34 74 Z" fill="white"/><rect x="34" y="54" width="32" height="5" fill="#ffcc00"/></svg>`,
+harness:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="32" r="8" fill="white"/><path d="M38 44 L62 44 L58 74 L42 74 Z" fill="none" stroke="white" stroke-width="5"/><line x1="30" y1="52" x2="70" y2="52" stroke="white" stroke-width="5"/></svg>`,
+shield:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M30 26 L70 26 L70 58 A20 18 0 0 1 50 74 A20 18 0 0 1 30 58 Z" fill="white" fill-opacity="0.9"/><rect x="28" y="24" width="44" height="7" rx="3" fill="white"/></svg>`,
+lanyard:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="28" r="7" fill="none" stroke="white" stroke-width="4"/><path d="M50 35 L38 62 L62 62 Z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="68" r="6" fill="white"/></svg>`,
+eglov:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="38" y="38" width="24" height="36" rx="8" fill="white"/><path d="M44 46 L56 46 L50 60 Z" fill="#ffcc00"/></svg>`,
+coverall:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M38 26 L46 26 L50 38 L54 26 L62 26 L62 74 L54 74 L54 52 L46 52 L46 74 L38 74 Z" fill="white"/></svg>`,
+welding:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M30 30 L70 30 L70 56 A20 18 0 0 1 50 72 A20 18 0 0 1 30 56 Z" fill="white"/><rect x="38" y="42" width="24" height="14" rx="3" fill="#0b5cff"/></svg>`
+};
+
+const RULES=[
+ {icon:ICONS.bypass,title:['সেফটি কন্ট্রোল বাইপাস','Bypassing Safety Controls','सुरक्षा कंट्रोल बायपास','سیفٹی کنٹرول بائی پاس'],benefit:['সুরক্ষা ব্যবস্থা সচল থাকে; অনুমতি ছাড়া বন্ধ করবেন না','Protection stays active; get approval before overriding','सुरक्षा प्रणाली चालू रहती है; बिना अनुमति बंद न करें','حفاظتی نظام فعال رہتا ہے؛ بغیر اجازت بند نہ کریں'],danger:['অ্যালার্ম কাজ না করে বিস্ফোরণ বা মৃত্যু হতে পারে','Failed alarms can lead to explosion or death','अलार्म न बजने से विस्फोट या मौत हो सकती है','الارم نہ بجنے سے دھماکا یا موت ہو سکتی ہے']},
+ {icon:ICONS.confined,title:['কনফাইন্ড স্পেস','Confined Space','सीमित स्थान','محدود جگہ'],benefit:['গ্যাস টেস্ট, পারমিট ও স্ট্যান্ডবাই ম্যান জীবন বাঁচায়','Gas test, permit and standby person save lives','गैस टेस्ट, परमिट और स्टैंडबाय व्यक्ति जान बचाते हैं','گیس ٹیسٹ، پرمٹ اور اسٹینڈ بائی شخص جان بچاتے ہیں'],danger:['শ্বাসরোধ, বিষাক্ত গ্যাস, আগুন','Suffocation, toxic gas, fire','दम घुटना, ज़हरीली गैस, आग','دم گھٹنا، زہریلی گیس، آگ']},
+ {icon:ICONS.driving,title:['ড্রাইভিং','Driving','ड्राइविंग','ڈرائیونگ'],benefit:['সিটবেল্ট পরা, ফোন বন্ধ ও নিয়ন্ত্রিত গতিতে নিরাপদে পৌঁছানো যায়','Seatbelt, no phone and safe speed get you home','सीटबेल्ट, फ़ोन बंद और सही गति से सुरक्षित पहुँचते हैं','سیٹ بیلٹ، فون بند اور مناسب رفتار سے محفوظ پہنچتے ہیں'],danger:['সংঘর্ষ, গাড়ি উল্টে যাওয়া, গুরুতর আঘাত','Collision, rollover, serious injury','टक्कर, गाड़ी पलटना, गंभीर चोट','ٹکر، گاڑی الٹنا، شدید چوٹ']},
+ {icon:ICONS.energy,title:['এনার্জি আইসোলেশন','Energy Isolation','ऊर्जा आइसोलेशन','انرجی آئسولیشن'],benefit:['লক-ট্যাগ ও শূন্য এনার্জি যাচাই করলে হঠাৎ চালু হয় না','Lock, tag and verify zero energy to prevent start-up','लॉक-टैग और शून्य ऊर्जा जाँच से अचानक चालू होना रुकता है','لاک، ٹیگ اور صفر توانائی کی جانچ سے اچانک چلنا رکتا ہے'],danger:['বৈদ্যুতিক শক, পোড়া, মেশিনে আটকে যাওয়া','Electric shock, burns, caught in machinery','बिजली का झटका, जलना, मशीन में फँसना','بجلی کا جھٹکا، جلنا، مشین میں پھنسنا']},
+ {icon:ICONS.hotwork,title:['হট ওয়ার্ক','Hot Work','हॉट वर्क','ہاٹ ورک'],benefit:['দাহ্য বস্তু সরানো ও ফায়ার ওয়াচ আগুন ঠেকায়','Removing flammables and a fire watch prevent fires','ज्वलनशील चीज़ें हटाना और फ़ायर वॉच आग रोकते हैं','آتش گیر اشیا ہٹانا اور فائر واچ آگ روکتے ہیں'],danger:['আগুন, বিস্ফোরণ, পোড়া','Fire, explosion, burns','आग, विस्फोट, जलना','آگ، دھماکا، جلنا']},
+ {icon:ICONS.lineoffire,title:['লাইন অব ফায়ার','Line of Fire','लाइन ऑफ़ फ़ायर','لائن آف فائر'],benefit:['বিপদের পথের বাইরে থাকলে আঘাত এড়ানো যায়','Staying out of the danger path avoids injury','ख़तरे के रास्ते से दूर रहने पर चोट से बचते हैं','خطرے کے راستے سے دور رہ کر چوٹ سے بچتے ہیں'],danger:['পড়ন্ত বস্তু, চলন্ত গাড়ি বা প্রেশারের আঘাত','Struck by falling objects, vehicles or pressure','गिरती वस्तु, वाहन या प्रेशर से चोट','گرتی چیز، گاڑی یا پریشر سے چوٹ']},
+ {icon:ICONS.lifting,title:['নিরাপদ মেকানিক্যাল লিফটিং','Safe Mechanical Lifting','सुरक्षित लिफ़्टिंग','محفوظ لفٹنگ'],benefit:['লিফট প্ল্যান ও ব্যারিকেড মানুষ ও মালামাল রক্ষা করে','Lift plan and barricades protect people and loads','लिफ़्ट प्लान और बैरिकेड लोगों व सामान को बचाते हैं','لفٹ پلان اور رکاوٹیں لوگوں اور سامان کو بچاتی ہیں'],danger:['লোড পড়ে চাপা, ক্রেন উল্টে যাওয়া','Crushed by dropped load, crane overturn','लोड गिरने से दबना, क्रेन पलटना','لوڈ گرنے سے کچلا جانا، کرین الٹنا']},
+ {icon:ICONS.workauth,title:['ওয়ার্ক অথরাইজেশন','Work Authorisation','कार्य अनुमति','ورک اجازت نامہ'],benefit:['বৈধ পারমিটে ঝুঁকি ও নিয়ন্ত্রণ সবাই জানে','A valid permit makes risks and controls clear','वैध परमिट से जोखिम और बचाव सबको पता रहते हैं','درست پرمٹ سے خطرات اور بچاؤ سب کو معلوم ہوتے ہیں'],danger:['অজানা ঝুঁকি, একই জায়গায় সংঘাতপূর্ণ কাজ','Unknown hazards, conflicting jobs','अनजाने ख़तरे, टकराने वाले काम','نامعلوم خطرات، متصادم کام']},
+ {icon:ICONS.height,title:['উচ্চতায় কাজ','Working at Height','ऊँचाई पर काम','بلندی پر کام'],benefit:['হারনেস সবসময় অ্যাঙ্করে লাগালে পড়ে যাওয়া ঠেকে','A harness tied off at all times stops falls','हार्नेस हमेशा एंकर से जुड़ा हो तो गिरने से बचाव','ہارنس ہر وقت اینکر سے جڑا ہو تو گرنے سے بچاؤ'],danger:['উঁচু থেকে পড়ে মৃত্যু বা পঙ্গুত্ব','Death or disability from a fall','गिरकर मौत या अपंगता','گر کر موت یا معذوری']},
+ {icon:ICONS.stopwork,title:['কাজ থামানোর অধিকার','Stop Work Authority','काम रोकने का अधिकार','کام روکنے کا اختیار'],benefit:['যে কেউ অনিরাপদ কাজ থামাতে পারে, দুর্ঘটনার আগেই','Anyone can stop unsafe work before harm happens','कोई भी असुरक्षित काम पहले ही रोक सकता है','کوئی بھی غیر محفوظ کام پہلے ہی روک سکتا ہے'],danger:['চুপ থাকলে সহকর্মী আহত বা নিহত হতে পারে','Staying silent can get a co-worker hurt or killed','चुप रहने से साथी घायल या मृत हो सकता है','خاموشی سے ساتھی زخمی یا ہلاک ہو سکتا ہے']}
+];
+
+const PPE=[
+ {icon:ICONS.helmet,title:['হেলমেট','Helmet','हेलमेट','ہیلمٹ'],benefit:['মাথা রক্ষা করে','Protects your head','सिर की रक्षा करता है','سر کی حفاظت کرتا ہے'],danger:['মাথায় মারাত্মক আঘাত','Serious head injury','सिर में गंभीर चोट','سر پر شدید چوٹ']},
+ {icon:ICONS.goggles,title:['সেফটি গগলস','Safety Goggles','सेफ़्टी चश्मा','حفاظتی چشمہ'],benefit:['ধুলা, কণা ও কেমিক্যাল থেকে চোখ বাঁচায়','Shields eyes from dust, particles, chemicals','धूल, कण और रसायन से आँखें बचाता है','گرد، ذرات اور کیمیکل سے آنکھیں بچاتا ہے'],danger:['চোখের ক্ষতি বা অন্ধত্ব','Eye damage or blindness','आँख की क्षति या अंधापन','آنکھ کا نقصان یا اندھا پن']},
+ {icon:ICONS.ear,title:['ইয়ার প্রোটেকশন','Ear Protection','कान सुरक्षा','کان کا تحفظ'],benefit:['উচ্চ শব্দ থেকে কান বাঁচায়','Protects against loud noise','तेज़ शोर से बचाती है','تیز شور سے بچاتا ہے'],danger:['স্থায়ী শ্রবণশক্তি হ্রাস','Permanent hearing loss','स्थायी बहरापन','مستقل بہرا پن']},
+ {icon:ICONS.mask,title:['রেসপিরেটর / মাস্ক','Respirator / Mask','रेस्पिरेटर / मास्क','ریسپیریٹر / ماسک'],benefit:['সঠিক ফিল্টার ধুলা ও ধোঁয়া আটকায়','The right filter blocks dust and fumes','सही फ़िल्टर धूल और धुआँ रोकता है','درست فلٹر گرد اور دھواں روکتا ہے'],danger:['ফুসফুসের রোগ, বিষক্রিয়া','Lung disease, poisoning','फेफड़ों की बीमारी, विषाक्तता','پھیپھڑوں کی بیماری، زہر خورانی']},
+ {icon:ICONS.gloves,title:['গ্লাভস','Gloves','दस्ताने','دستانے'],benefit:['হাত কাটা, তাপ ও কেমিক্যাল থেকে রক্ষা','Protects hands from cuts, heat, chemicals','कट, गर्मी और रसायन से हाथ बचाते हैं','کٹ، گرمی اور کیمیکل سے ہاتھ بچاتے ہیں'],danger:['কাটা, পোড়া, চর্মরোগ','Cuts, burns, skin disease','कटना, जलना, त्वचा रोग','کٹنا، جلنا، جلدی بیماری']},
+ {icon:ICONS.shoes,title:['সেফটি শু','Safety Shoes','सेफ़्टी जूते','حفاظتی جوتے'],benefit:['ভারী বস্তু, পেরেক ও পিছলানো থেকে রক্ষা','Guards against crushing, nails and slips','भारी वस्तु, कील और फिसलन से बचाव','بھاری چیز، کیل اور پھسلن سے بچاؤ'],danger:['পা ভাঙা, ছিদ্র, পিছলে পড়া','Broken foot, puncture, slips','पैर टूटना, कील चुभना, फिसलना','پاؤں ٹوٹنا، کیل چبھنا، پھسلنا']},
+ {icon:ICONS.vest,title:['হাই-ভিজ ভেস্ট','Hi-Vis Vest','हाई-विज़ जैकेट','ہائی وِز جیکٹ'],benefit:['চালক ও অপারেটর সহজে দেখতে পায়','Drivers and operators can see you','चालक आपको आसानी से देखते हैं','ڈرائیور آپ کو آسانی سے دیکھتے ہیں'],danger:['গাড়ির ধাক্কা','Struck by vehicles','वाहन से टक्कर','گاڑی سے ٹکر']},
+ {icon:ICONS.harness,title:['ফুল বডি হারনেস','Full Body Harness','फ़ुल बॉडी हार्नेस','فل باڈی ہارنس'],benefit:['পড়ে যাওয়া আটকায়','Arrests a fall','गिरने से रोकता है','گرنے سے روکتا ہے'],danger:['পড়ে মৃত্যু বা গুরুতর আঘাত','Fatal or serious fall injury','गिरकर मौत या गंभीर चोट','گر کر موت یا شدید چوٹ']},
+ {icon:ICONS.shield,title:['ফেস শিল্ড','Face Shield','फ़ेस शील्ड','فیس شیلڈ'],benefit:['গ্রাইন্ডিং ও কেমিক্যালের ছিটা থেকে পুরো মুখ বাঁচায়','Protects the face from grinding sparks and splashes','चिंगारी और छींटों से चेहरा बचाती है','چنگاریوں اور چھینٹوں سے چہرہ بچاتی ہے'],danger:['মুখে কাটা, পোড়া, চোখের ক্ষতি','Facial cuts, burns, eye injury','चेहरे पर कट, जलन, आँख की चोट','چہرے پر کٹ، جلن، آنکھ کی چوٹ']},
+ {icon:ICONS.lanyard,title:['ল্যানইয়ার্ড','Lanyard','लैनयार्ड','لین یارڈ'],benefit:['হারনেসকে অ্যাঙ্করে যুক্ত রাখে ও পতনের ধাক্কা কমায়','Connects harness to anchor and reduces fall impact','हार्नेस को एंकर से जोड़ता है और झटका घटाता है','ہارنس کو اینکر سے جوڑتا ہے اور جھٹکا کم کرتا ہے'],danger:['অ্যাঙ্কর ছাড়া পড়ে গেলে মৃত্যু হতে পারে','An unconnected fall can kill','बिना जुड़े गिरना जानलेवा है','بغیر جڑے گرنا جان لیوا ہے']},
+ {icon:ICONS.eglov,title:['ইলেকট্রিক্যাল গ্লাভস','Electrical Insulating Gloves','इंसुलेटिंग दस्ताने','انسولیٹنگ دستانے'],benefit:['সঠিক ভোল্টেজ রেটিং গ্লাভস শক থেকে রক্ষা করে','Tested gloves of the right voltage rating protect against shock','सही वोल्टेज रेटिंग वाले दस्ताने झटके से बचाते हैं','درست وولٹیج ریٹنگ والے دستانے جھٹکے سے بچاتے ہیں'],danger:['বৈদ্যুতিক শক, পোড়া, মৃত্যু','Electric shock, burns, death','बिजली का झटका, जलना, मौत','بجلی کا جھٹکا، جلنا، موت']},
+ {icon:ICONS.coverall,title:['কভারঅল','Coverall','कवरऑल','کور آل'],benefit:['শরীরকে ময়লা, তাপ ও ছিটা থেকে রক্ষা করে','Protects the body','शरीर की रक्षा करता है','جسم کی حفاظت کرتا ہے'],danger:['ত্বক পোড়া ও ক্ষতি','Burns and skin injury','जलना और त्वचा को चोट','جلنا اور جلد کو نقصان']},
+ {icon:ICONS.welding,title:['ওয়েল্ডিং হেলমেট','Welding Helmet','वेल्डिंग हेलमेट','ویلڈنگ ہیلمٹ'],benefit:['তীব্র আলো, UV ও স্ফুলিঙ্গ থেকে চোখ-মুখ বাঁচায়','Protects eyes and face from arc light, UV and sparks','तेज़ रोशनी, UV और चिंगारी से बचाता है','تیز روشنی، UV اور چنگاریوں سے بچاتا ہے'],danger:['আর্ক আই, পোড়া, দৃষ্টির ক্ষতি','Arc eye, burns, vision damage','आर्क आई, जलना, नज़र کو नुकसान','آرک آئی، جلنا، بینائی کو نقصان']}
+];
+
+const EXTRA={
+"Bypassing Safety Controls":{do:['অনুমতি নিয়ে, পারমিট নিয়ে কাজ করো। অ্যালার্ম / সেন্সর চালু রাখো।','Take permit and approval. Keep alarms / sensors ON.','परमिट और अनुमति लेकर काम करें। अलार्म / सेंसर चालू रखें।','پرمنٹ اور اجازت لے کر کام کریں۔ الارم / سینسر آن رکھیں۔'],dont:['অনুমতি ছাড়া বাইপাস করবে না। তার কেটে / জাম্পার লাগাবে না।','Never bypass without approval. Never cut wire / put jumper.','बिना अनुमति बायपास न करें। तार न काटें / जम्पर न लगाएं।','بغیر اجازت بائی پاس نہ کریں۔ تار نہ کاٹیں / جمپر نہ لگائیں۔'],check:['পারমিট আছে? অ্যালার্ম টেস্ট হয়েছে? সুপারভাইজার জানে?','Permit? Alarm tested? Supervisor informed?','परमिट है? अलार्म टेस्ट हुआ? सुपरवाइज़र को पता है?','پرمنٹ ہے؟ الارم ٹیسٹ ہوا؟ سپروائزر کو معلوم ہے؟']},
+"Confined Space":{do:['গ্যাস টেস্ট করো, পারমিট নাও, স্ট্যান্ডবাই ম্যান রাখো।','Gas test, permit, standby man.','गैस टेस्ट, परमिट, स्टैंडबाय मैन रखें।','گیس ٹیسٹ، پرمنٹ، اسٹینڈ بائی مین رکھیں۔'],dont:['একা ঢুকবে না। টেস্ট ছাড়া ঢুকবে না।','Never enter alone. Never enter without gas test.','अकेले न घुसें। टेस्ट के बिना न घुसें।','اکیلے نہ جائیں۔ ٹیسٹ کے بغیر نہ جائیں۔'],check:['O2 / গ্যাস টেস্ট? ভেন্টিলেশন? উদ্ধার প্ল্যান?','O2 / gas test? Ventilation? Rescue plan?','O2 / गैस टेस्ट? वेंटिलेशन? रेस्क्यू प्लान?','O2 / گیس ٹیسٹ؟ وینٹیلیشن؟ ریسکیو پلان؟']},
+"Driving":{do:['সিটবেল্ট পরো, গতি কম রাখো, ফোন দূরে রাখো।','Seatbelt, slow speed, phone away.','सीटबेल्ट, धीमी गति, फ़ोन दूर रखें।','سیٹ بیلٹ، کم رفتار، فون دور رکھیں۔'],dont:['ফোনে কথা বলে গাড়ি চালাবে না। ঘুম / ক্লান্ত অবস্থায় চালাবে না।','No phone driving. No driving when sleepy / tired.','फ़ोन पर बात करते हुए न चलाएं। नींद / थकान में न चलाएं।','فون پر بات کرتے ہوئے نہ چلائیں۔ نیند / تھکاوٹ میں نہ چلائیں۔'],check:['সিটবেল্ট? ব্রেক? লাইট? লাইসেন্স?','Seatbelt? Brake? Light? Licence?','सीटबेल्ट? ब्रेक? लाइट? लाइसेंस?','سیٹ بیلٹ؟ بریک؟ لائٹ؟ لائسنس؟']},
+"Energy Isolation":{do:['লক করো, ট্যাগ লাগাও, শূন্য এনার্জি যাচাই করো।','Lock, tag, verify zero energy.','लॉक, टैग, शून्य ऊर्जा जाँच करें।','لاک، ٹیگ، صفر توانائی کی جانچ کریں۔'],dont:['লক ছাড়া মেশিনে হাত দিবে না। অন্যের লক খুলবে না।','No work without lock. Never remove others lock.','लॉक के बिना काम न करें। दूसरे का लॉक न खोलें।','لاک کے بغیر کام نہ کریں۔ دوسرے کا لاک نہ کھولیں۔'],check:['LOTO করা? টেস্ট করে দেখা? সব এনার্জি বন্ধ?','LOTO done? Tested? All energy off?','LOTO हुआ? टेस्ट किया? सारी ऊर्जा बंद?','LOTO ہوا؟ ٹیسٹ کیا؟ ساری توانائی بند؟']},
+"Hot Work":{do:['দাহ্য বস্তু সরাও, ফায়ার ওয়াচ রাখো, এক্সটিংগুইশার রাখো।','Remove flammables, fire watch, extinguisher ready.','ज्वलनशील चीज़ें हटाएं, फ़ायर वॉच, एक्सटिंग्विशर रखें।','آتش گیر چیزیں ہٹائیں، فائر واچ، ایکسٹنگوئشر رکھیں۔'],dont:['পারমিট ছাড়া ওয়েল্ডিং / গ্রাইন্ডিং করবে না।','No hot work without permit.','परमिट के बिना हॉट वर्क न करें।','پرمنٹ کے بغیر ہاٹ ورک نہ کریں۔'],check:['পারমিট? ফায়ার ওয়াচ? এক্সটিংগুইশার? চারপাশ পরিষ্কার?','Permit? Fire watch? Extinguisher? Area clean?','परमिट? फ़ायर वॉच? एक्सटिंग्विशर? जगह साफ़?','پرمنٹ؟ فائر واچ؟ ایکسٹنگوئشر؟ جگہ صاف؟']},
+"Line of Fire":{do:['ক্রেন / লোডের নিচে নয়, নিরাপদ দূরত্বে দাঁড়াও।','Stay away from load / crane path.','लोड / क्रेन के रास्ते से दूर रहें।','لوڈ / کرین کے راستے سے دور رہیں۔'],dont:['ঝুলন্ত লোডের নিচে দাঁড়াবে না। চলন্ত গাড়ির সামনে যাবে না।','Never stand under suspended load.','झूलते लोड के नीचे न खड़े हों।','جھولتے لوڈ کے نیچے نہ کھڑے ہوں۔'],check:['ব্যারিকেড? সিগন্যালম্যান? লোডের রাস্তা খালি?','Barricade? Signalman? Load path clear?','बैरिकेड? सिग्नलमैन? लोड का रास्ता खाली?','رکاوٹ؟ سگنل مین؟ لوڈ کا راستہ خالی؟']},
+"Safe Mechanical Lifting":{do:['লিফট প্ল্যান দেখো, সিগন্যালম্যানের কথা শোনো।','Follow lift plan, follow signalman.','लिफ़्ट प्लान देखें, सिग्नलमैन की सुनें।','لفٹ پلان دیکھیں، سگنل مین کی سنیں۔'],dont:['ওভারলোড তুলবে না। মানুষের উপর দিয়ে লোড নিবে না।','No overload. No load over people.','ओवरलोड न उठाएं। लोगों के ऊपर से लोड न ले जाएं।','اوور لوڈ نہ اٹھائیں۔ لوگوں کے اوپر سے لوڈ نہ لے جائیں۔'],check:['ক্রেন চেক? স্লিং চেক? ওজন জানা?','Crane checked? Sling checked? Weight known?','क्रेन चेक? स्लिंग चेक? वज़न पता है?','کرین چیک؟ سلنگ چیک؟ وزن معلوم ہے؟']},
+"Work Authorisation":{do:['কাজের আগে পারমিট নাও, টুলবক্স টক করো।','Take permit, do toolbox talk.','काम से पहले परमिट लें, टूलबॉक्स टॉक करें।','کام سے پہلے پرمنٹ لیں، ٹول باکس ٹاک کریں۔'],dont:['পারমিট ছাড়া কাজ শুরু করবে না।','Never start without permit.','परमिट के बिना काम शुरू न करें।','پرمنٹ کے بغیر کام شروع نہ کریں۔'],check:['পারমিট? ঝুঁকি বোঝা? সবাই জানে?','Permit? Risk understood? All informed?','परमिट? जोखिम समझा? सबको पता है?','پرمنٹ؟ خطرہ سمجھا؟ سب کو معلوم ہے؟']},
+"Working at Height":{do:['হারনেস পরো, সবসময় অ্যাঙ্করে লাগাও, টুল বাঁধো।','Wear harness, always tie-off, tie tools.','हार्नेस पहनें, हमेशा एंकर से जोड़ें, टूल बाँधें।','ہارنس پہنیں، ہمیشہ اینکر سے جوڑیں، ٹول باندھیں۔'],dont:['হারনেস ছাড়া উপরে উঠবে না। রেলিং খুলে কাজ করবে না।','No height work without harness.','हार्नेस के बिना ऊपर न जाएं।','ہارنس کے بغیر اوپر نہ جائیں۔'],check:['হারনেস চেক? অ্যাঙ্কর শক্ত? টুল বাঁধা?','Harness checked? Anchor strong? Tools tied?','हार्नेस चेक? एंकर मज़बूत? टूल बँधे?','ہارنس چیک؟ اینکر مضبوط؟ ٹول بندھے؟']},
+"Stop Work Authority":{do:['অনিরাপদ লাগলে সাথে সাথে কাজ থামাও, সুপারভাইজারকে বলো।','Stop unsafe work at once, inform supervisor.','असुरक्षित लगे तो तुरंत काम रोकें, सुपरवाइज़र को बताएं।','غیر محفوظ لگے تو فوراً کام روکیں، سپروائزر کو بتائیں۔'],dont:['ভয়ে চুপ থাকবে না। কেউ থামালে রাগ করবে না।','Never stay silent. Never get angry when someone stops work.','डर से चुप न रहें। कोई रोके तो गुस्सा न करें।','ڈر سے خاموش نہ رہیں۔ کوئی روکے تو غصہ نہ کریں۔'],check:['কিছু অনিরাপদ লাগছে? সবাই নিরাপদ?','Anything unsafe? Everyone safe?','कुछ असुरक्षित लग रहा है? सब सुरक्षित हैं?','کچھ غیر محفوظ لگ رہا ہے؟ سب محفوظ ہیں؟']},
+"Helmet":{do:['সবসময় পরে থাকো, চিন স্ট্র্যাপ লাগাও।','Always wear, strap on.','हमेशा पहनें, स्ट्रैप लगाएं।','ہمیشہ پہنیں، اسٹریپ لگائیں۔'],dont:['ভাঙা / ফাটা হেলমেট পরবে না।','No cracked helmet.','टूटा हेलमेट न पहनें।','ٹوٹا ہیلمٹ نہ پہنیں۔'],check:['ফাটা? স্ট্র্যাপ ঠিক? মেয়াদ?','Cracked? Strap ok? Expiry?','टूटा? स्ट्रैप ठीक? एक्सपायरी?','ٹوٹا؟ اسٹریپ ٹھیک؟ میعاد؟']},
+"Safety Goggles":{do:['কাজের আগে পরো, পরিষ্কার রাখো।','Wear before work, keep clean.','काम से पहले पहनें, साफ़ रखें।','کام سے پہلے پہنیں، صاف رکھیں۔'],dont:['ঘোলা / ভাঙা গগলস দিয়ে কাজ করবে না।','No foggy / broken goggles.','धुँधला / टूटा चश्मा न पहनें।','دھندلا / ٹوٹا چشمہ نہ پہنیں۔'],check:['পরিষ্কার? ফিট?','Clean? Fit?','साफ़? फिट?','صاف؟ فٹ؟']},
+"Ear Protection":{do:['উচ্চ শব্দে সবসময় পরো।','Always wear in loud noise.','तेज़ शोर में हमेशा पहनें।','تیز شور میں ہمیشہ پہنیں۔'],dont:['এক কানে পরবে না।','Not in one ear only.','एक कान में न पहनें।','ایک کان میں نہ پہنیں۔'],check:['দুই কানে? ঠিকমতো লাগানো?','Both ears? Fitted?','दोनों कान में? ठीक से लगा?','دونوں کانوں میں؟ ٹھیک سے لگا؟']},
+"Respirator / Mask":{do:['সঠিক ফিল্টার লাগাও, ফিট টেস্ট করো।','Right filter, fit test.','सही फ़िल्टर, फिट टेस्ट।','درست فلٹر، فٹ ٹیسٹ۔'],dont:['ভেজা / ছেঁড়া মাস্ক পরবে না।','No wet / torn mask.','गीला / फटा मास्क न पहनें।','گیلا / پھٹا ماسک نہ پہنیں۔'],check:['ফিল্টার? ফিট?','Filter? Fit?','फ़िल्टर? फिट?','فلٹر؟ فٹ؟']},
+"Gloves":{do:['কাজ অনুযায়ী সঠিক গ্লাভস পরো।','Right gloves for the job.','काम के अनुसार सही दस्ताने।','کام کے مطابق درست دستانے۔'],dont:['ঘূর্ণায়মান মেশিনের কাছে ঢিলা গ্লাভস পরবে না।','No loose gloves near rotating machine.','घूमती मशीन के पास ढीले दस्ताने न पहनें।','گھومتی مشین کے پاس ڈھیلے دستانے نہ پہنیں۔'],check:['ছেঁড়া? সঠিক সাইজ?','Torn? Right size?','फटा? सही साइज़?','پھٹا؟ درست سائز؟']},
+"Safety Shoes":{do:['সবসময় পরে থাকো, লেস বাঁধো।','Always wear, lace tied.','हमेशा पहनें, लेस बाँधें।','ہمیشہ پہنیں، لیس باندھیں۔'],dont:['স্যান্ডেল / খোলা জুতা পরে সাইটে যাবে না।','No sandals / open shoes on site.','साइट पर सैंडल / खुला जूता नहीं।','سائٹ پر سینڈل / کھلا جوتا نہیں۔'],check:['সোল? টো-ক্যাপ?','Sole? Toe-cap?','सोल? टो-कैप?','سول؟ ٹو کیپ؟']},
+"Hi-Vis Vest":{do:['সাইটে সবসময় পরো।','Always wear on site.','साइट पर हमेशा पहनें।','سائٹ پر ہمیشہ پہنیں۔'],dont:['ভেস্ট খুলে রাস্তায় হাঁটবে না।','No walking on road without vest.','वेस्ट के बिना सड़क पर न चलें।','ویسٹ کے بغیر سڑک پر نہ چلیں۔'],check:['পরেছো? ছেঁড়া?','Worn? Torn?','पहना? फटा?','پہنا؟ پھٹا؟']},
+"Full Body Harness":{do:['সব বাকল লাগাও, অ্যাঙ্করে জোড়ো।','All buckles, tie to anchor.','सारे बकल, एंकर से जोड़ें।','سارے بکل، اینکر سے جوڑیں۔'],dont:['অ্যাঙ্কর ছাড়া উপরে যাবে না।','No height without anchor.','एंकर के बिना ऊपर न जाएं।','اینکر کے بغیر اوپر نہ جائیں۔'],check:['বাকল? অ্যাঙ্কর? ল্যানইয়ার্ড?','Buckles? Anchor? Lanyard?','बकल? एंकर? लैनयार्ड?','بکل؟ اینکر؟ لین یارڈ؟']},
+"Face Shield":{do:['গগলসের সাথে পরো।','Wear with goggles.','चश्मे के साथ पहनें।','چشمے کے ساتھ پہنیں۔'],dont:['শুধু শিল্ড দিয়ে ওয়েল্ডিং করবে না।','No welding with shield only.','केवल शील्ड से वेल्डिंग न करें।','صرف شیلڈ سے ویلڈنگ نہ کریں۔'],check:['পরিষ্কার? ফিট?','Clean? Fit?','साफ़? फिट?','صاف؟ فٹ؟']},
+"Lanyard":{do:['হারনেস + অ্যাঙ্কর দুইটাতেই লাগাও।','Connect harness + anchor both.','हार्नेस + एंकर दोनों से जोड़ें।','ہارنس + اینکر دونوں سے جوڑیں۔'],dont:['শক অ্যাবজর্বার ছাড়া ল্যানইয়ার্ড ব্যবহার করবে না।','No lanyard without shock absorber.','शॉक एब्ज़ॉर्बर के बिना लैनयार्ड नहीं।','شاک ابزاربر کے بغیر لین یارڈ نہیں۔'],check:['হুক? অ্যাবজর্বার?','Hook? Absorber?','हुक? एब्ज़ॉर्बर?','ہک؟ ابزاربر؟']},
+"Electrical Insulating Gloves":{do:['ব্যবহারের আগে এয়ার টেস্ট করো।','Air test before use.','इस्तेमाल से पहले एयर टेस्ट करें।','استعمال سے پہلے ایئر ٹیسٹ کریں۔'],dont:['ভেজা / ছেঁড়া গ্লাভস দিয়ে বিদ্যুতের কাজ করবে না।','No wet / torn gloves for electrical work.','गीले / फटे दस्ताने से बिजली का काम नहीं।','گیلے / پھٹے دستانوں سے بجلی کا کام نہیں۔'],check:['টেস্ট? মেয়াদ? ছেঁড়া?','Tested? Expiry? Torn?','टेस्ट? एक्सपायरी? फटा?','ٹیسٹ؟ میعاد؟ پھٹا؟']},
+"Coverall":{do:['সঠিক সাইজ পরো, চেইন লাগাও।','Right size, zip closed.','सही साइज़, ज़िप बंद।','درست سائز، زپ بند۔'],dont:['আগুনের কাজে সাধারণ কভারঅল পরবে না, FR পরো।','No normal coverall for fire work, use FR.','आग के काम में सामान्य कवरऑल नहीं, FR पहनें।','آگ کے کام میں عام کور آل نہیں، FR پہنیں۔'],check:['FR? ফিট?','FR? Fit?','FR? फिट?','FR؟ فٹ؟']},
+"Welding Helmet":{do:['ওয়েল্ডিংয়ের আগে পরো, লেন্স চেক করো।','Wear before welding, check lens.','वेल्डिंग से पहले पहनें, लेंस देखें।','ویلڈنگ سے پہلے پہنیں، لینس دیکھیں۔'],dont:['হেলমেট তুলে ওয়েল্ডিং করবে না।','No welding with helmet up.','हेलमेट उठाकर वेल्डिंग न करें।','ہیلمٹ اٹھا کر ویلڈنگ نہ کریں۔'],check:['লেন্স? ফিট?','Lens? Fit?','लेंस? फिट?','لینس؟ فٹ؟']}
+};
+
+const ADVICE={
+"Bypassing Safety Controls":[
+  ["১. অ্যালার্ম বা ইন্টারলক বাইপাস করা মানে নিজের সতর্কতা সংকেত বন্ধ করা।","২. প্রোডাকশন বাড়াতে সেন্সর ফোর্স বা জাম্পার লাগাবেন না।","৩. লিখিত অনুমোদন ও মোকাবিলা পরিকল্পনা ছাড়া বাইপাস করবেন না।","৪. বাইপাস চলাকালীন ম্যানুয়াল ওয়াচ ও অতিরিক্ত গ্যাস মনিটরিং রাখুন।","৫. কাজ শেষ হলে সঙ্গে সঙ্গে স্বাভাবিক সেফটি অবস্থায় ফিরিয়ে দিন।"],
+  ["1. Bypassing an alarm or interlock silences your early warning.","2. Never force sensors or fit jumpers just to finish faster.","3. Require written approval and a mitigation plan before overriding.","4. Keep manual watches and extra gas monitoring active during bypass.","5. Restore normal protection immediately once the task ends."],
+  ["१. अलार्म या इंटरलॉक बायपास करना अपनी चेतावनी बंद करना है।","२. काम तेज़ करने के लिए सेंसर फ़ोर्स या जम्पर न लगाएं।","३. लिखित अनुमति और बचाव योजना के बिना बायपास न करें।","४. बायपास के दौरान मैनुअल वॉच और अतिरिक्त गैस निगरानी रखें।","५. काम पूरा होते ही सामान्य सुरक्षा स्थिति बहाल करें।"],
+  ["۱۔ الارم یا انٹرلاک بائی پاس کرنا اپنی وارننگ بند کرنا ہے۔","۲۔ کام تیز کرنے کے لیے سینسر فورس یا جمپر نہ لگائیں۔","۳۔ تحریری اجازت اور بچاؤ کے منصوبے کے بغیر بائی پاس نہ کریں۔","۴۔ بائی پاس کے دوران دستی نگرانی اور اضافی گیس چیک رکھیں۔","۵۔ کام ختم ہوتے ہی عام حفاظتی حالت بحال کریں۔"]
+],
+"Confined Space":[
+  ["১. ট্যাংক বা ম্যানহোলে ঢোকার আগে বাইরে থেকে O2, H2S ও LEL টেস্ট করুন।","২. কূপ বা পকেটের নিচে ভারী গ্যাস জমে থাকতে পারে—শুধু ঢাকনা খোলায় ভরসা করবেন না।","৩. রেসকিউ ট্রাইপড ও হুইঞ্চ ছাড়া ভেতরে প্রবেশ করবেন না।","৪. ভেতরের কর্মীর সাথে নিয়মিত ভয়েস বা রেডিও যোগাযোগ রাখুন।","৫. কেউ অজ্ঞান হলে ভেতরে ঝাঁপ দেবেন না; রেসকিউ টিম ডাকুন।"],
+  ["1. Test O2, H2S, and LEL from outside before breaking plane.","2. Heavy gases settle in sumps—never trust an open hatch alone.","3. Do not enter without a rescue tripod, winch, and retrieval plan.","4. Maintain continuous voice or radio checks with the entrant.","5. Never rush in to rescue a collapsed worker; summon the rescue team."],
+  ["१. टैंक या मैनहोल में जाने से पहले बाहर से O2, H2S और LEL जांचें।","२. गड्ढों में भारी गैस जमा हो सकती है—सिर्फ़ ढक्कन खुलने पर भरोसा न करें।","३. रेस्क्यू ट्राइपॉड और बचाव योजना के बिना अंदर न जाएं।","४. अंदर के व्यक्ति से लगातार आवाज़ या रेडियो संपर्क रखें।","५. कोई बेहोश हो जाए तो खुद न कूदें; रेस्क्यू टीम बुलाएं।"],
+  ["۱۔ ٹینک یا مین ہول میں جانے سے پہلے باہر سے O2، H2S اور LEL چیک کریں۔","۲۔ گڑھوں میں بھاری گیس جمع ہو سکتی ہے؛ صرف ڈھکن کھلنے پر بھروسہ نہ کریں۔","۳۔ ریسکیو ٹرائی پاڈ اور بچاؤ کے منصوبے کے بغیر اندر نہ جائیں۔","۴۔ اندر موجود فرد سے مسلسل آواز یا ریڈیو رابطہ رکھیں۔","۵۔ کوئی بے ہوش ہو جائے تو خود اندر نہ جائیں؛ ریسکیو ٹیم بلائیں۔"]
+],
+"Driving":[
+  ["১. গাড়ি স্টার্ট করার আগেই চালক ও যাত্রীদের সিটবেল্ট নিশ্চিত করুন।","২. হ্যান্ডস-ফ্রি হলেও জটিল ট্রাফিকে কল বা মেসেজ এড়িয়ে চলুন।","৩. সরু সাইট রোড ও অন্ধ বাঁকে হর্ন ও কম গতি বজায় রাখুন।","৪. রিভার্স করার সময় স্পটার বা ক্যামেরা ছাড়া পেছনে যাবেন না।","৫. বৃষ্টির ভেজা রাস্তায় ব্রেকিং দূরত্ব দ্বিগুণ ধরে রাখুন।"],
+  ["1. Confirm seatbelts for every occupant before putting the vehicle in gear.","2. Avoid calls or messages in heavy traffic even with hands-free.","3. Hold low speed and sound caution on blind corners and narrow lanes.","4. Never reverse blindly without a spotter or verified camera view.","5. Double your stopping distance on wet or oil-slicked roads."],
+  ["१. गाड़ी चलाने से पहले चालक और यात्रियों की सीटबेल्ट पक्की करें।","२. व्यस्त ट्रैफ़िक में हैंड्स-फ़्री होने पर भी कॉल या मैसेज से बचें।","३. तंग रास्तों और अंधे मोड़ों पर धीमी गति रखें।","४. स्पॉटर या कैमरे के बिना गाड़ी पीछे न लें।","५. गीली सड़क पर रुकने की दूरी दोगुनी मानकर चलें।"],
+  ["۱۔ گاڑی چلانے سے پہلے ڈرائیور اور مسافروں کی سیٹ بیلٹ یقینی بنائیں۔","۲۔ مصروف ٹریفک میں ہینڈز فری پر بھی کال یا میسج سے گریز کریں۔","۳۔ تنگ راستوں اور اندھے موڑوں پر کم رفتار رکھیں۔","۴۔ اسپاٹر یا کیمرے کے بغیر گاڑی ریورس نہ کریں۔","۵۔ گیلی سڑک پر رکنے کا فاصلہ دگنا رکھیں۔"]
+],
+"Energy Isolation":[
+  ["১. ব্রেকার অফ করাই যথেষ্ট নয়—নিজের পার্সোনাল লক (LOTO) লাগান।","২. স্টার্ট বাটন চেপে 'Try/Test' করে জিরো এনার্জি নিশ্চিত করুন।","৩. হাইড্রোলিক ও নিউম্যাটিক লাইনের অবশিষ্ট চাপ নিরাপদে ছাড়ুন।","৪. ক্যাপাসিটর বা ব্যাটারি ব্যাংক থাকলে ডিসচার্জ ও গ্রাউন্ড যাচাই করুন।","৫. গ্রুপ লকের ক্ষেত্রে প্রতিটি কর্মীর আলাদা লক থাকা চাই।"],
+  ["1. Switching off is not isolation—apply your personal LOTO lock.","2. Perform a try/test start check to confirm zero energy.","3. Bleed trapped hydraulic, pneumatic, and spring energy safely.","4. Verify discharge and earthing on capacitors or battery banks.","5. In group work, every exposed worker needs their own lock."],
+  ["१. केवल स्विच ऑफ़ काफ़ी नहीं—अपना पर्सनल LOTO लॉक लगाएं।","२. ट्राई/टेस्ट करके शून्य ऊर्जा की पुष्टि करें।","३. हाइड्रोलिक, न्यूमैटिक और स्प्रिंग का बचा दबाव सुरक्षित निकालें।","४. कैपेसिटर या बैटरी बैंक में डिस्चार्ज व अर्थिंग जांचें।","५. ग्रुप काम में हर व्यक्ति का अपना लॉक होना चाहिए।"],
+  ["۱۔ صرف آف کرنا کافی نہیں؛ اپنا ذاتی LOTO لاک لگائیں۔","۲۔ ٹرائی/ٹیسٹ کے ذریعے صفر توانائی کی تصدیق کریں۔","۳۔ ہائیڈرولک، نیومیٹک اور اسپرنگ کا دباؤ محفوظ طریقے سے خارج کریں۔","۴۔ کیپسیٹر یا بیٹری بینک میں ڈسچارج اور ارتھنگ چیک کریں۔","۵۔ گروپ کام میں ہر کارکن کا اپنا لاک ہونا ضروری ہے۔"]
+],
+"Hot Work":[
+  ["১. স্পার্ক ছিটকে যাওয়ার আগে ১০ মিটারের মধ্যে দাহ্য তরল ও কাগজ সরান।","২. ড্রেন, ক্যাবল ট্রে ও ফাটলগুলো ফায়ার ব্ল্যাঙ্কেট দিয়ে সিল করুন।","৩. গ্যাস সিলিন্ডারে ফ্ল্যাশব্যাক অ্যারেস্টার লাগানো আছে কি না দেখুন।","৪. হট ওয়ার্ক শেষে অন্তত ৩০–৬০ মিনিট ফায়ার ওয়াচ সক্রিয় রাখুন।","৫. তরলভর্তি বা পুরোনো কেমিক্যাল ড্রামে সরাসরি কাটিং/ওয়েল্ডিং করবেন না।"],
+  ["1. Clear flammables, rags, and dry brush within the spark radius.","2. Seal drains, cable trenches, and gaps with fire-rated blankets.","3. Verify flashback arrestors are fitted on fuel and oxygen lines.","4. Keep the fire watch active for 30–60 minutes after welding stops.","5. Never cut or weld drums or tanks with unknown residue."],
+  ["१. चिंगारी के दायरे से ज्वलनशील तरल, कपड़े और कचरा हटाएं।","२. नालियों, केबल ट्रे और दरारों को फ़ायर ब्लैंकेट से ढकें।","३. गैस लाइनों पर फ़्लैशबैक अरेस्टर की जांच करें।","४. काम रुकने के बाद ३०–६० मिनट तक फ़ायर वॉच रखें।","५. अवशेष वाले ड्रम या टैंक पर वेल्डिंग या कटिंग न करें।"],
+  ["۱۔ چنگاری کے دائرے سے آتش گیر مائع، کپڑے اور کچرا ہٹائیں۔","۲۔ نالیوں، کیبل ٹرے اور دراڑوں کو فائر بلینکٹ سے ڈھانپیں۔","۳۔ گیس لائنوں پر فلیش بیک اریسٹر چیک کریں۔","۴۔ کام ختم ہونے کے بعد ۳۰ سے ۶۰ منٹ تک فائر واچ رکھیں۔","۵۔ باقیات والے ڈرم یا ٹینک پر ویلڈنگ یا کٹنگ نہ کریں۔"]
+],
+"Line of Fire":[
+  ["১. ঝুলন্ত লোড, বুমের নিচে বা টার্নিং রেডিয়াসের ভেতরে দাঁড়াবেন না।","২. ফ্ল্যাঞ্জ বোল্ট খোলার সময় স্প্রে শিল্ড ও শরীরের কোণ ঠিক রাখুন।","৩. টানটান তার, উইঞ্চ কেবল বা স্ন্যাপ-ব্যাক জোন থেকে দূরে থাকুন।","৪. গ্রাইন্ডিং ডিস্ক ভাঙলে টুকরো কোন দিকে ছিটকাতে পারে তা ভাবুন।","৫. কাজের আগে নিরাপদ সরে যাওয়ার (escape) পথ খোলা রাখুন।"],
+  ["1. Stay clear of suspended loads, boom swing arcs, and pinch points.","2. Angle your body and use shields when cracking pressurized flanges.","3. Keep out of snap-back zones near tensioned ropes and winches.","4. Anticipate wheel-burst trajectories during grinding or cutting.","5. Keep an unobstructed escape route before starting any task."],
+  ["१. लटके लोड, बूम के घूमने के दायरे और पिंच पॉइंट से दूर रहें।","२. प्रेशर वाले फ़्लैंज खोलते समय शील्ड और सुरक्षित कोण रखें।","३. खिंची रस्सियों और विंच के स्नैप-ব্যাক ज़ोन से बचें।","४. ग्राइंडिंग में डिस्क टूटने की संभावित दिशा समझें।","५. काम से पहले निकलने का रास्ता खुला रखें।"],
+  ["۱۔ لٹکے لوڈ، بوم کے گھومنے کے دائرے اور پنچ پوائنٹس سے دور رہیں۔","۲۔ پریشر والے فلینج کھولتے وقت شیلڈ اور محفوظ زاویہ رکھیں۔","۳۔ کھنچی رسیوں اور ونچ کے اسنیپ بیک زون سے بچیں۔","۴۔ گرائنڈنگ میں ڈسک ٹوٹنے کا ممکنہ رخ سمجھیں۔","۵۔ کام سے پہلے نکلنے کا راستہ کھلا رکھیں۔"]
+],
+"Safe Mechanical Lifting":[
+  ["১. স্লিংয়ের WLL ও কোণ (angle) হিসাব করে লোডের ওজন মেলান।","২. ধারালো কোণায় স্লিং কাটা ঠেকাতে সফট প্যাডিং ব্যবহার করুন।","৩. আউটরিগার প্যাড নরম মাটিতে ধসছে কি না লিফটের আগেই দেখুন।","৪. ট্যাগ লাইন ব্যবহার করুন; হাত দিয়ে লোড ঠেলে স্থির করবেন না।","৫. দমকা বাতাস বা বজ্রপাতের সতর্কতায় লিফট সাথে সাথে স্থগিত করুন।"],
+  ["1. Match load weight against sling WLL and rigging angles.","2. Use corner protectors so sharp edges do not sever web slings.","3. Check outrigger cribbing on soft ground before taking weight.","4. Control loads with tag lines—never push a swinging load by hand.","5. Suspend lifting immediately in high gusts or lightning alerts."],
+  ["१. लोड के वज़न के अनुसार स्लिंग WLL और कोण जांचें।","२. तेज़ किनारों पर स्लिंग बचाने के लिए पैडिंग लगाएं।","३. उठाने से पहले नरम ज़मीन पर आउट्रिगर पैड जांचें।","४. टैग लाइन का उपयोग करें; हाथ से झूलता लोड न रोकें।","५. तेज़ हवा या बिजली चमकने पर लिफ़्ट रोक दें।"],
+  ["۱۔ لوڈ کے وزن کے مطابق سلنگ WLL اور زاویہ چیک کریں۔","۲۔ تیز کناروں پر سلنگ بچانے کے لیے پیڈنگ لگائیں۔","۳۔ اٹھانے سے پہلے نرم زمین پر آؤٹ ٹرگر پیڈ چیک کریں۔","۴۔ ٹیگ لائن استعمال کریں؛ ہاتھ سے جھولتا لوڈ نہ روکیں۔","۵۔ تیز ہوا یا بجلی چمکنے پر لفٹ روک دیں۔"]
+],
+"Work Authorisation":[
+  ["১. মৌখিক আশ্বাসে নয়—সাইটে বৈধ পারমিট (PTW) যাচাই করে কাজ শুরু করুন।","২. SIMOPS দেখুন: পাশের টিমের কাজ আপনার এলাকায় ঝুঁকি তৈরি করছে কি না।","৩. পারমিটের মেয়াদ শেষ হলে কাজ থামিয়ে রিনিউ বা ক্লোজ করুন।","৪. টুলবক্স টকে জরুরি নম্বর ও অ্যাসেম্বলি পয়েন্ট সবাইকে মনে করান।","৫. জটিল কাজে JSA/TRA-এর প্রতিটি ধাপ ফিল্ডে মিলিয়ে নিন।"],
+  ["1. Verify a signed PTW at the jobsite—never act on verbal instructions.","2. Check SIMOPS so nearby contractors do not create conflicting hazards.","3. Stop and re-authorize when permit hours expire or scope shifts.","4. Confirm emergency numbers and muster points during the toolbox talk.","5. Walk down JSA/TRA controls against actual field conditions."],
+  ["१. मौखिक बात पर नहीं—साइट पर मान्य PTW देखकर काम शुरू करें।","२. SIMOPS जांचें कि पास के काम से नया ख़तरा तो नहीं है।","३. परमिट समाप्त होने या काम बदलने पर रुकें और नवीनीकरण करें।","४. टूलबॉक्स टॉक में आपात नंबर और मस्टर पॉइंट दोहराएं।","५. JSA/TRA के बचाव वास्तविक जगह से मिलाएं।"],
+  ["۱۔ زبانی بات پر نہیں؛ سائٹ پر درست PTW دیکھ کر کام شروع کریں۔","۲۔ SIMOPS چیک کریں کہ قریبی کام سے نیا خطرہ تو نہیں۔","۳۔ پرمٹ ختم ہونے یا کام بدلنے پر رکیں اور تجدید کرائیں۔","۴۔ ٹول باکس ٹاک میں ہنگامی نمبر اور مسٹر پوائنٹ دہرائیں۔","۵۔ JSA/TRA کے اقدامات اصل جگہ سے ملائیں۔"]
+],
+"Working at Height":[
+  ["১. ডাবল ল্যানইয়ার্ড বা রেট্র্যাক্টেবল দিয়ে স্থানান্তরের সময়ও ১০০% টাই-অফ রাখুন।","২. অ্যাঙ্কর পয়েন্টের নিচে নয়—সমান বা উঁচুতে নির্বাচন করলে ফল ক্লিয়ারেন্স বাঁচে।","৩. স্ক্যাফোল্ড ট্যাগ সবুজ ও গার্ডরেইল/টো-বোর্ড সম্পূর্ণ কি না দেখুন।","৪. রেঞ্চ, বোল্ট ও ফোন টুল-ল্যানইয়ার্ডে বেঁধে রাখুন যাতে নিচে না পড়ে।","৫. সাসপেনশন ট্রমা মোকাবিলায় উদ্ধার পরিকল্পনা প্রস্তুত রাখুন।"],
+  ["1. Keep 100% tie-off with twin lanyards or SRLs even while crossing.","2. Choose anchors at or above D-ring height to preserve fall clearance.","3. Confirm a current scaffold tag plus intact guardrails and toe-boards.","4. Tether wrenches, fasteners, and radios so dropped tools cannot strike below.","5. Verify a rescue plan for suspension trauma before climbing."],
+  ["१. ट्विन लैनयार्ड या SRL से चलते समय भी १००% टाई-ऑफ़ रखें।","२. एंकर डी-रिंग के बराबर या ऊपर रखें ताकि फ़ॉल क्लीयरेंस रहे।","३. हरी स्कैफ़ोल्ड टैग, रेलिंग और टो-बोर्ड पूरे होने की जांच करें।","४. औज़ार और फ़ोन बांधकर रखें ताकि नीचे न गिरें।","५. सस्पेंशन ट्रॉमा के लिए बचाव योजना तैयार रखें।"],
+  ["۱۔ ٹوئن لین یارڈ یا SRL سے حرکت کرتے وقت بھی ۱۰۰٪ ٹائی آف رکھیں۔","۲۔ اینکر ڈی رنگ کے برابر یا اوپر رکھیں تاکہ فال کلیئرنس رہے۔","۳۔ ہرا اسکیفولڈ ٹیگ، ریلنگ اور ٹو بورڈ مکمل ہونے کی جانچ کریں۔","۴۔ اوزار اور فون باندھ کر رکھیں تاکہ نیچے نہ گریں۔","۵۔ سسپنشن ٹراما کے لیے ریسکیو پلان تیار رکھیں۔"]
+],
+"Stop Work Authority":[
+  ["১. ঝুঁকি দেখলে অনুমতির অপেক্ষা না করে সাথে সাথে কাজ থামান।","২. কাজ থামানো কারও বিরুদ্ধে অভিযোগ নয়—এটি জীবন বাঁচানোর অধিকার।","৩. কেউ কাজ থামালে তর্ক না করে যৌথভাবে সমাধান খুঁজুন।","৪. সমস্যা সমাধান ও সাইন-অফ না হওয়া পর্যন্ত পুনরায় চালু করবেন না।","৫. নিরাপদ হস্তক্ষেপের অভিজ্ঞতা টিম মিটিংয়ে শেয়ার করুন।"],
+  ["1. Stop the task immediately on spotting a hazard—do not wait for sign-off.","2. Stopping work is a life-saving right, not a personal complaint.","3. Thank anyone who pauses a job and resolve the hazard together.","4. Do not restart until controls are verified and signed off.","5. Share stop-work lessons openly so peers learn without fear."],
+  ["१. ख़तरा दिखते ही तुरंत काम रोकें—मंज़ूरी का इंतज़ार न करें।","२. काम रोकना शिकायत नहीं, जीवन बचाने का अधिकार है।","३. कोई काम रोके तो बहस के बजाय मिलकर समाधान निकालें।","४. सुधार और पुष्टि होने तक काम दोबारा शुरू न करें।","५. बिना डर के सीखे गए सबक टीम से साझा करें।"],
+  ["۱۔ خطرہ نظر آتے ہی فوراً کام روکیں؛ منظوری کا انتظار نہ کریں۔","۲۔ کام روکنا شکایت نہیں بلکہ جان بچانے کا حق ہے۔","۳۔ کوئی کام روکے تو بحث کے بجائے مل کر حل نکالیں۔","۴۔ اصلاح اور تصدیق تک کام دوبارہ شروع نہ کریں۔","۵۔ بغیر خوف کے سیکھے گئے سبق ٹیم سے بانٹیں۔"]
+],
+"Helmet":[
+  ["১. শেলের ভেতরের সাসপেনশন স্ট্র্যাপ মাথা ও শেলের মাঝে গ্যাপ রাখে।","২. চিন স্ট্র্যাপ বাঁধা না থাকলে পড়ে গেলে হেলমেট খুলে যাবে।","৩. হেলমেটের ভেতরে স্টিকার, তেল বা সলভেন্ট লাগিয়ে শেল দুর্বল করবেন না।","৪. ভারী আঘাত বা ক্ষয় দেখা গেলে মেয়াদ বাকি থাকলেও বদলে ফেলুন।","৫. সূর্যের তাপে ড্যাশবোর্ডে ফেলে রাখলে প্লাস্টিক ভঙ্গুর হয়।"],
+  ["1. Internal suspension straps preserve the gap that absorbs impact.","2. An unfastened chin strap lets the helmet fly off during a fall.","3. Avoid solvents, paints, or harsh adhesives that weaken the shell.","4. Retire a helmet after any heavy blow even before its expiry date.","5. Prolonged dashboard heat degrades polycarbonate shells faster."],
+  ["१. अंदरूनी सस्पेंशन स्ट्रैप सिर और शेल के बीच गैप बनाए रखता है।","२. चिन स्ट्रैप न हो तो गिरने पर हेलमेट निकल जाएगा।","३. शेल को कमज़ोर करने वाले सॉल्वेंट या रंग न लगाएं।","४. भारी चोट लगने पर एक्सपायरी से पहले भी हेलमेट बदलें।","५. तेज़ धूप और डैशबोर्ड की गर्मी से शेल खराब होता है।"],
+  ["۱۔ اندرونی سسپنشن اسٹریپ سر اور شیل کے درمیان فاصلہ رکھتا ہے۔","۲۔ چن اسٹریپ نہ ہو تو گرنے پر ہیلمٹ اتر جائے گا۔","۳۔ شیل کمزور کرنے والے سالوینٹس یا رنگ نہ لگائیں۔","۴۔ شدید چوٹ لگنے پر میعاد سے پہلے بھی ہیلمٹ بدلیں۔","۵۔ تیز دھوپ اور ڈیش بورڈ کی گرمی شیل خراب کرتی ہے۔"]
+],
+"Safety Goggles":[
+  ["১. ডাইরেক্ট ভেন্ট গগলস কেমিক্যাল ছিটায় নয়—ইনডাইরেক্ট ভেন্ট বেছে নিন।","২. অ্যান্টি-ফগ কোটিং বাঁচাতে গগলস শুকনো কাপড়ে ঘষে পরিষ্কার করবেন না।","৩. সাধারণ চশমার ওপর পরলে ফ্রেমে ফাঁক তৈরি হয়ে ধুলা ঢুকতে পারে।","৪. লেন্সে গভীর আঁচড় পড়লে আলো ছড়িয়ে দৃষ্টি বিভ্রম ঘটে।","৫. ব্যবহার শেষে কেসে রাখুন যাতে চাপ লেগে বেঁকে না যায়।"],
+  ["1. Choose indirect-vented goggles for liquid splashes rather than direct vents.","2. Rinse grit first instead of dry-rubbing anti-fog lenses.","3. Watch for gaps over prescription glasses that let dust bypass.","4. Replace deeply scratched lenses that scatter glare and distort vision.","5. Store in a hard case so straps and frames do not warp."],
+  ["१. तरल छींटों के लिए डायरेक्ट नहीं, इनडायरेक्ट वेंट गॉगल्स चुनें।","२. एंटी-फ़ॉग लेंस को सूखा न रगड़ें; पहले धोएं।","३. सामान्य चश्मे के ऊपर पहनने पर किनारे से धूल जा सकती है।","४. गहरी खरोंच वाले लेंस से चकाचौंध बढ़ती है।","५. आकार बचाने के लिए केस में रखें।"],
+  ["۱۔ مائع چھینٹوں کے لیے ڈائریکٹ نہیں، ان ڈائریکٹ وینٹ چشمہ لیں۔","۲۔ اینٹی فوگ لینس خشک نہ رگڑیں؛ پہلے دھوئیں۔","۳۔ عام چشمے کے اوپر پہننے پر کنارے سے گرد جا سکتی ہے۔","۴۔ گہری خراش والے لینس سے روشنی پھیلتی ہے۔","۵۔ شکل برقرار رکھنے کے لیے کیس میں رکھیں۔"]
+],
+"Ear Protection":[
+  ["১. ফোম ইয়ারপ্লাগ আঙুলে রোল করে কানের খাল টেনে সোজা করে বসান।","২. খুলে রাখার প্রতি মিনিট গড় শব্দের সুরক্ষা মারাত্মকভাবে কমিয়ে দেয়।","৩. চশমার আর্ম ইয়ারমাফ কুশনে ফাঁক তৈরি করলে শব্দ ঢুকে পড়ে।","৪. ডাবল প্রোটেকশন (প্লাগ + মাফ) অত্যন্ত উচ্চ শব্দে কাজে লাগে।","৫. ফাটা বা শক্ত কুশন থাকলে সঙ্গে সঙ্গে নতুন কুশন লাগান।"],
+  ["1. Roll foam plugs tightly and pull the pinna up and back for a seal.","2. Even brief removal slashes your effective noise attenuation.","3. Thick temple arms can break earmuff seals and leak sound.","4. Pair plugs with earmuffs when exposure exceeds high-noise thresholds.","5. Swap hardened or split cushions immediately."],
+  ["१. फ़ोम प्लग को रोल करके कान खींचते हुए सही सील बनाएं।","२. थोड़ी देर भी हटाने से शोर से बचाव काफ़ी कम हो जाता है।","३. मोटे चश्मे की डंडी से ईयरमफ़ की सील टूट सकती है।","४. बहुत तेज़ शोर में प्लग और मफ़ दोनों लगाएं।","५. सख़्त या फटे कुशन तुरंत बदलें।"],
+  ["۱۔ فوم پلگ رول کر کے کان کھینچتے ہوئے درست سیل بنائیں۔","۲۔ تھوڑی دیر بھی ہٹانے سے شور کا تحفظ کافی کم ہو جاتا ہے۔","۳۔ موٹے چشمے کی ڈنڈی سے ایئر مف کی سیل ٹوٹ سکتی ہے۔","۴۔ شدید شور میں پلگ اور مف دونوں استعمال کریں۔","۵۔ سخت یا پھٹے کشن فوراً تبدیل کریں۔"]
+],
+"Respirator / Mask":[
+  ["১. ধুলা (P/N), অ্যাসিড গ্যাস বা অর্গানিক ভেপার অনুযায়ী কার্টিজ মেলান।","২. মুখের দাড়ি রেসপিরেটরের রাবার সিলের নিচে ফাঁক তৈরি করে।","৩. প্রতিবার পরার পর পজিটিভ ও নেগেটিভ প্রেসার সিল চেক করুন।","৪. রেসপিরেটর গন্ধ বা স্বাদ টের পেলে সাথে সাথে কার্টিজ বদলান।","৫. জীবাণুমুক্ত সিল করা ব্যাগে রাখুন; বাতাসে খোলা ফেলে রাখবেন না।"],
+  ["1. Match cartridges to the exact hazard—particulates, organics, or acid gas.","2. Facial hair under the seal prevents a reliable airtight fit.","3. Run positive- and negative-pressure seal checks every time you don it.","4. Exit and replace cartridges at the first sign of breakthrough odor.","5. Store in a sealed clean bag rather than hanging in contaminated air."],
+  ["१. धूल, ऑर्गेनिक वेपर या एसिड गैस के हिसाब से कार्ट्रिज चुनें।","२. सील के नीचे दाढ़ी होने से हवा लीक हो सकती है।","३. हर बार पहनने पर पॉज़िटिव और नेगेटिव सील जांचें।","४. गंध या स्वाद आते ही कार्ट्रिज बदलें।","५. दूषित हवा में लटकाने के बजाय बंद बैग में रखें।"],
+  ["۱۔ گرد، آرگینک ویپر یا ایسڈ گیس کے مطابق کارٹریج منتخب کریں۔","۲۔ سیل کے نیچے داڑھی ہونے سے ہوا لیک ہو سکتی ہے۔","۳۔ ہر بار پہننے پر پازیٹو اور نیگیٹو سیل چیک کریں۔","۴۔ بو یا ذائقہ محسوس ہوتے ہی کارٹریج بدلیں۔","۵۔ آلودہ ہوا میں لٹکانے کے بجائے بند بیگ میں رکھیں۔"]
+],
+"Gloves":[
+  ["১. ড্রিল, লেদ বা বেল্টের কাছে ঢিলা কাফ গ্লাভস টেনে নিতে পারে।","২. কাজের ঝুঁকি অনুযায়ী কাট, তাপ বা কেমিক্যাল রেটিং বেছে নিন।","৩. গ্লাভসের ভেতর তরল ঢুকলে ধুয়ে শুকিয়ে তারপর পরুন।","৪. পাতলা ডিসপোজেবল গ্লাভস দিয়ে ধারালো ধাতু ধরবেন না।","৫. গ্লাভস পরা অবস্থাতেও হাতের অবস্থান পিঞ্চ পয়েন্ট থেকে দূরে রাখুন।"],
+  ["1. Loose cuffs can snag and pull hands into drills, lathes, or rollers.","2. Match EN/ANSI cut, heat, or chemical ratings to the actual task.","3. Flush and dry inside liners if liquids ever breach the cuff.","4. Never handle sheet metal or burrs in thin examination gloves.","5. Keep fingers clear of pinch points even when gloved."],
+  ["१. ड्रिल या रोलर के पास ढीले कफ़ मशीन में फंस सकते हैं।","२. काम के अनुसार कट, गर्मी या केमिकल रेटिंग चुनें।","३. अंदर तरल जाए तो धोकर सुखाकर ही पहनें।","४. पतले दस्तानों से तेज़ धार वाली चादर न पकड़ें।","५. दस्ताने पहनकर भी पिंच पॉइंट से दूर रहें।"],
+  ["۱۔ ڈرل یا رولر کے پاس ڈھیلے کف مشین میں پھنس سکتے ہیں۔","۲۔ کام کے مطابق کٹ، گرمی یا کیمیکل ریٹنگ منتخب کریں۔","۳۔ اندر مائع جائے تو دھو کر خشک کر کے پہنیں۔","۴۔ پتلے دستانوں سے تیز دھار چادر نہ پکڑیں۔","۵۔ دستانے پہن کر بھی پنچ پوائنٹس سے دور رہیں۔"]
+],
+"Safety Shoes":[
+  ["১. স্টিল বা কম্পোজিট টো-ক্যাপ ভারী আঘাতে আঙুল চাপা ঠেকায়।","২. খোলা লেস সিঁড়ি বা গ্র্যাটিংয়ে আটকে হোঁচট খাওয়াতে পারে।","৩. তেল ও গ্রিজের কাজে অ্যান্টি-স্লিপ আউটসোল জরুরি।","৪. পেরেক বা স্ক্র্যাপের এলাকায় পাংচার-রেজিস্ট্যান্ট মিডসোল দেখুন।","৫. ভেজা জুতা রাতে ভেন্টেড জায়গায় শুকিয়ে পরুন।"],
+  ["1. Steel or composite toe caps protect toes from crushing impacts.","2. Loose laces can catch on stairs or grating and cause trips.","3. Prioritize slip-resistant treads where oils or coolants spill.","4. Look for puncture-resistant midsoles around nails and scrap.","5. Air-dry soaked boots away from direct heat sources."],
+  ["१. स्टील या कंपोज़िट टो-कैप भारी चोट से उंगलियां बचाता है।","२. ढीले लेस सीढ़ी या ग्रैटिंग में फंस सकते हैं।","३. तेल या कूलेंट वाली जगह पर एंटी-स्लिप सोल चुनें।","४. कील व स्क्रैप के लिए पंचर-रेज़िस्टेंट सोल देखें।","५. भीगे जूते सीधी आग के बिना सुखाएं।"],
+  ["۱۔ اسٹیل یا کمپوزٹ ٹو کیپ بھاری چوٹ سے انگلیاں بچاتی ہے۔","۲۔ ڈھیلے لیس سیڑھی یا گریٹنگ میں پھنس سکتے ہیں۔","۳۔ تیل یا کولنٹ والی جگہ اینٹی سلپ سول منتخب کریں۔","۴۔ کیل اور اسکریپ کے لیے پنکچر ریزسٹنٹ سول دیکھیں۔","۵۔ گیلے جوتے براہِ راست آگ کے بغیر سکھائیں۔"]
+],
+"Hi-Vis Vest":[
+  ["১. রিফ্লেক্টিভ স্ট্রিপ হেডলাইটের আলো ফিরিয়ে রাতের দৃশ্যমানতা বাড়ায়।","২. ফর্কলিফট ও ডাম্পার জোনে ধুলা বা কাদায় ঢেকে গেলে কাজ কমে।","৩. ব্রেক-অ্যাওয়ে ফিচার থাকলে ঘূর্ণায়মান অংশে আটকালে খুলে যায়।","৪. ব্যাকপ্যাক বা লম্বা কোটের নিচে ঢেকে পরবেন না।","৫. ফ্লুরোসেন্ট রঙ ফিকে হলে নতুন ভেস্ট নিন।"],
+  ["1. Retroreflective bands bounce headlights back for night visibility.","2. Mud or dust over stripes cancels out high-visibility protection.","3. Break-away panels release if caught near moving equipment.","4. Do not hide the vest under backpacks or long outer coats.","5. Replace faded fluorescent fabric that no longer stands out."],
+  ["१. रिफ़्लेक्टिव पट्टियां हेडलाइट की रोशनी से रात में दिखने में मदद करती हैं।","२. कीचड़ या धूल से पट्टियां ढकने पर सुरक्षा घटती है।","३. ब्रेक-अवे डिज़ाइन फंसने पर जल्दी अलग हो सकता है।","४. बैग या लंबे कोट के नीचे न छिपाएं।","५. फीका पड़ने पर जैकेट बदलें।"],
+  ["۱۔ ریفلیکٹیو پٹیاں ہیڈلائٹ کی روشنی سے رات میں نظر آتی ہیں۔","۲۔ کیچڑ یا گرد سے پٹیاں ڈھکنے پر تحفظ کم ہوتا ہے۔","۳۔ بریک اوے ڈیزائن پھنسنے پر جلد الگ ہو سکتا ہے۔","۴۔ بیگ یا لمبے کوٹ کے نیچے نہ چھپائیں۔","۵۔ رنگ اڑنے پر جیکٹ تبدیل کریں۔"]
+],
+"Full Body Harness":[
+  ["১. লেগ, চেস্ট ও শোল্ডার স্ট্র্যাপ ঠিকমতো টাইট করে স্ল্যাক কমান।","২. ডর্সাল (পিঠের) D-রিং ফল অ্যারেস্টে এবং সাইড রিং পজিশনিংয়ে থাকে।","৩. পড়ে গেলে নিচে কতটা ক্লিয়ারেন্স লাগবে তা আগে হিসাব করুন।","৪. ফল অ্যারেস্টে পড়া হারনেস আর ব্যবহার করবেন না—রিজেক্ট করুন।","৫. দাগ, কেমিক্যাল পোড়া বা ছেঁড়া সেলাই দেখলে বাতিল করুন।"],
+  ["1. Snug leg, chest, and shoulder straps limit dangerous slack.","2. Use the dorsa<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life Saving Rules — 4 Languages</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#102a56;font-family:system-ui,-apple-system,sans-serif}
+header{background:linear-gradient(135deg,#0b3d91,#1c5cff);color:#fff;padding:22px 16px 16px;text-align:center;border-radius:0 0 22px 22px;box-shadow:0 4px 16px rgba(11,61,145,.2)}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;opacity:.92;font-size:14px}
+.langs{display:flex;gap:6px;justify-content:center;margin:14px 0 0;flex-wrap:wrap}
+.langs button{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:13px}
+.langs button.on{background:#fff;color:#0b3d91}
+.progressBarWrap{max-width:480px;margin:12px auto 0;padding:0 12px}
+.progressCard{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:13px}
+.progressTop{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.barFill{height:100%;background:linear-gradient(90deg,#1c5cff,#00b894);transition:width .3s ease}
+.tabs{display:flex;gap:8px;padding:12px;max-width:480px;margin:0 auto}
+.tabs button{flex:1;padding:11px 6px;border:0;border-radius:12px;background:#fff;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:13px;color:#102a56}
+.tabs button.on{background:#1c5cff;color:#fff}
+main{max-width:480px;margin:0 auto;padding:0 12px 36px}
+.search{width:100%;padding:12px 14px;border:1px solid #d5dded;border-radius:12px;font-size:16px;margin:4px 0 12px;background:#fff}
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:12px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.07);text-align:left;width:100%;border:2px solid transparent}
+.row.done{border-color:#00b894;background:#f4fffb}
+.row .icon{flex:none;line-height:0}
+.row .icon svg{width:76px;height:76px}
+.row .info{flex:1;min-width:0}
+.row .num{font-size:12px;color:#888;font-weight:700}
+.row .name{font-size:17px;font-weight:800;line-height:1.3}
+.row .hint{font-size:12px;color:#1c5cff;margin-top:4px;font-weight:600}
+.row .badge{background:#eef2ff;color:#1c5cff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.row.done .badge{background:#00b894;color:#fff}
+.detail{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.detail .icon{display:block;text-align:center;margin:6px auto 12px;line-height:0}
+.detail .icon svg{width:140px;height:140px}
+.detail h2{text-align:center;font-size:24px;margin:0 0 14px}
+.box{border-radius:14px;padding:14px;margin:10px 0}
+.box.green{background:#e8f8ec;border:1px solid #b8e6c3}
+.box.red{background:#fdecec;border:1px solid #f5b5b5}
+.box.blue{background:#eaf2ff;border:1px solid #a8c6ff}
+.box.yellow{background:#fff8e1;border:1px solid #ffd95e}
+.box.orange{background:#fff1e6;border:1px solid #ffb27a}
+.box h3{margin:0 0 6px;font-size:16px}
+.box p{margin:0;font-size:15px;line-height:1.6}
+.checkPanel{background:#f0f6ff;border:2px dashed #1c5cff;border-radius:16px;padding:14px;margin-top:14px;text-align:center}
+.checkPanel h3{margin:0 0 6px;font-size:16px;color:#0b3d91}
+.checkPanel .sub{font-size:12px;color:#475569;margin-bottom:10px}
+.ticks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.tickBtn{padding:10px 0;border:2px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:800;font-size:14px;color:#475569;cursor:pointer;transition:.15s}
+.tickBtn.checked{background:#00b894;border-color:#00b894;color:#fff;box-shadow:0 2px 6px rgba(0,184,148,.35)}
+.adviceBtn{display:block;width:100%;padding:12px;border:2px solid #1c5cff;border-radius:12px;background:#fff;color:#1c5cff;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+.adviceBox{display:none;background:#fff8e1;border:1px solid #ffd95e;border-radius:14px;padding:14px;margin-top:12px}
+.adviceBox.open{display:block}
+.adviceBox p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.adviceBox b{color:#b26a00}
+.back{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:#1c5cff;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}
+
+.lockBanner{background:#fff8e1;border:1.5px solid #f59e0b;border-radius:14px;padding:12px 14px;margin-bottom:12px;text-align:start;font-size:13px;color:#78350f}
+.lockBannerTop{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:6px;color:#92400e}
+.reqList{background:#fff;border-radius:10px;padding:8px 12px;border:1px solid #fde68a;margin-top:6px}
+.reqItem{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px;font-weight:700;border-bottom:1px solid #fef3c7}
+.reqItem:last-child{border-bottom:0}
+.reqOk{color:#00a37a}
+.reqWait{color:#d97706}
+
+.certWrap{position:relative;background:linear-gradient(145deg,#ffffff,#f0f5ff);border:3px solid #0b3d91;border-radius:20px;padding:8px;box-shadow:0 12px 32px rgba(11,61,145,.18)}
+.certInner{border:2px dashed #1c5cff;border-radius:14px;padding:20px 15px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at top right,rgba(28,92,255,.07),transparent 55%),radial-gradient(circle at bottom left,rgba(0,184,148,.08),transparent 55%)}
+.certRibbon{display:inline-block;background:linear-gradient(135deg,#0b3d91,#1c5cff);color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 14px;border-radius:999px;text-transform:uppercase;margin-bottom:8px}
+.certInner h2{margin:6px 0;font-size:22px;color:#0b3d91}
+.certPledge{font-size:13px;line-height:1.6;color:#334155;margin:8px 0 12px}
+.certNameBox{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border-radius:12px;border-bottom:2px solid #cbd5e1;background:rgba(255,255,255,.75);margin:6px 0 12px;min-width:74%}
+.certNameBox.locked{border:1.5px dashed #f59e0b;background:#fffbeb;color:#92400e}
+.certNameDisplay{font-size:22px;font-weight:900;color:#0b3d91}
+.certNameBox.locked .certNameDisplay{color:#92400e;font-size:17px}
+.certNameInput{width:92%;padding:10px;text-align:center;font-size:17px;font-weight:700;border:1.5px solid #93c5fd;border-radius:10px;background:#fff;color:#0b3d91;margin-bottom:8px}
+.stickers{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px 0}
+.sticker{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.sticker.s1{background:linear-gradient(135deg,#00b894,#00896b)}
+.sticker.s2{background:linear-gradient(135deg,#1c5cff,#0b3d91)}
+.sticker.s3{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.certMeta{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid #dbeafe;border-radius:12px;padding:10px;margin:12px 0;font-size:12px}
+.certMeta div b{display:block;color:#0b3d91;font-size:13px;margin-top:2px}
+.durationBadge{background:#e8f8ec;border:1.5px solid #00b894;color:#065f46;font-weight:800;font-size:14px;padding:10px;border-radius:12px;margin:10px 0}
+.durationBadge.locked{background:#f1f5f9;border-color:#cbd5e1;color:#475569}
+.sealRow{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}
+.digitalSeal{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#f59e0b);display:flex;align-items:center;justify-content:center;text-align:center;color:#78350f;font-weight:900;font-size:10px;line-height:1.2;border:3px double #fff;box-shadow:0 4px 12px rgba(245,158,11,.4)}
+.printBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:0;border-radius:12px;background:#0b3d91;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+.printBtn.locked{background:#64748b;cursor:not-allowed;opacity:.92}
+.lockMsg{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12px;font-weight:700;display:none}
+.lockMsg.show{display:block}
+.certRef{font-size:11px;color:#64748b;margin-top:10px;line-height:1.4}
+@media print{
+  header,.progressBarWrap,.tabs,.printBtn,.certNameInput,.lockBanner,.lockMsg{display:none!important}
+  body{background:#fff}
+  main{max-width:100%;padding:0}
+  .certWrap{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="appTitle">লাইফ সেভিং রুলস</h1>
+  <p id="appSub">নিরাপদে কাজ করি, নিরাপদে বাড়ি ফিরি</p>
+  <div class="langs" id="langs"></div>
+</header>
+<div class="progressBarWrap">
+  <div class="progressCard">
+    <div class="progressTop">
+      <span id="progLabel"></span>
+      <span id="daysLabel"></span>
+    </div>
+    <div class="bar"><div class="barFill" id="barFill" style="width:0%"></div></div>
+  </div>
+</div>
+<div class="tabs">
+  <button id="tabRules" class="on">Life Saving Rules</button>
+  <button id="tabPPE">PPE</button>
+  <button id="tabCert">Certificate</button>
+</div>
+<main><div id="view"></div></main>
+<script>
+const LANGS=[
+  {code:0,label:'বাংলা',locale:'bn-BD',htmlLang:'bn'},
+  {code:1,label:'English',locale:'en-GB',htmlLang:'en'},
+  {code:2,label:'हिन्दी',locale:'hi-IN',htmlLang:'hi'},
+  {code:3,label:'اردو',locale:'ur-PK',htmlLang:'ur'}
+];
+const UI=[
+ {
+  title:'লাইফ সেভিং রুলস',sub:'নিরাপদে কাজ করি, নিরাপদে বাড়ি ফিরি',rules:'লাইফ সেভিং রুলস',ppe:'PPE',cert:'সার্টিফিকেট',
+  search:'খুঁজুন...',tap:'পড়তে ও টিক মার্ক দিতে ট্যাপ করুন →',benefit:'✅ উপকার',danger:'⚠️ অপকার / বিপদ',
+  do:'✅ করণীয়',dont:'❌ করবেন না',check:'📋 কাজের আগে চেকলিস্ট',adviceBtn:'💡 পরামর্শ দেখুন',
+  adviceTitle:'💡 এই কাজের বিশেষ পরামর্শ',back:'← ফিরে যান',name:'আপনার নাম লিখুন',
+  pledge:'আমি সকল লাইফ সেভিং রুল ও PPE নিয়ম পড়ে ১০ বার করে চর্চা ও মেনে চলার অঙ্গীকার করছি।',
+  ref:'তথ্যসূত্র: IOGP লাইফ সেভিং রুলস। এটি ব্যক্তিগত অঙ্গীকার, কোনো অফিসিয়াল যাচাইকৃত সনদ নয়।',
+  certTitle:'আধুনিক অঙ্গীকার সার্টিফিকেট',
+  checkTitle:'✅ ১০ বার পড়ার টিক মার্ক (এই আইটেম)',checkSub:'প্রতিটি বিষয় মনোযোগ দিয়ে পড়ে একটি করে টিক মার্ক দিন।',
+  progText:'মোট সম্পন্ন',dayText:'দিন চলছে',completed:'সম্পন্ন',
+  previewLockTitle:'🔒 প্রিভিউ মোড — নাম এডিট ও PDF লকড',
+  previewLockSub:'আপনি ডিজিটাল স্টিকারসহ সার্টিফিকেট দেখতে পাচ্ছেন, কিন্তু ২৩০টি টিক মার্ক ও ন্যূনতম ৩০ দিন শেষ না হওয়া পর্যন্ত নাম বদলানো এবং PDF ডাউনলোড বন্ধ থাকবে।',
+  lockedNameText:'নাম লকড (সম্পন্ন হলে আনলক হবে)',
+  reqChecks:'২৩০টি টিক মার্ক সম্পন্ন',reqDays:'ন্যূনতম ৩০ দিন অতিক্রম',
+  lockNote:'⏳ ৩০ দিনের পর কোনো সময়সীমা নেই (আনলিমিটেড)। আপনি যেদিন শেষ করবেন, মোট কত দিনে শেষ করেছেন তা সার্টিফিকেটে উল্লেখ থাকবে।',
+  ribbon:'ডিজিটাল ভেরিফায়েড অঙ্গীকার',
+  st1:'২৩/২৩ সম্পন্ন',st2:'ডিজিটাল ভেরিফায়েড',st3:'সেফটি চ্যাম্পিয়ন',
+  startDate:'শুরুর তারিখ',endDate:'শেষের তারিখ',
+  durationText:'মোট সম্পন্ন সময়কাল',pendingDuration:'বাকি আছে (৩০ দিন + ২৩০ টিক)',daysWord:'দিন',
+  sealText:'ডিজিটাল\nস্টিকার\nসিল',
+  printBtn:'🖨️ প্রিন্ট / PDF ডাউনলোড',
+  printBtnLocked:'🔒 PDF ডাউনলোড লকড',
+  pdfBlockedMsg:'🔒 শর্ত পূরণ হয়নি! ২৩০/২৩০ টিক মার্ক এবং কমপক্ষে ৩০ দিন পূর্ণ হলে PDF ডাউনলোড ও নাম এডিট আনলক হবে।'
+ },
+ {
+  title:'Life Saving Rules',sub:'Work safe, return home safe',rules:'Life Saving Rules',ppe:'PPE',cert:'Certificate',
+  search:'Search...',tap:'Tap to read & check off →',benefit:'✅ Benefits',danger:'⚠️ Danger if ignored',
+  do:'✅ Do',dont:"❌ Don't Do",check:'📋 Before Work Checklist',adviceBtn:'💡 See Advice',
+  adviceTitle:'💡 Specific Advice for This Item',back:'← Back',name:'Enter your name',
+  pledge:'I pledge to read, practice 10 times each, and follow all Life Saving Rules and PPE requirements.',
+  ref:'Reference: IOGP Life-Saving Rules. A personal pledge, not an official verified certificate.',
+  certTitle:'Modern Pledge Certificate',
+  checkTitle:'✅ 10-Time Reading Checkmarks',checkSub:'Read each rule carefully and tick off 10 times.',
+  progText:'Total Progress',dayText:'Day',completed:'Done',
+  previewLockTitle:'🔒 Preview Mode — Name Edit & PDF Locked',
+  previewLockSub:'You can preview the certificate and digital stickers, but name editing and PDF download remain locked until 230 checkmarks and 30 days are completed.',
+  lockedNameText:'Name Locked (Unlocks on completion)',
+  reqChecks:'230 checkmarks completed',reqDays:'Minimum 30 days elapsed',
+  lockNote:'⏳ After 30 days, your completion time is unlimited. Your certificate will show the exact number of days taken to finish.',
+  ribbon:'Digital Verified Pledge',
+  st1:'23/23 Completed',st2:'Digital Verified',st3:'Safety Champion',
+  startDate:'Start Date',endDate:'Completion Date',
+  durationText:'Completed in',pendingDuration:'Pending (30 days + 230 ticks)',daysWord:'days',
+  sealText:'DIGITAL\nVERIFIED\nSEAL',
+  printBtn:'🖨️ Print / Download PDF',
+  printBtnLocked:'🔒 PDF Download Locked',
+  pdfBlockedMsg:'🔒 Requirements not met! Complete 230/230 checkmarks and at least 30 days to unlock name editing and PDF download.'
+ },
+ {
+  title:'जीवन रक्षक नियम',sub:'सुरक्षित काम करें, सुरक्षित घर लौटें',rules:'जीवन रक्षक नियम',ppe:'PPE',cert:'प्रमाणपत्र',
+  search:'खोजें...',tap:'पढ़ने और टिक मार्क करने के लिए टैप करें →',benefit:'✅ फ़ायदे',danger:'⚠️ न मानने पर ख़तरा',
+  do:'✅ करें',dont:'❌ न करें',check:'📋 काम से पहले चेकलिस्ट',adviceBtn:'💡 सलाह देखें',
+  adviceTitle:'💡 इस विषय की विशेष सलाह',back:'← वापस',name:'अपना नाम लिखें',
+  pledge:'मैं सभी जीवन रक्षक नियम और PPE को १०-१० बार पढ़कर पालन करने का संकल्प लेता/लेती हूँ।',
+  ref:'संदर्भ: IOGP Life-Saving Rules. यह निजी संकल्प है, आधिकारिक सत्यापित प्रमाणपत्र नहीं।',
+  certTitle:'आधुनिक संकल्प प्रमाणपत्र',
+  checkTitle:'✅ १० बार पढ़ने के टिक मार्क',checkSub:'हर विषय ध्यान से पढ़ें और १० बार टिक मार्क करें।',
+  progText:'कुल प्रगति',dayText:'दिन',completed:'पूर्ण',
+  previewLockTitle:'🔒 प्रीव्यू मोड — नाम एडिट और PDF लॉक',
+  previewLockSub:'आप डिजिटल स्टिकर के साथ प्रमाणपत्र देख सकते हैं, लेकिन २३० टिक मार्क और न्यूनतम ३० दिन पूरे होने तक नाम बदलना व PDF डाउनलोड बंद रहेगा।',
+  lockedNameText:'नाम लॉक (पूरा होने पर खुलेगा)',
+  reqChecks:'२३० टिक मार्क पूर्ण',reqDays:'न्यूनतम ३० दिन पूरे',
+  lockNote:'⏳ ३० दिन के बाद कोई समय सीमा नहीं है (अनलिमिटेड)। आपने कितने दिनों में पूरा किया, यह प्रमाणपत्र पर लिखा होगा।',
+  ribbon:'डिजिटल सत्यापित संकल्प',
+  st1:'२३/२३ पूर्ण',st2:'डिजिटल सत्यापित',st3:'सेफ़्टी चैंपियन',
+  startDate:'शुरू की तारीख',endDate:'समाप्ति की तारीख',
+  durationText:'कुल लगा समय',pendingDuration:'बाकी है (३० दिन + २३० टिक)',daysWord:'दिन',
+  sealText:'डिजिटल\nसत्यापित\nसील',
+  printBtn:'🖨️ प्रिंट / PDF डाउनलोड',
+  printBtnLocked:'🔒 PDF डाउनलोड लॉक',
+  pdfBlockedMsg:'🔒 शर्तें पूरी नहीं हुईं! २३०/२३० टिक मार्क और कम से कम ३० दिन पूरे होने पर नाम एडिट व PDF डाउनलोड खुलेगा।'
+ },
+ {
+  title:'جان بچانے والے اصول',sub:'محفوظ کام کریں، محفوظ گھر لوٹیں',rules:'جان بچانے والے اصول',ppe:'PPE',cert:'سرٹیفکیٹ',
+  search:'تلاش کریں...',tap:'پڑھنے اور ٹک مارک کے لیے ٹیپ کریں →',benefit:'✅ فوائد',danger:'⚠️ نہ ماننے پر خطرہ',
+  do:'✅ کریں',dont:'❌ نہ کریں',check:'📋 کام سے پہلے چیک لسٹ',adviceBtn:'💡 مشورہ دیکھیں',
+  adviceTitle:'💡 اس موضوع کا خاص مشورہ',back:'← واپس',name:'اپنا نام لکھیں',
+  pledge:'میں تمام جان بچانے والے اصولوں اور PPE کو ۱۰، ۱۰ بار پڑھ کر عمل کرنے کا عہد کرتا/کرتی ہوں۔',
+  ref:'حوالہ: IOGP Life-Saving Rules. یہ ذاتی عہد ہے، سرکاری تصدیق شدہ سند نہیں۔',
+  certTitle:'جدید عہد نامہ سرٹیفکیٹ',
+  checkTitle:'✅ ۱۰ بار پڑھنے کے ٹک مارک',checkSub:'ہر اصول توجہ سے پڑھیں اور ۱۰ بار ٹک مارک کریں۔',
+  progText:'کل پیش رفت',dayText:'دن',completed:'مکمل',
+  previewLockTitle:'🔒 پریویو موڈ — نام ایڈٹ اور PDF لاک',
+  previewLockSub:'آپ ڈیجیٹل اسٹیکرز کے ساتھ سرٹیفکیٹ دیکھ سکتے ہیں، لیکن ۲۳۰ ٹک مارک اور کم از کم ۳۰ دن مکمل ہونے تک نام بدلنا اور PDF ڈاؤن لوڈ بند رہے گا۔',
+  lockedNameText:'نام لاک (مکمل ہونے پر کھلے گا)',
+  reqChecks:'۲۳۰ ٹک مارک مکمل',reqDays:'کم از کم ۳۰ دن مکمل',
+  lockNote:'⏳ ۳۰ دن کے بعد وقت کی کوئی قید نہیں (ان لمیٹڈ)۔ آپ نے کتنے دنوں میں مکمل کیا، یہ سرٹیفکیٹ پر درج ہوگا۔',
+  ribbon:'ڈیجیٹل تصدیق شدہ عہد',
+  st1:'۲۳/۲۳ مکمل',st2:'ڈیجیٹل تصدیق شدہ',st3:'سیفٹی چیمپئن',
+  startDate:'شروع کی تاریخ',endDate:'مکمل ہونے کی تاریخ',
+  durationText:'مکمل کرنے کا وقت',pendingDuration:'باقی ہے (۳۰ دن + ۲۳۰ ٹک)',daysWord:'دن',
+  sealText:'ڈیجیٹل\nتصدیق شدہ\nمہر',
+  printBtn:'🖨️ پرنٹ / PDF ڈاؤن لوڈ',
+  printBtnLocked:'🔒 PDF ڈاؤن لوڈ لاک',
+  pdfBlockedMsg:'🔒 شرائط پوری نہیں ہوئیں! ۲۳۰/۲۳۰ ٹک مارک اور کم از کم ۳۰ دن مکمل ہونے پر نام ایڈٹ اور PDF ڈاؤن لوڈ کھلے گا۔'
+ }
+];
+
+const ICONS={
+bypass:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="32" y="22" width="36" height="56" rx="4" fill="white"/><rect x="38" y="30" width="24" height="4" fill="#0b5cff"/><rect x="38" y="40" width="24" height="4" fill="#0b5cff"/><rect x="38" y="50" width="24" height="4" fill="#0b5cff"/><line x1="28" y1="28" x2="72" y2="72" stroke="#ff3b30" stroke-width="5" stroke-linecap="round"/></svg>`,
+confined:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="50" r="24" fill="none" stroke="white" stroke-width="5"/><circle cx="50" cy="42" r="8" fill="white"/><rect x="42" y="52" width="16" height="16" rx="5" fill="white"/><rect x="20" y="68" width="60" height="5" rx="2" fill="white"/></svg>`,
+driving:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="50" r="24" fill="none" stroke="white" stroke-width="5"/><circle cx="50" cy="50" r="6" fill="white"/><rect x="46" y="28" width="8" height="12" rx="3" fill="white"/><rect x="46" y="60" width="8" height="12" rx="3" fill="white"/><rect x="28" y="46" width="12" height="8" rx="3" fill="white"/><rect x="60" y="46" width="12" height="8" rx="3" fill="white"/></svg>`,
+energy:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M50 22 L62 38 L38 38 Z" fill="white"/><path d="M50 78 L38 62 L62 62 Z" fill="white"/><rect x="42" y="42" width="16" height="16" rx="3" fill="white"/></svg>`,
+hotwork:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M50 20 C60 32 70 40 70 54 A20 20 0 1 1 30 54 C30 40 40 32 50 20 Z" fill="white"/><path d="M50 42 C55 48 58 51 58 58 A8 8 0 1 1 42 58 C42 51 45 48 50 42 Z" fill="#0b5cff"/></svg>`,
+lineoffire:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="35" cy="38" r="9" fill="white"/><path d="M25 72 Q35 55 48 68 L62 78" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/><line x1="62" y1="22" x2="78" y2="72" stroke="#ffcc00" stroke-width="5" stroke-linecap="round"/><line x1="55" y1="22" x2="55" y2="72" stroke="white" stroke-width="3" stroke-dasharray="4 4"/></svg>`,
+lifting:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="22" y="26" width="8" height="48" fill="white"/><rect x="22" y="26" width="56" height="7" rx="3" fill="white"/><line x1="70" y1="33" x2="70" y2="52" stroke="white" stroke-width="3"/><rect x="58" y="52" width="24" height="18" rx="3" fill="white"/><rect x="22" y="74" width="56" height="6" rx="3" fill="white"/></svg>`,
+workauth:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="30" y="22" width="40" height="56" rx="5" fill="white"/><rect x="37" y="32" width="26" height="4" fill="#0b5cff"/><rect x="37" y="42" width="26" height="4" fill="#0b5cff"/><path d="M38 58 L48 68 L66 50" fill="none" stroke="#0b5cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+height:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="28" y="68" width="44" height="8" rx="3" fill="white"/><rect x="36" y="30" width="6" height="40" fill="white"/><rect x="58" y="30" width="6" height="40" fill="white"/><rect x="32" y="38" width="36" height="5" rx="2" fill="white"/><rect x="32" y="50" width="36" height="5" rx="2" fill="white"/><circle cx="50" cy="22" r="6" fill="white"/></svg>`,
+stopwork:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#e60000"/><rect x="30" y="38" width="40" height="24" rx="4" fill="white"/><rect x="40" y="30" width="7" height="22" rx="3" fill="white"/><rect x="49" y="28" width="7" height="24" rx="3" fill="white"/><rect x="58" y="30" width="7" height="22" rx="3" fill="white"/></svg>`,
+helmet:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M28 58 A22 22 0 0 1 72 58 Z" fill="white"/><rect x="24" y="58" width="52" height="7" rx="3" fill="white"/></svg>`,
+goggles:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="36" cy="50" r="13" fill="none" stroke="white" stroke-width="5"/><circle cx="64" cy="50" r="13" fill="none" stroke="white" stroke-width="5"/><line x1="49" y1="50" x2="51" y2="50" stroke="white" stroke-width="5"/></svg>`,
+ear:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M38 38 A14 14 0 0 1 38 62 L38 70 L46 70 L46 30 L38 30 Z" fill="white"/><path d="M56 38 Q68 50 56 62" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M62 32 Q76 50 62 68" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>`,
+mask:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M30 42 L70 42 L64 72 L36 72 Z" fill="white"/><rect x="38" y="52" width="24" height="6" rx="3" fill="#0b5cff"/></svg>`,
+gloves:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="38" y="38" width="24" height="36" rx="8" fill="white"/><rect x="38" y="22" width="6" height="20" rx="3" fill="white"/><rect x="46" y="20" width="6" height="22" rx="3" fill="white"/><rect x="54" y="22" width="6" height="20" rx="3" fill="white"/></svg>`,
+shoes:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M28 60 L52 60 L58 48 L72 48 L72 66 A6 6 0 0 1 66 72 L30 72 A6 6 0 0 1 28 66 Z" fill="white"/></svg>`,
+vest:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M34 28 L42 28 L50 42 L58 28 L66 28 L66 74 L34 74 Z" fill="white"/><rect x="34" y="54" width="32" height="5" fill="#ffcc00"/></svg>`,
+harness:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="32" r="8" fill="white"/><path d="M38 44 L62 44 L58 74 L42 74 Z" fill="none" stroke="white" stroke-width="5"/><line x1="30" y1="52" x2="70" y2="52" stroke="white" stroke-width="5"/></svg>`,
+shield:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M30 26 L70 26 L70 58 A20 18 0 0 1 50 74 A20 18 0 0 1 30 58 Z" fill="white" fill-opacity="0.9"/><rect x="28" y="24" width="44" height="7" rx="3" fill="white"/></svg>`,
+lanyard:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="28" r="7" fill="none" stroke="white" stroke-width="4"/><path d="M50 35 L38 62 L62 62 Z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="68" r="6" fill="white"/></svg>`,
+eglov:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="38" y="38" width="24" height="36" rx="8" fill="white"/><path d="M44 46 L56 46 L50 60 Z" fill="#ffcc00"/></svg>`,
+coverall:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M38 26 L46 26 L50 38 L54 26 L62 26 L62 74 L54 74 L54 52 L46 52 L46 74 L38 74 Z" fill="white"/></svg>`,
+welding:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M30 30 L70 30 L70 56 A20 18 0 0 1 50 72 A20 18 0 0 1 30 56 Z" fill="white"/><rect x="38" y="42" width="24" height="14" rx="3" fill="#0b5cff"/></svg>`
+};
+
+const RULES=[
+ {icon:ICONS.bypass,title:['সেফটি কন্ট্রোল বাইপাস','Bypassing Safety Controls','सुरक्षा कंट्रोल बायपास','سیفٹی کنٹرول بائی پاس'],benefit:['সুরক্ষা ব্যবস্থা সচল থাকে; অনুমতি ছাড়া বন্ধ করবেন না','Protection stays active; get approval before overriding','सुरक्षा प्रणाली चालू रहती है; बिना अनुमति बंद न करें','حفاظتی نظام فعال رہتا ہے؛ بغیر اجازت بند نہ کریں'],danger:['অ্যালার্ম কাজ না করে বিস্ফোরণ বা মৃত্যু হতে পারে','Failed alarms can lead to explosion or death','अलार्म न बजने से विस्फोट या मौत हो सकती है','الارم نہ بجنے سے دھماکا یا موت ہو سکتی ہے']},
+ {icon:ICONS.confined,title:['কনফাইন্ড স্পেস','Confined Space','सीमित स्थान','محدود جگہ'],benefit:['গ্যাস টেস্ট, পারমিট ও স্ট্যান্ডবাই ম্যান জীবন বাঁচায়','Gas test, permit and standby person save lives','गैस टेस्ट, परमिट और स्टैंडबाय व्यक्ति जान बचाते हैं','گیس ٹیسٹ، پرمٹ اور اسٹینڈ بائی شخص جان بچاتے ہیں'],danger:['শ্বাসরোধ, বিষাক্ত গ্যাস, আগুন','Suffocation, toxic gas, fire','दम घुटना, ज़हरीली गैस, आग','دم گھٹنا، زہریلی گیس، آگ']},
+ {icon:ICONS.driving,title:['ড্রাইভিং','Driving','ड्राइविंग','ڈرائیونگ'],benefit:['সিটবেল্ট পরা, ফোন বন্ধ ও নিয়ন্ত্রিত গতিতে নিরাপদে পৌঁছানো যায়','Seatbelt, no phone and safe speed get you home','सीटबेल्ट, फ़ोन बंद और सही गति से सुरक्षित पहुँचते हैं','سیٹ بیلٹ، فون بند اور مناسب رفتار سے محفوظ پہنچتے ہیں'],danger:['সংঘর্ষ, গাড়ি উল্টে যাওয়া, গুরুতর আঘাত','Collision, rollover, serious injury','टक्कर, गाड़ी पलटना, गंभीर चोट','ٹکر، گاڑی الٹنا، شدید چوٹ']},
+ {icon:ICONS.energy,title:['এনার্জি আইসোলেশন','Energy Isolation','ऊर्जा आइसोलेशन','انرجی آئسولیشن'],benefit:['লক-ট্যাগ ও শূন্য এনার্জি যাচাই করলে হঠাৎ চালু হয় না','Lock, tag and verify zero energy to prevent start-up','लॉक-टैग और शून्य ऊर्जा जाँच से अचानक चालू होना रुकता है','لاک، ٹیگ اور صفر توانائی کی جانچ سے اچانک چلنا رکتا ہے'],danger:['বৈদ্যুতিক শক, পোড়া, মেশিনে আটকে যাওয়া','Electric shock, burns, caught in machinery','बिजली का झटका, जलना, मशीन में फँसना','بجلی کا جھٹکا، جلنا، مشین میں پھنسنا']},
+ {icon:ICONS.hotwork,title:['হট ওয়ার্ক','Hot Work','हॉट वर्क','ہاٹ ورک'],benefit:['দাহ্য বস্তু সরানো ও ফায়ার ওয়াচ আগুন ঠেকায়','Removing flammables and a fire watch prevent fires','ज्वलनशील चीज़ें हटाना और फ़ायर वॉच आग रोकते हैं','آتش گیر اشیا ہٹانا اور فائر واچ آگ روکتے ہیں'],danger:['আগুন, বিস্ফোরণ, পোড়া','Fire, explosion, burns','आग, विस्फोट, जलना','آگ، دھماکا، جلنا']},
+ {icon:ICONS.lineoffire,title:['লাইন অব ফায়ার','Line of Fire','लाइन ऑफ़ फ़ायर','لائن آف فائر'],benefit:['বিপদের পথের বাইরে থাকলে আঘাত এড়ানো যায়','Staying out of the danger path avoids injury','ख़तरे के रास्ते से दूर रहने पर चोट से बचते हैं','خطرے کے راستے سے دور رہ کر چوٹ سے بچتے ہیں'],danger:['পড়ন্ত বস্তু, চলন্ত গাড়ি বা প্রেশারের আঘাত','Struck by falling objects, vehicles or pressure','गिरती वस्तु, वाहन या प्रेशर से चोट','گرتی چیز، گاڑی یا پریشر سے چوٹ']},
+ {icon:ICONS.lifting,title:['নিরাপদ মেকানিক্যাল লিফটিং','Safe Mechanical Lifting','सुरक्षित लिफ़्टिंग','محفوظ لفٹنگ'],benefit:['লিফট প্ল্যান ও ব্যারিকেড মানুষ ও মালামাল রক্ষা করে','Lift plan and barricades protect people and loads','लिफ़्ट प्लान और बैरिकेड लोगों व सामान को बचाते हैं','لفٹ پلان اور رکاوٹیں لوگوں اور سامان کو بچاتی ہیں'],danger:['লোড পড়ে চাপা, ক্রেন উল্টে যাওয়া','Crushed by dropped load, crane overturn','लोड गिरने से दबना, क्रेन पलटना','لوڈ گرنے سے کچلا جانا، کرین الٹنا']},
+ {icon:ICONS.workauth,title:['ওয়ার্ক অথরাইজেশন','Work Authorisation','कार्य अनुमति','ورک اجازت نامہ'],benefit:['বৈধ পারমিটে ঝুঁকি ও নিয়ন্ত্রণ সবাই জানে','A valid permit makes risks and controls clear','वैध परमिट से जोखिम और बचाव सबको पता रहते हैं','درست پرمٹ سے خطرات اور بچاؤ سب کو معلوم ہوتے ہیں'],danger:['অজানা ঝুঁকি, একই জায়গায় সংঘাতপূর্ণ কাজ','Unknown hazards, conflicting jobs','अनजाने ख़तरे, टकराने वाले काम','نامعلوم خطرات، متصادم کام']},
+ {icon:ICONS.height,title:['উচ্চতায় কাজ','Working at Height','ऊँचाई पर काम','بلندی پر کام'],benefit:['হারনেস সবসময় অ্যাঙ্করে লাগালে পড়ে যাওয়া ঠেকে','A harness tied off at all times stops falls','हार्नेस हमेशा एंकर से जुड़ा हो तो गिरने से बचाव','ہارنس ہر وقت اینکر سے جڑا ہو تو گرنے سے بچاؤ'],danger:['উঁচু থেকে পড়ে মৃত্যু বা পঙ্গুত্ব','Death or disability from a fall','गिरकर मौत या अपंगता','گر کر موت یا معذوری']},
+ {icon:ICONS.stopwork,title:['কাজ থামানোর অধিকার','Stop Work Authority','काम रोकने का अधिकार','کام روکنے کا اختیار'],benefit:['যে কেউ অনিরাপদ কাজ থামাতে পারে, দুর্ঘটনার আগেই','Anyone can stop unsafe work before harm happens','कोई भी असुरक्षित काम पहले ही रोक सकता है','کوئی بھی غیر محفوظ کام پہلے ہی روک سکتا ہے'],danger:['চুপ থাকলে সহকর্মী আহত বা নিহত হতে পারে','Staying silent can get a co-worker hurt or killed','चुप रहने से साथी घायल या मृत हो सकता है','خاموشی سے ساتھی زخمی یا ہلاک ہو سکتا ہے']}
+];
+
+const PPE=[
+ {icon:ICONS.helmet,title:['হেলমেট','Helmet','हेलमेट','ہیلمٹ'],benefit:['মাথা রক্ষা করে','Protects your head','सिर की रक्षा करता है','سر کی حفاظت کرتا ہے'],danger:['মাথায় মারাত্মক আঘাত','Serious head injury','सिर में गंभीर चोट','سر پر شدید چوٹ']},
+ {icon:ICONS.goggles,title:['সেফটি গগলস','Safety Goggles','सेफ़्टी चश्मा','حفاظتی چشمہ'],benefit:['ধুলা, কণা ও কেমিক্যাল থেকে চোখ বাঁচায়','Shields eyes from dust, particles, chemicals','धूल, कण और रसायन से आँखें बचाता है','گرد، ذرات اور کیمیکل سے آنکھیں بچاتا ہے'],danger:['চোখের ক্ষতি বা অন্ধত্ব','Eye damage or blindness','आँख की क्षति या अंधापन','آنکھ کا نقصان یا اندھا پن']},
+ {icon:ICONS.ear,title:['ইয়ার প্রোটেকশন','Ear Protection','कान सुरक्षा','کان کا تحفظ'],benefit:['উচ্চ শব্দ থেকে কান বাঁচায়','Protects against loud noise','तेज़ शोर से बचाती है','تیز شور سے بچاتا ہے'],danger:['স্থায়ী শ্রবণশক্তি হ্রাস','Permanent hearing loss','स्थायी बहरापन','مستقل بہرا پن']},
+ {icon:ICONS.mask,title:['রেসপিরেটর / মাস্ক','Respirator / Mask','रेस्पिरेटर / मास्क','ریسپیریٹر / ماسک'],benefit:['সঠিক ফিল্টার ধুলা ও ধোঁয়া আটকায়','The right filter blocks dust and fumes','सही फ़िल्टर धूल और धुआँ रोकता है','درست فلٹر گرد اور دھواں روکتا ہے'],danger:['ফুসফুসের রোগ, বিষক্রিয়া','Lung disease, poisoning','फेफड़ों की बीमारी, विषाक्तता','پھیپھڑوں کی بیماری، زہر خورانی']},
+ {icon:ICONS.gloves,title:['গ্লাভস','Gloves','दस्ताने','دستانے'],benefit:['হাত কাটা, তাপ ও কেমিক্যাল থেকে রক্ষা','Protects hands from cuts, heat, chemicals','कट, गर्मी और रसायन से हाथ बचाते हैं','کٹ، گرمی اور کیمیکل سے ہاتھ بچاتے ہیں'],danger:['কাটা, পোড়া, চর্মরোগ','Cuts, burns, skin disease','कटना, जलना, त्वचा रोग','کٹنا، جلنا، جلدی بیماری']},
+ {icon:ICONS.shoes,title:['সেফটি শু','Safety Shoes','सेफ़्टी जूते','حفاظتی جوتے'],benefit:['ভারী বস্তু, পেরেক ও পিছলানো থেকে রক্ষা','Guards against crushing, nails and slips','भारी वस्तु, कील और फिसलन से बचाव','بھاری چیز، کیل اور پھسلن سے بچاؤ'],danger:['পা ভাঙা, ছিদ্র, পিছলে পড়া','Broken foot, puncture, slips','पैर टूटना, कील चुभना, फिसलना','پاؤں ٹوٹنا، کیل چبھنا، پھسلنا']},
+ {icon:ICONS.vest,title:['হাই-ভিজ ভেস্ট','Hi-Vis Vest','हाई-विज़ जैकेट','ہائی وِز جیکٹ'],benefit:['চালক ও অপারেটর সহজে দেখতে পায়','Drivers and operators can see you','चालक आपको आसानी से देखते हैं','ڈرائیور آپ کو آسانی سے دیکھتے ہیں'],danger:['গাড়ির ধাক্কা','Struck by vehicles','वाहन से टक्कर','گاڑی سے ٹکر']},
+ {icon:ICONS.harness,title:['ফুল বডি হারনেস','Full Body Harness','फ़ुल बॉडी हार्नेस','فل باڈی ہارنس'],benefit:['পড়ে যাওয়া আটকায়','Arrests a fall','गिरने से रोकता है','گرنے سے روکتا ہے'],danger:['পড়ে মৃত্যু বা গুরুতর আঘাত','Fatal or serious fall injury','गिरकर मौत या गंभीर चोट','گر کر موت یا شدید چوٹ']},
+ {icon:ICONS.shield,title:['ফেস শিল্ড','Face Shield','फ़ेस शील्ड','فیس شیلڈ'],benefit:['গ্রাইন্ডিং ও কেমিক্যালের ছিটা থেকে পুরো মুখ বাঁচায়','Protects the face from grinding sparks and splashes','चिंगारी और छींटों से चेहरा बचाती है','چنگاریوں اور چھینٹوں سے چہرہ بچاتی ہے'],danger:['মুখে কাটা, পোড়া, চোখের ক্ষতি','Facial cuts, burns, eye injury','चेहरे पर कट, जलन, आँख की चोट','چہرے پر کٹ، جلن، آنکھ کی چوٹ']},
+ {icon:ICONS.lanyard,title:['ল্যানইয়ার্ড','Lanyard','लैनयार्ड','لین یارڈ'],benefit:['হারনেসকে অ্যাঙ্করে যুক্ত রাখে ও পতনের ধাক্কা কমায়','Connects harness to anchor and reduces fall impact','हार्नेस को एंकर से जोड़ता है और झटका घटाता है','ہارنس کو اینکر سے جوڑتا ہے اور جھٹکا کم کرتا ہے'],danger:['অ্যাঙ্কর ছাড়া পড়ে গেলে মৃত্যু হতে পারে','An unconnected fall can kill','बिना जुड़े गिरना जानलेवा है','بغیر جڑے گرنا جان لیوا ہے']},
+ {icon:ICONS.eglov,title:['ইলেকট্রিক্যাল গ্লাভস','Electrical Insulating Gloves','इंसुलेटिंग दस्ताने','انسولیٹنگ دستانے'],benefit:['সঠিক ভোল্টেজ রেটিং গ্লাভস শক থেকে রক্ষা করে','Tested gloves of the right voltage rating protect against shock','सही वोल्टेज रेटिंग वाले दस्ताने झटके से बचाते हैं','درست وولٹیج ریٹنگ والے دستانے جھٹکے سے بچاتے ہیں'],danger:['বৈদ্যুতিক শক, পোড়া, মৃত্যু','Electric shock, burns, death','बिजली का झटका, जलना, मौत','بجلی کا جھٹکا، جلنا، موت']},
+ {icon:ICONS.coverall,title:['কভারঅল','Coverall','कवरऑल','کور آل'],benefit:['শরীরকে ময়লা, তাপ ও ছিটা থেকে রক্ষা করে','Protects the body','शरीर की रक्षा करता है','جسم کی حفاظت کرتا ہے'],danger:['ত্বক পোড়া ও ক্ষতি','Burns and skin injury','जलना और त्वचा को चोट','جلنا اور جلد کو نقصان']},
+ {icon:ICONS.welding,title:['ওয়েল্ডিং হেলমেট','Welding Helmet','वेल्डिंग हेलमेट','ویلڈنگ ہیلمٹ'],benefit:['তীব্র আলো, UV ও স্ফুলিঙ্গ থেকে চোখ-মুখ বাঁচায়','Protects eyes and face from arc light, UV and sparks','तेज़ रोशनी, UV और चिंगारी से बचाता है','تیز روشنی، UV اور چنگاریوں سے بچاتا ہے'],danger:['আর্ক আই, পোড়া, দৃষ্টির ক্ষতি','Arc eye, burns, vision damage','आर्क आई, जलना, नज़र کو नुकसान','آرک آئی، جلنا، بینائی کو نقصان']}
+];
+
+const EXTRA={
+"Bypassing Safety Controls":{do:['অনুমতি নিয়ে, পারমিট নিয়ে কাজ করো। অ্যালার্ম / সেন্সর চালু রাখো।','Take permit and approval. Keep alarms / sensors ON.','परमिट और अनुमति लेकर काम करें। अलार्म / सेंसर चालू रखें।','پرمنٹ اور اجازت لے کر کام کریں۔ الارم / سینسر آن رکھیں۔'],dont:['অনুমতি ছাড়া বাইপাস করবে না। তার কেটে / জাম্পার লাগাবে না।','Never bypass without approval. Never cut wire / put jumper.','बिना अनुमति बायपास न करें। तार न काटें / जम्पर न लगाएं।','بغیر اجازت بائی پاس نہ کریں۔ تار نہ کاٹیں / جمپر نہ لگائیں۔'],check:['পারমিট আছে? অ্যালার্ম টেস্ট হয়েছে? সুপারভাইজার জানে?','Permit? Alarm tested? Supervisor informed?','परमिट है? अलार्म टेस्ट हुआ? सुपरवाइज़र को पता है?','پرمنٹ ہے؟ الارم ٹیسٹ ہوا؟ سپروائزر کو معلوم ہے؟']},
+"Confined Space":{do:['গ্যাস টেস্ট করো, পারমিট নাও, স্ট্যান্ডবাই ম্যান রাখো।','Gas test, permit, standby man.','गैस टेस्ट, परमिट, स्टैंडबाय मैन रखें।','گیس ٹیسٹ، پرمنٹ، اسٹینڈ بائی مین رکھیں۔'],dont:['একা ঢুকবে না। টেস্ট ছাড়া ঢুকবে না।','Never enter alone. Never enter without gas test.','अकेले न घुसें। टेस्ट के बिना न घुसें।','اکیلے نہ جائیں۔ ٹیسٹ کے بغیر نہ جائیں۔'],check:['O2 / গ্যাস টেস্ট? ভেন্টিলেশন? উদ্ধার প্ল্যান?','O2 / gas test? Ventilation? Rescue plan?','O2 / गैस टेस्ट? वेंटिलेशन? रेस्क्यू प्लान?','O2 / گیس ٹیسٹ؟ وینٹیلیشن؟ ریسکیو پلان؟']},
+"Driving":{do:['সিটবেল্ট পরো, গতি কম রাখো, ফোন দূরে রাখো।','Seatbelt, slow speed, phone away.','सीटबेल्ट, धीमी गति, फ़ोन दूर रखें।','سیٹ بیلٹ، کم رفتار، فون دور رکھیں۔'],dont:['ফোনে কথা বলে গাড়ি চালাবে না। ঘুম / ক্লান্ত অবস্থায় চালাবে না।','No phone driving. No driving when sleepy / tired.','फ़ोन पर बात करते हुए न चलाएं। नींद / थकान में न चलाएं।','فون پر بات کرتے ہوئے نہ چلائیں۔ نیند / تھکاوٹ میں نہ چلائیں۔'],check:['সিটবেল্ট? ব্রেক? লাইট? লাইসেন্স?','Seatbelt? Brake? Light? Licence?','सीटबेल्ट? ब्रेक? लाइट? लाइसेंस?','سیٹ بیلٹ؟ بریک؟ لائٹ؟ لائسنس؟']},
+"Energy Isolation":{do:['লক করো, ট্যাগ লাগাও, শূন্য এনার্জি যাচাই করো।','Lock, tag, verify zero energy.','लॉक, टैग, शून्य ऊर्जा जाँच करें।','لاک، ٹیگ، صفر توانائی کی جانچ کریں۔'],dont:['লক ছাড়া মেশিনে হাত দিবে না। অন্যের লক খুলবে না।','No work without lock. Never remove others lock.','लॉक के बिना काम न करें। दूसरे का लॉक न खोलें।','لاک کے بغیر کام نہ کریں۔ دوسرے کا لاک نہ کھولیں۔'],check:['LOTO করা? টেস্ট করে দেখা? সব এনার্জি বন্ধ?','LOTO done? Tested? All energy off?','LOTO हुआ? टेस्ट किया? सारी ऊर्जा बंद?','LOTO ہوا؟ ٹیسٹ کیا؟ ساری توانائی بند؟']},
+"Hot Work":{do:['দাহ্য বস্তু সরাও, ফায়ার ওয়াচ রাখো, এক্সটিংগুইশার রাখো।','Remove flammables, fire watch, extinguisher ready.','ज्वलनशील चीज़ें हटाएं, फ़ायर वॉच, एक्सटिंग्विशर रखें।','آتش گیر چیزیں ہٹائیں، فائر واچ، ایکسٹنگوئشر رکھیں۔'],dont:['পারমিট ছাড়া ওয়েল্ডিং / গ্রাইন্ডিং করবে না।','No hot work without permit.','परमिट के बिना हॉट वर्क न करें।','پرمنٹ کے بغیر ہاٹ ورک نہ کریں۔'],check:['পারমিট? ফায়ার ওয়াচ? এক্সটিংগুইশার? চারপাশ পরিষ্কার?','Permit? Fire watch? Extinguisher? Area clean?','परमिट? फ़ायर वॉच? एक्सटिंग्विशर? जगह साफ़?','پرمنٹ؟ فائر واچ؟ ایکسٹنگوئشر؟ جگہ صاف؟']},
+"Line of Fire":{do:['ক্রেন / লোডের নিচে নয়, নিরাপদ দূরত্বে দাঁড়াও।','Stay away from load / crane path.','लोड / क्रेन के रास्ते से दूर रहें।','لوڈ / کرین کے راستے سے دور رہیں۔'],dont:['ঝুলন্ত লোডের নিচে দাঁড়াবে না। চলন্ত গাড়ির সামনে যাবে না।','Never stand under suspended load.','झूलते लोड के नीचे न खड़े हों।','جھولتے لوڈ کے نیچے نہ کھڑے ہوں۔'],check:['ব্যারিকেড? সিগন্যালম্যান? লোডের রাস্তা খালি?','Barricade? Signalman? Load path clear?','बैरिकेड? सिग्नलमैन? लोड का रास्ता खाली?','رکاوٹ؟ سگنل مین؟ لوڈ کا راستہ خالی؟']},
+"Safe Mechanical Lifting":{do:['লিফট প্ল্যান দেখো, সিগন্যালম্যানের কথা শোনো।','Follow lift plan, follow signalman.','लिफ़्ट प्लान देखें, सिग्नलमैन की सुनें।','لفٹ پلان دیکھیں، سگنل مین کی سنیں۔'],dont:['ওভারলোড তুলবে না। মানুষের উপর দিয়ে লোড নিবে না।','No overload. No load over people.','ओवरलोड न उठाएं। लोगों के ऊपर से लोड न ले जाएं।','اوور لوڈ نہ اٹھائیں۔ لوگوں کے اوپر سے لوڈ نہ لے جائیں۔'],check:['ক্রেন চেক? স্লিং চেক? ওজন জানা?','Crane checked? Sling checked? Weight known?','क्रेन चेक? स्लिंग चेक? वज़न पता है?','کرین چیک؟ سلنگ چیک؟ وزن معلوم ہے؟']},
+"Work Authorisation":{do:['কাজের আগে পারমিট নাও, টুলবক্স টক করো।','Take permit, do toolbox talk.','काम से पहले परमिट लें, टूलबॉक्स टॉक करें।','کام سے پہلے پرمنٹ لیں، ٹول باکس ٹاک کریں۔'],dont:['পারমিট ছাড়া কাজ শুরু করবে না।','Never start without permit.','परमिट के बिना काम शुरू न करें।','پرمنٹ کے بغیر کام شروع نہ کریں۔'],check:['পারমিট? ঝুঁকি বোঝা? সবাই জানে?','Permit? Risk understood? All informed?','परमिट? जोखिम समझा? सबको पता है?','پرمنٹ؟ خطرہ سمجھا؟ سب کو معلوم ہے؟']},
+"Working at Height":{do:['হারনেস পরো, সবসময় অ্যাঙ্করে লাগাও, টুল বাঁধো।','Wear harness, always tie-off, tie tools.','हार्नेस पहनें, हमेशा एंकर से जोड़ें, टूल बाँधें।','ہارنس پہنیں، ہمیشہ اینکر سے جوڑیں، ٹول باندھیں۔'],dont:['হারনেস ছাড়া উপরে উঠবে না। রেলিং খুলে কাজ করবে না।','No height work without harness.','हार्नेस के बिना ऊपर न जाएं।','ہارنس کے بغیر اوپر نہ جائیں۔'],check:['হারনেস চেক? অ্যাঙ্কর শক্ত? টুল বাঁধা?','Harness checked? Anchor strong? Tools tied?','हार्नेस चेक? एंकर मज़बूत? टूल बँधे?','ہارنس چیک؟ اینکر مضبوط؟ ٹول بندھے؟']},
+"Stop Work Authority":{do:['অনিরাপদ লাগলে সাথে সাথে কাজ থামাও, সুপারভাইজারকে বলো।','Stop unsafe work at once, inform supervisor.','असुरक्षित लगे तो तुरंत काम रोकें, सुपरवाइज़र को बताएं।','غیر محفوظ لگے تو فوراً کام روکیں، سپروائزر کو بتائیں۔'],dont:['ভয়ে চুপ থাকবে না। কেউ থামালে রাগ করবে না।','Never stay silent. Never get angry when someone stops work.','डर से चुप न रहें। कोई रोके तो गुस्सा न करें।','ڈر سے خاموش نہ رہیں۔ کوئی روکے تو غصہ نہ کریں۔'],check:['কিছু অনিরাপদ লাগছে? সবাই নিরাপদ?','Anything unsafe? Everyone safe?','कुछ असुरक्षित लग रहा है? सब सुरक्षित हैं?','کچھ غیر محفوظ لگ رہا ہے؟ سب محفوظ ہیں؟']},
+"Helmet":{do:['সবসময় পরে থাকো, চিন স্ট্র্যাপ লাগাও।','Always wear, strap on.','हमेशा पहनें, स्ट्रैप लगाएं।','ہمیشہ پہنیں، اسٹریپ لگائیں۔'],dont:['ভাঙা / ফাটা হেলমেট পরবে না।','No cracked helmet.','टूटा हेलमेट न पहनें।','ٹوٹا ہیلمٹ نہ پہنیں۔'],check:['ফাটা? স্ট্র্যাপ ঠিক? মেয়াদ?','Cracked? Strap ok? Expiry?','टूटा? स्ट्रैप ठीक? एक्सपायरी?','ٹوٹا؟ اسٹریپ ٹھیک؟ میعاد؟']},
+"Safety Goggles":{do:['কাজের আগে পরো, পরিষ্কার রাখো।','Wear before work, keep clean.','काम से पहले पहनें, साफ़ रखें।','کام سے پہلے پہنیں، صاف رکھیں۔'],dont:['ঘোলা / ভাঙা গগলস দিয়ে কাজ করবে না।','No foggy / broken goggles.','धुँधला / टूटा चश्मा न पहनें।','دھندلا / ٹوٹا چشمہ نہ پہنیں۔'],check:['পরিষ্কার? ফিট?','Clean? Fit?','साफ़? फिट?','صاف؟ فٹ؟']},
+"Ear Protection":{do:['উচ্চ শব্দে সবসময় পরো।','Always wear in loud noise.','तेज़ शोर में हमेशा पहनें।','تیز شور میں ہمیشہ پہنیں۔'],dont:['এক কানে পরবে না।','Not in one ear only.','एक कान में न पहनें।','ایک کان میں نہ پہنیں۔'],check:['দুই কানে? ঠিকমতো লাগানো?','Both ears? Fitted?','दोनों कान में? ठीक से लगा?','دونوں کانوں میں؟ ٹھیک سے لگا؟']},
+"Respirator / Mask":{do:['সঠিক ফিল্টার লাগাও, ফিট টেস্ট করো।','Right filter, fit test.','सही फ़िल्टर, फिट टेस्ट।','درست فلٹر، فٹ ٹیسٹ۔'],dont:['ভেজা / ছেঁড়া মাস্ক পরবে না।','No wet / torn mask.','गीला / फटा मास्क न पहनें।','گیلا / پھٹا ماسک نہ پہنیں۔'],check:['ফিল্টার? ফিট?','Filter? Fit?','फ़िल्टर? फिट?','فلٹر؟ فٹ؟']},
+"Gloves":{do:['কাজ অনুযায়ী সঠিক গ্লাভস পরো।','Right gloves for the job.','काम के अनुसार सही दस्ताने।','کام کے مطابق درست دستانے۔'],dont:['ঘূর্ণায়মান মেশিনের কাছে ঢিলা গ্লাভস পরবে না।','No loose gloves near rotating machine.','घूमती मशीन के पास ढीले दस्ताने न पहनें।','گھومتی مشین کے پاس ڈھیلے دستانے نہ پہنیں۔'],check:['ছেঁড়া? সঠিক সাইজ?','Torn? Right size?','फटा? सही साइज़?','پھٹا؟ درست سائز؟']},
+"Safety Shoes":{do:['সবসময় পরে থাকো, লেস বাঁধো।','Always wear, lace tied.','हमेशा पहनें, लेस बाँधें।','ہمیشہ پہنیں، لیس باندھیں۔'],dont:['স্যান্ডেল / খোলা জুতা পরে সাইটে যাবে না।','No sandals / open shoes on site.','साइट पर सैंडल / खुला जूता नहीं।','سائٹ پر سینڈل / کھلا جوتا نہیں۔'],check:['সোল? টো-ক্যাপ?','Sole? Toe-cap?','सोल? टो-कैप?','سول؟ ٹو کیپ؟']},
+"Hi-Vis Vest":{do:['সাইটে সবসময় পরো।','Always wear on site.','साइट पर हमेशा पहनें।','سائٹ پر ہمیشہ پہنیں۔'],dont:['ভেস্ট খুলে রাস্তায় হাঁটবে না।','No walking on road without vest.','वेस्ट के बिना सड़क पर न चलें।','ویسٹ کے بغیر سڑک پر نہ چلیں۔'],check:['পরেছো? ছেঁড়া?','Worn? Torn?','पहना? फटा?','پہنا؟ پھٹا؟']},
+"Full Body Harness":{do:['সব বাকল লাগাও, অ্যাঙ্করে জোড়ো।','All buckles, tie to anchor.','सारे बकल, एंकर से जोड़ें।','سارے بکل، اینکر سے جوڑیں۔'],dont:['অ্যাঙ্কর ছাড়া উপরে যাবে না।','No height without anchor.','एंकर के बिना ऊपर न जाएं।','اینکر کے بغیر اوپر نہ جائیں۔'],check:['বাকল? অ্যাঙ্কর? ল্যানইয়ার্ড?','Buckles? Anchor? Lanyard?','बकल? एंकर? लैनयार्ड?','بکل؟ اینکر؟ لین یارڈ؟']},
+"Face Shield":{do:['গগলসের সাথে পরো।','Wear with goggles.','चश्मे के साथ पहनें।','چشمے کے ساتھ پہنیں۔'],dont:['শুধু শিল্ড দিয়ে ওয়েল্ডিং করবে না।','No welding with shield only.','केवल शील्ड से वेल्डिंग न करें।','صرف شیلڈ سے ویلڈنگ نہ کریں۔'],check:['পরিষ্কার? ফিট?','Clean? Fit?','साफ़? फिट?','صاف؟ فٹ؟']},
+"Lanyard":{do:['হারনেস + অ্যাঙ্কর দুইটাতেই লাগাও।','Connect harness + anchor both.','हार्नेस + एंकर दोनों से जोड़ें।','ہارنس + اینکر دونوں سے جوڑیں۔'],dont:['শক অ্যাবজর্বার ছাড়া ল্যানইয়ার্ড ব্যবহার করবে না।','No lanyard without shock absorber.','शॉक एब्ज़ॉर्बर के बिना लैनयार्ड नहीं।','شاک ابزاربر کے بغیر لین یارڈ نہیں۔'],check:['হুক? অ্যাবজর্বার?','Hook? Absorber?','हुक? एब्ज़ॉर्बर?','ہک؟ ابزاربر؟']},
+"Electrical Insulating Gloves":{do:['ব্যবহারের আগে এয়ার টেস্ট করো।','Air test before use.','इस्तेमाल से पहले एयर टेस्ट करें।','استعمال سے پہلے ایئر ٹیسٹ کریں۔'],dont:['ভেজা / ছেঁড়া গ্লাভস দিয়ে বিদ্যুতের কাজ করবে না।','No wet / torn gloves for electrical work.','गीले / फटे दस्ताने से बिजली का काम नहीं।','گیلے / پھٹے دستانوں سے بجلی کا کام نہیں۔'],check:['টেস্ট? মেয়াদ? ছেঁড়া?','Tested? Expiry? Torn?','टेस्ट? एक्सपायरी? फटा?','ٹیسٹ؟ میعاد؟ پھٹا؟']},
+"Coverall":{do:['সঠিক সাইজ পরো, চেইন লাগাও।','Right size, zip closed.','सही साइज़, ज़िप बंद।','درست سائز، زپ بند۔'],dont:['আগুনের কাজে সাধারণ কভারঅল পরবে না, FR পরো।','No normal coverall for fire work, use FR.','आग के काम में सामान्य कवरऑल नहीं, FR पहनें।','آگ کے کام میں عام کور آل نہیں، FR پہنیں۔'],check:['FR? ফিট?','FR? Fit?','FR? फिट?','FR؟ فٹ؟']},
+"Welding Helmet":{do:['ওয়েল্ডিংয়ের আগে পরো, লেন্স চেক করো।','Wear before welding, check lens.','वेल्डिंग से पहले पहनें, लेंस देखें।','ویلڈنگ سے پہلے پہنیں، لینس دیکھیں۔'],dont:['হেলমেট তুলে ওয়েল্ডিং করবে না।','No welding with helmet up.','हेलमेट उठाकर वेल्डिंग न करें।','ہیلمٹ اٹھا کر ویلڈنگ نہ کریں۔'],check:['লেন্স? ফিট?','Lens? Fit?','लेंस? फिट?','لینس؟ فٹ؟']}
+};
+
+const ADVICE={
+"Bypassing Safety Controls":[
+  ["১. অ্যালার্ম বা ইন্টারলক বাইপাস করা মানে নিজের সতর্কতা সংকেত বন্ধ করা।","২. প্রোডাকশন বাড়াতে সেন্সর ফোর্স বা জাম্পার লাগাবেন না।","৩. লিখিত অনুমোদন ও মোকাবিলা পরিকল্পনা ছাড়া বাইপাস করবেন না।","৪. বাইপাস চলাকালীন ম্যানুয়াল ওয়াচ ও অতিরিক্ত গ্যাস মনিটরিং রাখুন।","৫. কাজ শেষ হলে সঙ্গে সঙ্গে স্বাভাবিক সেফটি অবস্থায় ফিরিয়ে দিন।"],
+  ["1. Bypassing an alarm or interlock silences your early warning.","2. Never force sensors or fit jumpers just to finish faster.","3. Require written approval and a mitigation plan before overriding.","4. Keep manual watches and extra gas monitoring active during bypass.","5. Restore normal protection immediately once the task ends."],
+  ["१. अलार्म या इंटरलॉक बायपास करना अपनी चेतावनी बंद करना है।","२. काम तेज़ करने के लिए सेंसर फ़ोर्स या जम्पर न लगाएं।","३. लिखित अनुमति और बचाव योजना के बिना बायपास न करें।","४. बायपास के दौरान मैनुअल वॉच और अतिरिक्त गैस निगरानी रखें।","५. काम पूरा होते ही सामान्य सुरक्षा स्थिति बहाल करें।"],
+  ["۱۔ الارم یا انٹرلاک بائی پاس کرنا اپنی وارننگ بند کرنا ہے۔","۲۔ کام تیز کرنے کے لیے سینسر فورس یا جمپر نہ لگائیں۔","۳۔ تحریری اجازت اور بچاؤ کے منصوبے کے بغیر بائی پاس نہ کریں۔","۴۔ بائی پاس کے دوران دستی نگرانی اور اضافی گیس چیک رکھیں۔","۵۔ کام ختم ہوتے ہی عام حفاظتی حالت بحال کریں۔"]
+],
+"Confined Space":[
+  ["১. ট্যাংক বা ম্যানহোলে ঢোকার আগে বাইরে থেকে O2, H2S ও LEL টেস্ট করুন।","২. কূপ বা পকেটের নিচে ভারী গ্যাস জমে থাকতে পারে—শুধু ঢাকনা খোলায় ভরসা করবেন না।","৩. রেসকিউ ট্রাইপড ও হুইঞ্চ ছাড়া ভেতরে প্রবেশ করবেন না।","৪. ভেতরের কর্মীর সাথে নিয়মিত ভয়েস বা রেডিও যোগাযোগ রাখুন।","৫. কেউ অজ্ঞান হলে ভেতরে ঝাঁপ দেবেন না; রেসকিউ টিম ডাকুন।"],
+  ["1. Test O2, H2S, and LEL from outside before breaking plane.","2. Heavy gases settle in sumps—never trust an open hatch alone.","3. Do not enter without a rescue tripod, winch, and retrieval plan.","4. Maintain continuous voice or radio checks with the entrant.","5. Never rush in to rescue a collapsed worker; summon the rescue team."],
+  ["१. टैंक या मैनहोल में जाने से पहले बाहर से O2, H2S और LEL जांचें।","२. गड्ढों में भारी गैस जमा हो सकती है—सिर्फ़ ढक्कन खुलने पर भरोसा न करें।","३. रेस्क्यू ट्राइपॉड और बचाव योजना के बिना अंदर न जाएं।","४. अंदर के व्यक्ति से लगातार आवाज़ या रेडियो संपर्क रखें।","५. कोई बेहोश हो जाए तो खुद न कूदें; रेस्क्यू टीम बुलाएं।"],
+  ["۱۔ ٹینک یا مین ہول میں جانے سے پہلے باہر سے O2، H2S اور LEL چیک کریں۔","۲۔ گڑھوں میں بھاری گیس جمع ہو سکتی ہے؛ صرف ڈھکن کھلنے پر بھروسہ نہ کریں۔","۳۔ ریسکیو ٹرائی پاڈ اور بچاؤ کے منصوبے کے بغیر اندر نہ جائیں۔","۴۔ اندر موجود فرد سے مسلسل آواز یا ریڈیو رابطہ رکھیں۔","۵۔ کوئی بے ہوش ہو جائے تو خود اندر نہ جائیں؛ ریسکیو ٹیم بلائیں۔"]
+],
+"Driving":[
+  ["১. গাড়ি স্টার্ট করার আগেই চালক ও যাত্রীদের সিটবেল্ট নিশ্চিত করুন।","২. হ্যান্ডস-ফ্রি হলেও জটিল ট্রাফিকে কল বা মেসেজ এড়িয়ে চলুন।","৩. সরু সাইট রোড ও অন্ধ বাঁকে হর্ন ও কম গতি বজায় রাখুন।","৪. রিভার্স করার সময় স্পটার বা ক্যামেরা ছাড়া পেছনে যাবেন না।","৫. বৃষ্টির ভেজা রাস্তায় ব্রেকিং দূরত্ব দ্বিগুণ ধরে রাখুন।"],
+  ["1. Confirm seatbelts for every occupant before putting the vehicle in gear.","2. Avoid calls or messages in heavy traffic even with hands-free.","3. Hold low speed and sound caution on blind corners and narrow lanes.","4. Never reverse blindly without a spotter or verified camera view.","5. Double your stopping distance on wet or oil-slicked roads."],
+  ["१. गाड़ी चलाने से पहले चालक और यात्रियों की सीटबेल्ट पक्की करें।","२. व्यस्त ट्रैफ़िक में हैंड्स-फ़्री होने पर भी कॉल या मैसेज से बचें।","३. तंग रास्तों और अंधे मोड़ों पर धीमी गति रखें।","४. स्पॉटर या कैमरे के बिना गाड़ी पीछे न लें।","५. गीली सड़क पर रुकने की दूरी दोगुनी मानकर चलें।"],
+  ["۱۔ گاڑی چلانے سے پہلے ڈرائیور اور مسافروں کی سیٹ بیلٹ یقینی بنائیں۔","۲۔ مصروف ٹریفک میں ہینڈز فری پر بھی کال یا میسج سے گریز کریں۔","۳۔ تنگ راستوں اور اندھے موڑوں پر کم رفتار رکھیں۔","۴۔ اسپاٹر یا کیمرے کے بغیر گاڑی ریورس نہ کریں۔","۵۔ گیلی سڑک پر رکنے کا فاصلہ دگنا رکھیں۔"]
+],
+"Energy Isolation":[
+  ["১. ব্রেকার অফ করাই যথেষ্ট নয়—নিজের পার্সোনাল লক (LOTO) লাগান।","২. স্টার্ট বাটন চেপে 'Try/Test' করে জিরো এনার্জি নিশ্চিত করুন।","৩. হাইড্রোলিক ও নিউম্যাটিক লাইনের অবশিষ্ট চাপ নিরাপদে ছাড়ুন।","৪. ক্যাপাসিটর বা ব্যাটারি ব্যাংক থাকলে ডিসচার্জ ও গ্রাউন্ড যাচাই করুন।","৫. গ্রুপ লকের ক্ষেত্রে প্রতিটি কর্মীর আলাদা লক থাকা চাই।"],
+  ["1. Switching off is not isolation—apply your personal LOTO lock.","2. Perform a try/test start check to confirm zero energy.","3. Bleed trapped hydraulic, pneumatic, and spring energy safely.","4. Verify discharge and earthing on capacitors or battery banks.","5. In group work, every exposed worker needs their own lock."],
+  ["१. केवल स्विच ऑफ़ काफ़ी नहीं—अपना पर्सनल LOTO लॉक लगाएं।","२. ट्राई/टेस्ट करके शून्य ऊर्जा की पुष्टि करें।","३. हाइड्रोलिक, न्यूमैटिक और स्प्रिंग का बचा दबाव सुरक्षित निकालें।","४. कैपेसिटर या बैटरी बैंक में डिस्चार्ज व अर्थिंग जांचें।","५. ग्रुप काम में हर व्यक्ति का अपना लॉक होना चाहिए।"],
+  ["۱۔ صرف آف کرنا کافی نہیں؛ اپنا ذاتی LOTO لاک لگائیں۔","۲۔ ٹرائی/ٹیسٹ کے ذریعے صفر توانائی کی تصدیق کریں۔","۳۔ ہائیڈرولک، نیومیٹک اور اسپرنگ کا دباؤ محفوظ طریقے سے خارج کریں۔","۴۔ کیپسیٹر یا بیٹری بینک میں ڈسچارج اور ارتھنگ چیک کریں۔","۵۔ گروپ کام میں ہر کارکن کا اپنا لاک ہونا ضروری ہے۔"]
+],
+"Hot Work":[
+  ["১. স্পার্ক ছিটকে যাওয়ার আগে ১০ মিটারের মধ্যে দাহ্য তরল ও কাগজ সরান।","২. ড্রেন, ক্যাবল ট্রে ও ফাটলগুলো ফায়ার ব্ল্যাঙ্কেট দিয়ে সিল করুন।","৩. গ্যাস সিলিন্ডারে ফ্ল্যাশব্যাক অ্যারেস্টার লাগানো আছে কি না দেখুন।","৪. হট ওয়ার্ক শেষে অন্তত ৩০–৬০ মিনিট ফায়ার ওয়াচ সক্রিয় রাখুন।","৫. তরলভর্তি বা পুরোনো কেমিক্যাল ড্রামে সরাসরি কাটিং/ওয়েল্ডিং করবেন না।"],
+  ["1. Clear flammables, rags, and dry brush within the spark radius.","2. Seal drains, cable trenches, and gaps with fire-rated blankets.","3. Verify flashback arrestors are fitted on fuel and oxygen lines.","4. Keep the fire watch active for 30–60 minutes after welding stops.","5. Never cut or weld drums or tanks with unknown residue."],
+  ["१. चिंगारी के दायरे से ज्वलनशील तरल, कपड़े और कचरा हटाएं।","२. नालियों, केबल ट्रे और दरारों को फ़ायर ब्लैंकेट से ढकें।","३. गैस लाइनों पर फ़्लैशबैक अरेस्टर की जांच करें।","४. काम रुकने के बाद ३०–६० मिनट तक फ़ायर वॉच रखें।","५. अवशेष वाले ड्रम या टैंक पर वेल्डिंग या कटिंग न करें।"],
+  ["۱۔ چنگاری کے دائرے سے آتش گیر مائع، کپڑے اور کچرا ہٹائیں۔","۲۔ نالیوں، کیبل ٹرے اور دراڑوں کو فائر بلینکٹ سے ڈھانپیں۔","۳۔ گیس لائنوں پر فلیش بیک اریسٹر چیک کریں۔","۴۔ کام ختم ہونے کے بعد ۳۰ سے ۶۰ منٹ تک فائر واچ رکھیں۔","۵۔ باقیات والے ڈرم یا ٹینک پر ویلڈنگ یا کٹنگ نہ کریں۔"]
+],
+"Line of Fire":[
+  ["১. ঝুলন্ত লোড, বুমের নিচে বা টার্নিং রেডিয়াসের ভেতরে দাঁড়াবেন না।","২. ফ্ল্যাঞ্জ বোল্ট খোলার সময় স্প্রে শিল্ড ও শরীরের কোণ ঠিক রাখুন।","৩. টানটান তার, উইঞ্চ কেবল বা স্ন্যাপ-ব্যাক জোন থেকে দূরে থাকুন।","৪. গ্রাইন্ডিং ডিস্ক ভাঙলে টুকরো কোন দিকে ছিটকাতে পারে তা ভাবুন।","৫. কাজের আগে নিরাপদ সরে যাওয়ার (escape) পথ খোলা রাখুন।"],
+  ["1. Stay clear of suspended loads, boom swing arcs, and pinch points.","2. Angle your body and use shields when cracking pressurized flanges.","3. Keep out of snap-back zones near tensioned ropes and winches.","4. Anticipate wheel-burst trajectories during grinding or cutting.","5. Keep an unobstructed escape route before starting any task."],
+  ["१. लटके लोड, बूम के घूमने के दायरे और पिंच पॉइंट से दूर रहें।","२. प्रेशर वाले फ़्लैंज खोलते समय शील्ड और सुरक्षित कोण रखें।","३. खिंची रस्सियों और विंच के स्नैप-ব্যাক ज़ोन से बचें।","४. ग्राइंडिंग में डिस्क टूटने की संभावित दिशा समझें।","५. काम से पहले निकलने का रास्ता खुला रखें।"],
+  ["۱۔ لٹکے لوڈ، بوم کے گھومنے کے دائرے اور پنچ پوائنٹس سے دور رہیں۔","۲۔ پریشر والے فلینج کھولتے وقت شیلڈ اور محفوظ زاویہ رکھیں۔","۳۔ کھنچی رسیوں اور ونچ کے اسنیپ بیک زون سے بچیں۔","۴۔ گرائنڈنگ میں ڈسک ٹوٹنے کا ممکنہ رخ سمجھیں۔","۵۔ کام سے پہلے نکلنے کا راستہ کھلا رکھیں۔"]
+],
+"Safe Mechanical Lifting":[
+  ["১. স্লিংয়ের WLL ও কোণ (angle) হিসাব করে লোডের ওজন মেলান।","২. ধারালো কোণায় স্লিং কাটা ঠেকাতে সফট প্যাডিং ব্যবহার করুন।","৩. আউটরিগার প্যাড নরম মাটিতে ধসছে কি না লিফটের আগেই দেখুন।","৪. ট্যাগ লাইন ব্যবহার করুন; হাত দিয়ে লোড ঠেলে স্থির করবেন না।","৫. দমকা বাতাস বা বজ্রপাতের সতর্কতায় লিফট সাথে সাথে স্থগিত করুন।"],
+  ["1. Match load weight against sling WLL and rigging angles.","2. Use corner protectors so sharp edges do not sever web slings.","3. Check outrigger cribbing on soft ground before taking weight.","4. Control loads with tag lines—never push a swinging load by hand.","5. Suspend lifting immediately in high gusts or lightning alerts."],
+  ["१. लोड के वज़न के अनुसार स्लिंग WLL और कोण जांचें।","२. तेज़ किनारों पर स्लिंग बचाने के लिए पैडिंग लगाएं।","३. उठाने से पहले नरम ज़मीन पर आउट्रिगर पैड जांचें।","४. टैग लाइन का उपयोग करें; हाथ से झूलता लोड न रोकें।","५. तेज़ हवा या बिजली चमकने पर लिफ़्ट रोक दें।"],
+  ["۱۔ لوڈ کے وزن کے مطابق سلنگ WLL اور زاویہ چیک کریں۔","۲۔ تیز کناروں پر سلنگ بچانے کے لیے پیڈنگ لگائیں۔","۳۔ اٹھانے سے پہلے نرم زمین پر آؤٹ ٹرگر پیڈ چیک کریں۔","۴۔ ٹیگ لائن استعمال کریں؛ ہاتھ سے جھولتا لوڈ نہ روکیں۔","۵۔ تیز ہوا یا بجلی چمکنے پر لفٹ روک دیں۔"]
+],
+"Work Authorisation":[
+  ["১. মৌখিক আশ্বাসে নয়—সাইটে বৈধ পারমিট (PTW) যাচাই করে কাজ শুরু করুন।","২. SIMOPS দেখুন: পাশের টিমের কাজ আপনার এলাকায় ঝুঁকি তৈরি করছে কি না।","৩. পারমিটের মেয়াদ শেষ হলে কাজ থামিয়ে রিনিউ বা ক্লোজ করুন।","৪. টুলবক্স টকে জরুরি নম্বর ও অ্যাসেম্বলি পয়েন্ট সবাইকে মনে করান।","৫. জটিল কাজে JSA/TRA-এর প্রতিটি ধাপ ফিল্ডে মিলিয়ে নিন।"],
+  ["1. Verify a signed PTW at the jobsite—never act on verbal instructions.","2. Check SIMOPS so nearby contractors do not create conflicting hazards.","3. Stop and re-authorize when permit hours expire or scope shifts.","4. Confirm emergency numbers and muster points during the toolbox talk.","5. Walk down JSA/TRA controls against actual field conditions."],
+  ["१. मौखिक बात पर नहीं—साइट पर मान्य PTW देखकर काम शुरू करें।","२. SIMOPS जांचें कि पास के काम से नया ख़तरा तो नहीं है।","३. परमिट समाप्त होने या काम बदलने पर रुकें और नवीनीकरण करें।","४. टूलबॉक्स टॉक में आपात नंबर और मस्टर पॉइंट दोहराएं।","५. JSA/TRA के बचाव वास्तविक जगह से मिलाएं।"],
+  ["۱۔ زبانی بات پر نہیں؛ سائٹ پر درست PTW دیکھ کر کام شروع کریں۔","۲۔ SIMOPS چیک کریں کہ قریبی کام سے نیا خطرہ تو نہیں۔","۳۔ پرمٹ ختم ہونے یا کام بدلنے پر رکیں اور تجدید کرائیں۔","۴۔ ٹول باکس ٹاک میں ہنگامی نمبر اور مسٹر پوائنٹ دہرائیں۔","۵۔ JSA/TRA کے اقدامات اصل جگہ سے ملائیں۔"]
+],
+"Working at Height":[
+  ["১. ডাবল ল্যানইয়ার্ড বা রেট্র্যাক্টেবল দিয়ে স্থানান্তরের সময়ও ১০০% টাই-অফ রাখুন।","২. অ্যাঙ্কর পয়েন্টের নিচে নয়—সমান বা উঁচুতে নির্বাচন করলে ফল ক্লিয়ারেন্স বাঁচে।","৩. স্ক্যাফোল্ড ট্যাগ সবুজ ও গার্ডরেইল/টো-বোর্ড সম্পূর্ণ কি না দেখুন।","৪. রেঞ্চ, বোল্ট ও ফোন টুল-ল্যানইয়ার্ডে বেঁধে রাখুন যাতে নিচে না পড়ে।","৫. সাসপেনশন ট্রমা মোকাবিলায় উদ্ধার পরিকল্পনা প্রস্তুত রাখুন।"],
+  ["1. Keep 100% tie-off with twin lanyards or SRLs even while crossing.","2. Choose anchors at or above D-ring height to preserve fall clearance.","3. Confirm a current scaffold tag plus intact guardrails and toe-boards.","4. Tether wrenches, fasteners, and radios so dropped tools cannot strike below.","5. Verify a rescue plan for suspension trauma before climbing."],
+  ["१. ट्विन लैनयार्ड या SRL से चलते समय भी १००% टाई-ऑफ़ रखें।","२. एंकर डी-रिंग के बराबर या ऊपर रखें ताकि फ़ॉल क्लीयरेंस रहे।","३. हरी स्कैफ़ोल्ड टैग, रेलिंग और टो-बोर्ड पूरे होने की जांच करें।","४. औज़ार और फ़ोन बांधकर रखें ताकि नीचे न गिरें।","५. सस्पेंशन ट्रॉमा के लिए बचाव योजना तैयार रखें।"],
+  ["۱۔ ٹوئن لین یارڈ یا SRL سے حرکت کرتے وقت بھی ۱۰۰٪ ٹائی آف رکھیں۔","۲۔ اینکر ڈی رنگ کے برابر یا اوپر رکھیں تاکہ فال کلیئرنس رہے۔","۳۔ ہرا اسکیفولڈ ٹیگ، ریلنگ اور ٹو بورڈ مکمل ہونے کی جانچ کریں۔","۴۔ اوزار اور فون باندھ کر رکھیں تاکہ نیچے نہ گریں۔","۵۔ سسپنشن ٹراما کے لیے ریسکیو پلان تیار رکھیں۔"]
+],
+"Stop Work Authority":[
+  ["১. ঝুঁকি দেখলে অনুমতির অপেক্ষা না করে সাথে সাথে কাজ থামান।","২. কাজ থামানো কারও বিরুদ্ধে অভিযোগ নয়—এটি জীবন বাঁচানোর অধিকার।","৩. কেউ কাজ থামালে তর্ক না করে যৌথভাবে সমাধান খুঁজুন।","৪. সমস্যা সমাধান ও সাইন-অফ না হওয়া পর্যন্ত পুনরায় চালু করবেন না।","৫. নিরাপদ হস্তক্ষেপের অভিজ্ঞতা টিম মিটিংয়ে শেয়ার করুন।"],
+  ["1. Stop the task immediately on spotting a hazard—do not wait for sign-off.","2. Stopping work is a life-saving right, not a personal complaint.","3. Thank anyone who pauses a job and resolve the hazard together.","4. Do not restart until controls are verified and signed off.","5. Share stop-work lessons openly so peers learn without fear."],
+  ["१. ख़तरा दिखते ही तुरंत काम रोकें—मंज़ूरी का इंतज़ार न करें।","२. काम रोकना शिकायत नहीं, जीवन बचाने का अधिकार है।","३. कोई काम रोके तो बहस के बजाय मिलकर समाधान निकालें।","४. सुधार और पुष्टि होने तक काम दोबारा शुरू न करें।","५. बिना डर के सीखे गए सबक टीम से साझा करें।"],
+  ["۱۔ خطرہ نظر آتے ہی فوراً کام روکیں؛ منظوری کا انتظار نہ کریں۔","۲۔ کام روکنا شکایت نہیں بلکہ جان بچانے کا حق ہے۔","۳۔ کوئی کام روکے تو بحث کے بجائے مل کر حل نکالیں۔","۴۔ اصلاح اور تصدیق تک کام دوبارہ شروع نہ کریں۔","۵۔ بغیر خوف کے سیکھے گئے سبق ٹیم سے بانٹیں۔"]
+],
+"Helmet":[
+  ["১. শেলের ভেতরের সাসপেনশন স্ট্র্যাপ মাথা ও শেলের মাঝে গ্যাপ রাখে।","২. চিন স্ট্র্যাপ বাঁধা না থাকলে পড়ে গেলে হেলমেট খুলে যাবে।","৩. হেলমেটের ভেতরে স্টিকার, তেল বা সলভেন্ট লাগিয়ে শেল দুর্বল করবেন না।","৪. ভারী আঘাত বা ক্ষয় দেখা গেলে মেয়াদ বাকি থাকলেও বদলে ফেলুন।","৫. সূর্যের তাপে ড্যাশবোর্ডে ফেলে রাখলে প্লাস্টিক ভঙ্গুর হয়।"],
+  ["1. Internal suspension straps preserve the gap that absorbs impact.","2. An unfastened chin strap lets the helmet fly off during a fall.","3. Avoid solvents, paints, or harsh adhesives that weaken the shell.","4. Retire a helmet after any heavy blow even before its expiry date.","5. Prolonged dashboard heat degrades polycarbonate shells faster."],
+  ["१. अंदरूनी सस्पेंशन स्ट्रैप सिर और शेल के बीच गैप बनाए रखता है।","२. चिन स्ट्रैप न हो तो गिरने पर हेलमेट निकल जाएगा।","३. शेल को कमज़ोर करने वाले सॉल्वेंट या रंग न लगाएं।","४. भारी चोट लगने पर एक्सपायरी से पहले भी हेलमेट बदलें।","५. तेज़ धूप और डैशबोर्ड की गर्मी से शेल खराब होता है।"],
+  ["۱۔ اندرونی سسپنشن اسٹریپ سر اور شیل کے درمیان فاصلہ رکھتا ہے۔","۲۔ چن اسٹریپ نہ ہو تو گرنے پر ہیلمٹ اتر جائے گا۔","۳۔ شیل کمزور کرنے والے سالوینٹس یا رنگ نہ لگائیں۔","۴۔ شدید چوٹ لگنے پر میعاد سے پہلے بھی ہیلمٹ بدلیں۔","۵۔ تیز دھوپ اور ڈیش بورڈ کی گرمی شیل خراب کرتی ہے۔"]
+],
+"Safety Goggles":[
+  ["১. ডাইরেক্ট ভেন্ট গগলস কেমিক্যাল ছিটায় নয়—ইনডাইরেক্ট ভেন্ট বেছে নিন।","২. অ্যান্টি-ফগ কোটিং বাঁচাতে গগলস শুকনো কাপড়ে ঘষে পরিষ্কার করবেন না।","৩. সাধারণ চশমার ওপর পরলে ফ্রেমে ফাঁক তৈরি হয়ে ধুলা ঢুকতে পারে।","৪. লেন্সে গভীর আঁচড় পড়লে আলো ছড়িয়ে দৃষ্টি বিভ্রম ঘটে।","৫. ব্যবহার শেষে কেসে রাখুন যাতে চাপ লেগে বেঁকে না যায়।"],
+  ["1. Choose indirect-vented goggles for liquid splashes rather than direct vents.","2. Rinse grit first instead of dry-rubbing anti-fog lenses.","3. Watch for gaps over prescription glasses that let dust bypass.","4. Replace deeply scratched lenses that scatter glare and distort vision.","5. Store in a hard case so straps and frames do not warp."],
+  ["१. तरल छींटों के लिए डायरेक्ट नहीं, इनडायरेक्ट वेंट गॉगल्स चुनें।","२. एंटी-फ़ॉग लेंस को सूखा न रगड़ें; पहले धोएं।","३. सामान्य चश्मे के ऊपर पहनने पर किनारे से धूल जा सकती है।","४. गहरी खरोंच वाले लेंस से चकाचौंध बढ़ती है।","५. आकार बचाने के लिए केस में रखें।"],
+  ["۱۔ مائع چھینٹوں کے لیے ڈائریکٹ نہیں، ان ڈائریکٹ وینٹ چشمہ لیں۔","۲۔ اینٹی فوگ لینس خشک نہ رگڑیں؛ پہلے دھوئیں۔","۳۔ عام چشمے کے اوپر پہننے پر کنارے سے گرد جا سکتی ہے۔","۴۔ گہری خراش والے لینس سے روشنی پھیلتی ہے۔","۵۔ شکل برقرار رکھنے کے لیے کیس میں رکھیں۔"]
+],
+"Ear Protection":[
+  ["১. ফোম ইয়ারপ্লাগ আঙুলে রোল করে কানের খাল টেনে সোজা করে বসান।","২. খুলে রাখার প্রতি মিনিট গড় শব্দের সুরক্ষা মারাত্মকভাবে কমিয়ে দেয়।","৩. চশমার আর্ম ইয়ারমাফ কুশনে ফাঁক তৈরি করলে শব্দ ঢুকে পড়ে।","৪. ডাবল প্রোটেকশন (প্লাগ + মাফ) অত্যন্ত উচ্চ শব্দে কাজে লাগে।","৫. ফাটা বা শক্ত কুশন থাকলে সঙ্গে সঙ্গে নতুন কুশন লাগান।"],
+  ["1. Roll foam plugs tightly and pull the pinna up and back for a seal.","2. Even brief removal slashes your effective noise attenuation.","3. Thick temple arms can break earmuff seals and leak sound.","4. Pair plugs with earmuffs when exposure exceeds high-noise thresholds.","5. Swap hardened or split cushions immediately."],
+  ["१. फ़ोम प्लग को रोल करके कान खींचते हुए सही सील बनाएं।","२. थोड़ी देर भी हटाने से शोर से बचाव काफ़ी कम हो जाता है।","३. मोटे चश्मे की डंडी से ईयरमफ़ की सील टूट सकती है।","४. बहुत तेज़ शोर में प्लग और मफ़ दोनों लगाएं।","५. सख़्त या फटे कुशन तुरंत बदलें।"],
+  ["۱۔ فوم پلگ رول کر کے کان کھینچتے ہوئے درست سیل بنائیں۔","۲۔ تھوڑی دیر بھی ہٹانے سے شور کا تحفظ کافی کم ہو جاتا ہے۔","۳۔ موٹے چشمے کی ڈنڈی سے ایئر مف کی سیل ٹوٹ سکتی ہے۔","۴۔ شدید شور میں پلگ اور مف دونوں استعمال کریں۔","۵۔ سخت یا پھٹے کشن فوراً تبدیل کریں۔"]
+],
+"Respirator / Mask":[
+  ["১. ধুলা (P/N), অ্যাসিড গ্যাস বা অর্গানিক ভেপার অনুযায়ী কার্টিজ মেলান।","২. মুখের দাড়ি রেসপিরেটরের রাবার সিলের নিচে ফাঁক তৈরি করে।","৩. প্রতিবার পরার পর পজিটিভ ও নেগেটিভ প্রেসার সিল চেক করুন।","৪. রেসপিরেটর গন্ধ বা স্বাদ টের পেলে সাথে সাথে কার্টিজ বদলান।","৫. জীবাণুমুক্ত সিল করা ব্যাগে রাখুন; বাতাসে খোলা ফেলে রাখবেন না।"],
+  ["1. Match cartridges to the exact hazard—particulates, organics, or acid gas.","2. Facial hair under the seal prevents a reliable airtight fit.","3. Run positive- and negative-pressure seal checks every time you don it.","4. Exit and replace cartridges at the first sign of breakthrough odor.","5. Store in a sealed clean bag rather than hanging in contaminated air."],
+  ["१. धूल, ऑर्गेनिक वेपर या एसिड गैस के हिसाब से कार्ट्रिज चुनें।","२. सील के नीचे दाढ़ी होने से हवा लीक हो सकती है।","३. हर बार पहनने पर पॉज़िटिव और नेगेटिव सील जांचें।","४. गंध या स्वाद आते ही कार्ट्रिज बदलें।","५. दूषित हवा में लटकाने के बजाय बंद बैग में रखें।"],
+  ["۱۔ گرد، آرگینک ویپر یا ایسڈ گیس کے مطابق کارٹریج منتخب کریں۔","۲۔ سیل کے نیچے داڑھی ہونے سے ہوا لیک ہو سکتی ہے۔","۳۔ ہر بار پہننے پر پازیٹو اور نیگیٹو سیل چیک کریں۔","۴۔ بو یا ذائقہ محسوس ہوتے ہی کارٹریج بدلیں۔","۵۔ آلودہ ہوا میں لٹکانے کے بجائے بند بیگ میں رکھیں۔"]
+],
+"Gloves":[
+  ["১. ড্রিল, লেদ বা বেল্টের কাছে ঢিলা কাফ গ্লাভস টেনে নিতে পারে।","২. কাজের ঝুঁকি অনুযায়ী কাট, তাপ বা কেমিক্যাল রেটিং বেছে নিন।","৩. গ্লাভসের ভেতর তরল ঢুকলে ধুয়ে শুকিয়ে তারপর পরুন।","৪. পাতলা ডিসপোজেবল গ্লাভস দিয়ে ধারালো ধাতু ধরবেন না।","৫. গ্লাভস পরা অবস্থাতেও হাতের অবস্থান পিঞ্চ পয়েন্ট থেকে দূরে রাখুন।"],
+  ["1. Loose cuffs can snag and pull hands into drills, lathes, or rollers.","2. Match EN/ANSI cut, heat, or chemical ratings to the actual task.","3. Flush and dry inside liners if liquids ever breach the cuff.","4. Never handle sheet metal or burrs in thin examination gloves.","5. Keep fingers clear of pinch points even when gloved."],
+  ["१. ड्रिल या रोलर के पास ढीले कफ़ मशीन में फंस सकते हैं।","२. काम के अनुसार कट, गर्मी या केमिकल रेटिंग चुनें।","३. अंदर तरल जाए तो धोकर सुखाकर ही पहनें।","४. पतले दस्तानों से तेज़ धार वाली चादर न पकड़ें।","५. दस्ताने पहनकर भी पिंच पॉइंट से दूर रहें।"],
+  ["۱۔ ڈرل یا رولر کے پاس ڈھیلے کف مشین میں پھنس سکتے ہیں۔","۲۔ کام کے مطابق کٹ، گرمی یا کیمیکل ریٹنگ منتخب کریں۔","۳۔ اندر مائع جائے تو دھو کر خشک کر کے پہنیں۔","۴۔ پتلے دستانوں سے تیز دھار چادر نہ پکڑیں۔","۵۔ دستانے پہن کر بھی پنچ پوائنٹس سے دور رہیں۔"]
+],
+"Safety Shoes":[
+  ["১. স্টিল বা কম্পোজিট টো-ক্যাপ ভারী আঘাতে আঙুল চাপা ঠেকায়।","২. খোলা লেস সিঁড়ি বা গ্র্যাটিংয়ে আটকে হোঁচট খাওয়াতে পারে।","৩. তেল ও গ্রিজের কাজে অ্যান্টি-স্লিপ আউটসোল জরুরি।","৪. পেরেক বা স্ক্র্যাপের এলাকায় পাংচার-রেজিস্ট্যান্ট মিডসোল দেখুন।","৫. ভেজা জুতা রাতে ভেন্টেড জায়গায় শুকিয়ে পরুন।"],
+  ["1. Steel or composite toe caps protect toes from crushing impacts.","2. Loose laces can catch on stairs or grating and cause trips.","3. Prioritize slip-resistant treads where oils or coolants spill.","4. Look for puncture-resistant midsoles around nails and scrap.","5. Air-dry soaked boots away from direct heat sources."],
+  ["१. स्टील या कंपोज़िट टो-कैप भारी चोट से उंगलियां बचाता है।","२. ढीले लेस सीढ़ी या ग्रैटिंग में फंस सकते हैं।","३. तेल या कूलेंट वाली जगह पर एंटी-स्लिप सोल चुनें।","४. कील व स्क्रैप के लिए पंचर-रेज़िस्टेंट सोल देखें।","५. भीगे जूते सीधी आग के बिना सुखाएं।"],
+  ["۱۔ اسٹیل یا کمپوزٹ ٹو کیپ بھاری چوٹ سے انگلیاں بچاتی ہے۔","۲۔ ڈھیلے لیس سیڑھی یا گریٹنگ میں پھنس سکتے ہیں۔","۳۔ تیل یا کولنٹ والی جگہ اینٹی سلپ سول منتخب کریں۔","۴۔ کیل اور اسکریپ کے لیے پنکچر ریزسٹنٹ سول دیکھیں۔","۵۔ گیلے جوتے براہِ راست آگ کے بغیر سکھائیں۔"]
+],
+"Hi-Vis Vest":[
+  ["১. রিফ্লেক্টিভ স্ট্রিপ হেডলাইটের আলো ফিরিয়ে রাতের দৃশ্যমানতা বাড়ায়।","২. ফর্কলিফট ও ডাম্পার জোনে ধুলা বা কাদায় ঢেকে গেলে কাজ কমে।","৩. ব্রেক-অ্যাওয়ে ফিচার থাকলে ঘূর্ণায়মান অংশে আটকালে খুলে যায়।","৪. ব্যাকপ্যাক বা লম্বা কোটের নিচে ঢেকে পরবেন না।","৫. ফ্লুরোসেন্ট রঙ ফিকে হলে নতুন ভেস্ট নিন।"],
+  ["1. Retroreflective bands bounce headlights back for night visibility.","2. Mud or dust over stripes cancels out high-visibility protection.","3. Break-away panels release if caught near moving equipment.","4. Do not hide the vest under backpacks or long outer coats.","5. Replace faded fluorescent fabric that no longer stands out."],
+  ["१. रिफ़्लेक्टिव पट्टियां हेडलाइट की रोशनी से रात में दिखने में मदद करती हैं।","२. कीचड़ या धूल से पट्टियां ढकने पर सुरक्षा घटती है।","३. ब्रेक-अवे डिज़ाइन फंसने पर जल्दी अलग हो सकता है।","४. बैग या लंबे कोट के नीचे न छिपाएं।","५. फीका पड़ने पर जैकेट बदलें।"],
+  ["۱۔ ریفلیکٹیو پٹیاں ہیڈلائٹ کی روشنی سے رات میں نظر آتی ہیں۔","۲۔ کیچڑ یا گرد سے پٹیاں ڈھکنے پر تحفظ کم ہوتا ہے۔","۳۔ بریک اوے ڈیزائن پھنسنے پر جلد الگ ہو سکتا ہے۔","۴۔ بیگ یا لمبے کوٹ کے نیچے نہ چھپائیں۔","۵۔ رنگ اڑنے پر جیکٹ تبدیل کریں۔"]
+],
+"Full Body Harness":[
+  ["১. লেগ, চেস্ট ও শোল্ডার স্ট্র্যাপ ঠিকমতো টাইট করে স্ল্যাক কমান।","২. ডর্সাল (পিঠের) D-রিং ফল অ্যারেস্টে এবং সাইড রিং পজিশনিংয়ে থাকে।","৩. পড়ে গেলে নিচে কতটা ক্লিয়ারেন্স লাগবে তা আগে হিসাব করুন।","৪. ফল অ্যারেস্টে পড়া হারনেস আর ব্যবহার করবেন না—রিজেক্ট করুন।","৫. দাগ, কেমিক্যাল পোড়া বা ছেঁড়া সেলাই দেখলে বাতিল করুন।"],
+  ["1. Snug leg, chest, and shoulder straps limit dangerous slack.","2. Use the dorsa<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Life Saving Rules — 4 Languages</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f7;color:#102a56;font-family:system-ui,-apple-system,sans-serif}
+header{background:linear-gradient(135deg,#0b3d91,#1c5cff);color:#fff;padding:22px 16px 16px;text-align:center;border-radius:0 0 22px 22px;box-shadow:0 4px 16px rgba(11,61,145,.2)}
+header h1{margin:0;font-size:26px}
+header p{margin:6px 0 0;opacity:.92;font-size:14px}
+.langs{display:flex;gap:6px;justify-content:center;margin:14px 0 0;flex-wrap:wrap}
+.langs button{background:rgba(255,255,255,.22);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;font-size:13px}
+.langs button.on{background:#fff;color:#0b3d91}
+.progressBarWrap{max-width:480px;margin:12px auto 0;padding:0 12px}
+.progressCard{background:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:13px}
+.progressTop{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.bar{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.barFill{height:100%;background:linear-gradient(90deg,#1c5cff,#00b894);transition:width .3s ease}
+.tabs{display:flex;gap:8px;padding:12px;max-width:480px;margin:0 auto}
+.tabs button{flex:1;padding:11px 6px;border:0;border-radius:12px;background:#fff;font-weight:800;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.08);font-size:13px;color:#102a56}
+.tabs button.on{background:#1c5cff;color:#fff}
+main{max-width:480px;margin:0 auto;padding:0 12px 36px}
+.search{width:100%;padding:12px 14px;border:1px solid #d5dded;border-radius:12px;font-size:16px;margin:4px 0 12px;background:#fff}
+.list{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:12px;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.07);text-align:left;width:100%;border:2px solid transparent}
+.row.done{border-color:#00b894;background:#f4fffb}
+.row .icon{flex:none;line-height:0}
+.row .icon svg{width:76px;height:76px}
+.row .info{flex:1;min-width:0}
+.row .num{font-size:12px;color:#888;font-weight:700}
+.row .name{font-size:17px;font-weight:800;line-height:1.3}
+.row .hint{font-size:12px;color:#1c5cff;margin-top:4px;font-weight:600}
+.row .badge{background:#eef2ff;color:#1c5cff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.row.done .badge{background:#00b894;color:#fff}
+.detail{background:#fff;border-radius:20px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+.detail .icon{display:block;text-align:center;margin:6px auto 12px;line-height:0}
+.detail .icon svg{width:140px;height:140px}
+.detail h2{text-align:center;font-size:24px;margin:0 0 14px}
+.box{border-radius:14px;padding:14px;margin:10px 0}
+.box.green{background:#e8f8ec;border:1px solid #b8e6c3}
+.box.red{background:#fdecec;border:1px solid #f5b5b5}
+.box.blue{background:#eaf2ff;border:1px solid #a8c6ff}
+.box.yellow{background:#fff8e1;border:1px solid #ffd95e}
+.box.orange{background:#fff1e6;border:1px solid #ffb27a}
+.box h3{margin:0 0 6px;font-size:16px}
+.box p{margin:0;font-size:15px;line-height:1.6}
+.checkPanel{background:#f0f6ff;border:2px dashed #1c5cff;border-radius:16px;padding:14px;margin-top:14px;text-align:center}
+.checkPanel h3{margin:0 0 6px;font-size:16px;color:#0b3d91}
+.checkPanel .sub{font-size:12px;color:#475569;margin-bottom:10px}
+.ticks{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.tickBtn{padding:10px 0;border:2px solid #cbd5e1;border-radius:10px;background:#fff;font-weight:800;font-size:14px;color:#475569;cursor:pointer;transition:.15s}
+.tickBtn.checked{background:#00b894;border-color:#00b894;color:#fff;box-shadow:0 2px 6px rgba(0,184,148,.35)}
+.adviceBtn{display:block;width:100%;padding:12px;border:2px solid #1c5cff;border-radius:12px;background:#fff;color:#1c5cff;font-weight:800;font-size:16px;cursor:pointer;margin-top:12px}
+.adviceBox{display:none;background:#fff8e1;border:1px solid #ffd95e;border-radius:14px;padding:14px;margin-top:12px}
+.adviceBox.open{display:block}
+.adviceBox p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.adviceBox b{color:#b26a00}
+.back{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:#1c5cff;color:#fff;font-weight:800;font-size:16px;cursor:pointer;margin-top:14px}
+
+.lockBanner{background:#fff8e1;border:1.5px solid #f59e0b;border-radius:14px;padding:12px 14px;margin-bottom:12px;text-align:start;font-size:13px;color:#78350f}
+.lockBannerTop{display:flex;align-items:center;justify-content:space-between;font-weight:800;margin-bottom:6px;color:#92400e}
+.reqList{background:#fff;border-radius:10px;padding:8px 12px;border:1px solid #fde68a;margin-top:6px}
+.reqItem{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:12px;font-weight:700;border-bottom:1px solid #fef3c7}
+.reqItem:last-child{border-bottom:0}
+.reqOk{color:#00a37a}
+.reqWait{color:#d97706}
+
+.certWrap{position:relative;background:linear-gradient(145deg,#ffffff,#f0f5ff);border:3px solid #0b3d91;border-radius:20px;padding:8px;box-shadow:0 12px 32px rgba(11,61,145,.18)}
+.certInner{border:2px dashed #1c5cff;border-radius:14px;padding:20px 15px;text-align:center;position:relative;overflow:hidden;background:radial-gradient(circle at top right,rgba(28,92,255,.07),transparent 55%),radial-gradient(circle at bottom left,rgba(0,184,148,.08),transparent 55%)}
+.certRibbon{display:inline-block;background:linear-gradient(135deg,#0b3d91,#1c5cff);color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px;padding:5px 14px;border-radius:999px;text-transform:uppercase;margin-bottom:8px}
+.certInner h2{margin:6px 0;font-size:22px;color:#0b3d91}
+.certPledge{font-size:13px;line-height:1.6;color:#334155;margin:8px 0 12px}
+.certNameBox{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 16px;border-radius:12px;border-bottom:2px solid #cbd5e1;background:rgba(255,255,255,.75);margin:6px 0 12px;min-width:74%}
+.certNameBox.locked{border:1.5px dashed #f59e0b;background:#fffbeb;color:#92400e}
+.certNameDisplay{font-size:22px;font-weight:900;color:#0b3d91}
+.certNameBox.locked .certNameDisplay{color:#92400e;font-size:17px}
+.certNameInput{width:92%;padding:10px;text-align:center;font-size:17px;font-weight:700;border:1.5px solid #93c5fd;border-radius:10px;background:#fff;color:#0b3d91;margin-bottom:8px}
+.stickers{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px 0}
+.sticker{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;font-size:11px;font-weight:800;color:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.sticker.s1{background:linear-gradient(135deg,#00b894,#00896b)}
+.sticker.s2{background:linear-gradient(135deg,#1c5cff,#0b3d91)}
+.sticker.s3{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.certMeta{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#fff;border:1px solid #dbeafe;border-radius:12px;padding:10px;margin:12px 0;font-size:12px}
+.certMeta div b{display:block;color:#0b3d91;font-size:13px;margin-top:2px}
+.durationBadge{background:#e8f8ec;border:1.5px solid #00b894;color:#065f46;font-weight:800;font-size:14px;padding:10px;border-radius:12px;margin:10px 0}
+.durationBadge.locked{background:#f1f5f9;border-color:#cbd5e1;color:#475569}
+.sealRow{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}
+.digitalSeal{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#ffd700,#f59e0b);display:flex;align-items:center;justify-content:center;text-align:center;color:#78350f;font-weight:900;font-size:10px;line-height:1.2;border:3px double #fff;box-shadow:0 4px 12px rgba(245,158,11,.4)}
+.printBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:0;border-radius:12px;background:#0b3d91;color:#fff;font-weight:800;font-size:15px;cursor:pointer;margin-top:14px}
+.printBtn.locked{background:#64748b;cursor:not-allowed;opacity:.92}
+.lockMsg{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12px;font-weight:700;display:none}
+.lockMsg.show{display:block}
+.certRef{font-size:11px;color:#64748b;margin-top:10px;line-height:1.4}
+@media print{
+  header,.progressBarWrap,.tabs,.printBtn,.certNameInput,.lockBanner,.lockMsg{display:none!important}
+  body{background:#fff}
+  main{max-width:100%;padding:0}
+  .certWrap{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="appTitle">লাইফ সেভিং রুলস</h1>
+  <p id="appSub">নিরাপদে কাজ করি, নিরাপদে বাড়ি ফিরি</p>
+  <div class="langs" id="langs"></div>
+</header>
+<div class="progressBarWrap">
+  <div class="progressCard">
+    <div class="progressTop">
+      <span id="progLabel"></span>
+      <span id="daysLabel"></span>
+    </div>
+    <div class="bar"><div class="barFill" id="barFill" style="width:0%"></div></div>
+  </div>
+</div>
+<div class="tabs">
+  <button id="tabRules" class="on">Life Saving Rules</button>
+  <button id="tabPPE">PPE</button>
+  <button id="tabCert">Certificate</button>
+</div>
+<main><div id="view"></div></main>
+<script>
+const LANGS=[
+  {code:0,label:'বাংলা',locale:'bn-BD',htmlLang:'bn'},
+  {code:1,label:'English',locale:'en-GB',htmlLang:'en'},
+  {code:2,label:'हिन्दी',locale:'hi-IN',htmlLang:'hi'},
+  {code:3,label:'اردو',locale:'ur-PK',htmlLang:'ur'}
+];
+const UI=[
+ {
+  title:'লাইফ সেভিং রুলস',sub:'নিরাপদে কাজ করি, নিরাপদে বাড়ি ফিরি',rules:'লাইফ সেভিং রুলস',ppe:'PPE',cert:'সার্টিফিকেট',
+  search:'খুঁজুন...',tap:'পড়তে ও টিক মার্ক দিতে ট্যাপ করুন →',benefit:'✅ উপকার',danger:'⚠️ অপকার / বিপদ',
+  do:'✅ করণীয়',dont:'❌ করবেন না',check:'📋 কাজের আগে চেকলিস্ট',adviceBtn:'💡 পরামর্শ দেখুন',
+  adviceTitle:'💡 এই কাজের বিশেষ পরামর্শ',back:'← ফিরে যান',name:'আপনার নাম লিখুন',
+  pledge:'আমি সকল লাইফ সেভিং রুল ও PPE নিয়ম পড়ে ১০ বার করে চর্চা ও মেনে চলার অঙ্গীকার করছি।',
+  ref:'তথ্যসূত্র: IOGP লাইফ সেভিং রুলস। এটি ব্যক্তিগত অঙ্গীকার, কোনো অফিসিয়াল যাচাইকৃত সনদ নয়।',
+  certTitle:'আধুনিক অঙ্গীকার সার্টিফিকেট',
+  checkTitle:'✅ ১০ বার পড়ার টিক মার্ক (এই আইটেম)',checkSub:'প্রতিটি বিষয় মনোযোগ দিয়ে পড়ে একটি করে টিক মার্ক দিন।',
+  progText:'মোট সম্পন্ন',dayText:'দিন চলছে',completed:'সম্পন্ন',
+  previewLockTitle:'🔒 প্রিভিউ মোড — নাম এডিট ও PDF লকড',
+  previewLockSub:'আপনি ডিজিটাল স্টিকারসহ সার্টিফিকেট দেখতে পাচ্ছেন, কিন্তু ২৩০টি টিক মার্ক ও ন্যূনতম ৩০ দিন শেষ না হওয়া পর্যন্ত নাম বদলানো এবং PDF ডাউনলোড বন্ধ থাকবে।',
+  lockedNameText:'নাম লকড (সম্পন্ন হলে আনলক হবে)',
+  reqChecks:'২৩০টি টিক মার্ক সম্পন্ন',reqDays:'ন্যূনতম ৩০ দিন অতিক্রম',
+  lockNote:'⏳ ৩০ দিনের পর কোনো সময়সীমা নেই (আনলিমিটেড)। আপনি যেদিন শেষ করবেন, মোট কত দিনে শেষ করেছেন তা সার্টিফিকেটে উল্লেখ থাকবে।',
+  ribbon:'ডিজিটাল ভেরিফায়েড অঙ্গীকার',
+  st1:'২৩/২৩ সম্পন্ন',st2:'ডিজিটাল ভেরিফায়েড',st3:'সেফটি চ্যাম্পিয়ন',
+  startDate:'শুরুর তারিখ',endDate:'শেষের তারিখ',
+  durationText:'মোট সম্পন্ন সময়কাল',pendingDuration:'বাকি আছে (৩০ দিন + ২৩০ টিক)',daysWord:'দিন',
+  sealText:'ডিজিটাল\nস্টিকার\nসিল',
+  printBtn:'🖨️ প্রিন্ট / PDF ডাউনলোড',
+  printBtnLocked:'🔒 PDF ডাউনলোড লকড',
+  pdfBlockedMsg:'🔒 শর্ত পূরণ হয়নি! ২৩০/২৩০ টিক মার্ক এবং কমপক্ষে ৩০ দিন পূর্ণ হলে PDF ডাউনলোড ও নাম এডিট আনলক হবে।'
+ },
+ {
+  title:'Life Saving Rules',sub:'Work safe, return home safe',rules:'Life Saving Rules',ppe:'PPE',cert:'Certificate',
+  search:'Search...',tap:'Tap to read & check off →',benefit:'✅ Benefits',danger:'⚠️ Danger if ignored',
+  do:'✅ Do',dont:"❌ Don't Do",check:'📋 Before Work Checklist',adviceBtn:'💡 See Advice',
+  adviceTitle:'💡 Specific Advice for This Item',back:'← Back',name:'Enter your name',
+  pledge:'I pledge to read, practice 10 times each, and follow all Life Saving Rules and PPE requirements.',
+  ref:'Reference: IOGP Life-Saving Rules. A personal pledge, not an official verified certificate.',
+  certTitle:'Modern Pledge Certificate',
+  checkTitle:'✅ 10-Time Reading Checkmarks',checkSub:'Read each rule carefully and tick off 10 times.',
+  progText:'Total Progress',dayText:'Day',completed:'Done',
+  previewLockTitle:'🔒 Preview Mode — Name Edit & PDF Locked',
+  previewLockSub:'You can preview the certificate and digital stickers, but name editing and PDF download remain locked until 230 checkmarks and 30 days are completed.',
+  lockedNameText:'Name Locked (Unlocks on completion)',
+  reqChecks:'230 checkmarks completed',reqDays:'Minimum 30 days elapsed',
+  lockNote:'⏳ After 30 days, your completion time is unlimited. Your certificate will show the exact number of days taken to finish.',
+  ribbon:'Digital Verified Pledge',
+  st1:'23/23 Completed',st2:'Digital Verified',st3:'Safety Champion',
+  startDate:'Start Date',endDate:'Completion Date',
+  durationText:'Completed in',pendingDuration:'Pending (30 days + 230 ticks)',daysWord:'days',
+  sealText:'DIGITAL\nVERIFIED\nSEAL',
+  printBtn:'🖨️ Print / Download PDF',
+  printBtnLocked:'🔒 PDF Download Locked',
+  pdfBlockedMsg:'🔒 Requirements not met! Complete 230/230 checkmarks and at least 30 days to unlock name editing and PDF download.'
+ },
+ {
+  title:'जीवन रक्षक नियम',sub:'सुरक्षित काम करें, सुरक्षित घर लौटें',rules:'जीवन रक्षक नियम',ppe:'PPE',cert:'प्रमाणपत्र',
+  search:'खोजें...',tap:'पढ़ने और टिक मार्क करने के लिए टैप करें →',benefit:'✅ फ़ायदे',danger:'⚠️ न मानने पर ख़तरा',
+  do:'✅ करें',dont:'❌ न करें',check:'📋 काम से पहले चेकलिस्ट',adviceBtn:'💡 सलाह देखें',
+  adviceTitle:'💡 इस विषय की विशेष सलाह',back:'← वापस',name:'अपना नाम लिखें',
+  pledge:'मैं सभी जीवन रक्षक नियम और PPE को १०-१० बार पढ़कर पालन करने का संकल्प लेता/लेती हूँ।',
+  ref:'संदर्भ: IOGP Life-Saving Rules. यह निजी संकल्प है, आधिकारिक सत्यापित प्रमाणपत्र नहीं।',
+  certTitle:'आधुनिक संकल्प प्रमाणपत्र',
+  checkTitle:'✅ १० बार पढ़ने के टिक मार्क',checkSub:'हर विषय ध्यान से पढ़ें और १० बार टिक मार्क करें।',
+  progText:'कुल प्रगति',dayText:'दिन',completed:'पूर्ण',
+  previewLockTitle:'🔒 प्रीव्यू मोड — नाम एडिट और PDF लॉक',
+  previewLockSub:'आप डिजिटल स्टिकर के साथ प्रमाणपत्र देख सकते हैं, लेकिन २३० टिक मार्क और न्यूनतम ३० दिन पूरे होने तक नाम बदलना व PDF डाउनलोड बंद रहेगा।',
+  lockedNameText:'नाम लॉक (पूरा होने पर खुलेगा)',
+  reqChecks:'२३० टिक मार्क पूर्ण',reqDays:'न्यूनतम ३० दिन पूरे',
+  lockNote:'⏳ ३० दिन के बाद कोई समय सीमा नहीं है (अनलिमिटेड)। आपने कितने दिनों में पूरा किया, यह प्रमाणपत्र पर लिखा होगा।',
+  ribbon:'डिजिटल सत्यापित संकल्प',
+  st1:'२३/२३ पूर्ण',st2:'डिजिटल सत्यापित',st3:'सेफ़्टी चैंपियन',
+  startDate:'शुरू की तारीख',endDate:'समाप्ति की तारीख',
+  durationText:'कुल लगा समय',pendingDuration:'बाकी है (३० दिन + २३० टिक)',daysWord:'दिन',
+  sealText:'डिजिटल\nसत्यापित\nसील',
+  printBtn:'🖨️ प्रिंट / PDF डाउनलोड',
+  printBtnLocked:'🔒 PDF डाउनलोड लॉक',
+  pdfBlockedMsg:'🔒 शर्तें पूरी नहीं हुईं! २३०/२३० टिक मार्क और कम से कम ३० दिन पूरे होने पर नाम एडिट व PDF डाउनलोड खुलेगा।'
+ },
+ {
+  title:'جان بچانے والے اصول',sub:'محفوظ کام کریں، محفوظ گھر لوٹیں',rules:'جان بچانے والے اصول',ppe:'PPE',cert:'سرٹیفکیٹ',
+  search:'تلاش کریں...',tap:'پڑھنے اور ٹک مارک کے لیے ٹیپ کریں →',benefit:'✅ فوائد',danger:'⚠️ نہ ماننے پر خطرہ',
+  do:'✅ کریں',dont:'❌ نہ کریں',check:'📋 کام سے پہلے چیک لسٹ',adviceBtn:'💡 مشورہ دیکھیں',
+  adviceTitle:'💡 اس موضوع کا خاص مشورہ',back:'← واپس',name:'اپنا نام لکھیں',
+  pledge:'میں تمام جان بچانے والے اصولوں اور PPE کو ۱۰، ۱۰ بار پڑھ کر عمل کرنے کا عہد کرتا/کرتی ہوں۔',
+  ref:'حوالہ: IOGP Life-Saving Rules. یہ ذاتی عہد ہے، سرکاری تصدیق شدہ سند نہیں۔',
+  certTitle:'جدید عہد نامہ سرٹیفکیٹ',
+  checkTitle:'✅ ۱۰ بار پڑھنے کے ٹک مارک',checkSub:'ہر اصول توجہ سے پڑھیں اور ۱۰ بار ٹک مارک کریں۔',
+  progText:'کل پیش رفت',dayText:'دن',completed:'مکمل',
+  previewLockTitle:'🔒 پریویو موڈ — نام ایڈٹ اور PDF لاک',
+  previewLockSub:'آپ ڈیجیٹل اسٹیکرز کے ساتھ سرٹیفکیٹ دیکھ سکتے ہیں، لیکن ۲۳۰ ٹک مارک اور کم از کم ۳۰ دن مکمل ہونے تک نام بدلنا اور PDF ڈاؤن لوڈ بند رہے گا۔',
+  lockedNameText:'نام لاک (مکمل ہونے پر کھلے گا)',
+  reqChecks:'۲۳۰ ٹک مارک مکمل',reqDays:'کم از کم ۳۰ دن مکمل',
+  lockNote:'⏳ ۳۰ دن کے بعد وقت کی کوئی قید نہیں (ان لمیٹڈ)۔ آپ نے کتنے دنوں میں مکمل کیا، یہ سرٹیفکیٹ پر درج ہوگا۔',
+  ribbon:'ڈیجیٹل تصدیق شدہ عہد',
+  st1:'۲۳/۲۳ مکمل',st2:'ڈیجیٹل تصدیق شدہ',st3:'سیفٹی چیمپئن',
+  startDate:'شروع کی تاریخ',endDate:'مکمل ہونے کی تاریخ',
+  durationText:'مکمل کرنے کا وقت',pendingDuration:'باقی ہے (۳۰ دن + ۲۳۰ ٹک)',daysWord:'دن',
+  sealText:'ڈیجیٹل\nتصدیق شدہ\nمہر',
+  printBtn:'🖨️ پرنٹ / PDF ڈاؤن لوڈ',
+  printBtnLocked:'🔒 PDF ڈاؤن لوڈ لاک',
+  pdfBlockedMsg:'🔒 شرائط پوری نہیں ہوئیں! ۲۳۰/۲۳۰ ٹک مارک اور کم از کم ۳۰ دن مکمل ہونے پر نام ایڈٹ اور PDF ڈاؤن لوڈ کھلے گا۔'
+ }
+];
+
+const ICONS={
+bypass:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="32" y="22" width="36" height="56" rx="4" fill="white"/><rect x="38" y="30" width="24" height="4" fill="#0b5cff"/><rect x="38" y="40" width="24" height="4" fill="#0b5cff"/><rect x="38" y="50" width="24" height="4" fill="#0b5cff"/><line x1="28" y1="28" x2="72" y2="72" stroke="#ff3b30" stroke-width="5" stroke-linecap="round"/></svg>`,
+confined:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="50" r="24" fill="none" stroke="white" stroke-width="5"/><circle cx="50" cy="42" r="8" fill="white"/><rect x="42" y="52" width="16" height="16" rx="5" fill="white"/><rect x="20" y="68" width="60" height="5" rx="2" fill="white"/></svg>`,
+driving:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="50" r="24" fill="none" stroke="white" stroke-width="5"/><circle cx="50" cy="50" r="6" fill="white"/><rect x="46" y="28" width="8" height="12" rx="3" fill="white"/><rect x="46" y="60" width="8" height="12" rx="3" fill="white"/><rect x="28" y="46" width="12" height="8" rx="3" fill="white"/><rect x="60" y="46" width="12" height="8" rx="3" fill="white"/></svg>`,
+energy:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M50 22 L62 38 L38 38 Z" fill="white"/><path d="M50 78 L38 62 L62 62 Z" fill="white"/><rect x="42" y="42" width="16" height="16" rx="3" fill="white"/></svg>`,
+hotwork:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M50 20 C60 32 70 40 70 54 A20 20 0 1 1 30 54 C30 40 40 32 50 20 Z" fill="white"/><path d="M50 42 C55 48 58 51 58 58 A8 8 0 1 1 42 58 C42 51 45 48 50 42 Z" fill="#0b5cff"/></svg>`,
+lineoffire:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="35" cy="38" r="9" fill="white"/><path d="M25 72 Q35 55 48 68 L62 78" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/><line x1="62" y1="22" x2="78" y2="72" stroke="#ffcc00" stroke-width="5" stroke-linecap="round"/><line x1="55" y1="22" x2="55" y2="72" stroke="white" stroke-width="3" stroke-dasharray="4 4"/></svg>`,
+lifting:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="22" y="26" width="8" height="48" fill="white"/><rect x="22" y="26" width="56" height="7" rx="3" fill="white"/><line x1="70" y1="33" x2="70" y2="52" stroke="white" stroke-width="3"/><rect x="58" y="52" width="24" height="18" rx="3" fill="white"/><rect x="22" y="74" width="56" height="6" rx="3" fill="white"/></svg>`,
+workauth:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="30" y="22" width="40" height="56" rx="5" fill="white"/><rect x="37" y="32" width="26" height="4" fill="#0b5cff"/><rect x="37" y="42" width="26" height="4" fill="#0b5cff"/><path d="M38 58 L48 68 L66 50" fill="none" stroke="#0b5cff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+height:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="28" y="68" width="44" height="8" rx="3" fill="white"/><rect x="36" y="30" width="6" height="40" fill="white"/><rect x="58" y="30" width="6" height="40" fill="white"/><rect x="32" y="38" width="36" height="5" rx="2" fill="white"/><rect x="32" y="50" width="36" height="5" rx="2" fill="white"/><circle cx="50" cy="22" r="6" fill="white"/></svg>`,
+stopwork:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#e60000"/><rect x="30" y="38" width="40" height="24" rx="4" fill="white"/><rect x="40" y="30" width="7" height="22" rx="3" fill="white"/><rect x="49" y="28" width="7" height="24" rx="3" fill="white"/><rect x="58" y="30" width="7" height="22" rx="3" fill="white"/></svg>`,
+helmet:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M28 58 A22 22 0 0 1 72 58 Z" fill="white"/><rect x="24" y="58" width="52" height="7" rx="3" fill="white"/></svg>`,
+goggles:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="36" cy="50" r="13" fill="none" stroke="white" stroke-width="5"/><circle cx="64" cy="50" r="13" fill="none" stroke="white" stroke-width="5"/><line x1="49" y1="50" x2="51" y2="50" stroke="white" stroke-width="5"/></svg>`,
+ear:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M38 38 A14 14 0 0 1 38 62 L38 70 L46 70 L46 30 L38 30 Z" fill="white"/><path d="M56 38 Q68 50 56 62" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M62 32 Q76 50 62 68" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>`,
+mask:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M30 42 L70 42 L64 72 L36 72 Z" fill="white"/><rect x="38" y="52" width="24" height="6" rx="3" fill="#0b5cff"/></svg>`,
+gloves:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="38" y="38" width="24" height="36" rx="8" fill="white"/><rect x="38" y="22" width="6" height="20" rx="3" fill="white"/><rect x="46" y="20" width="6" height="22" rx="3" fill="white"/><rect x="54" y="22" width="6" height="20" rx="3" fill="white"/></svg>`,
+shoes:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M28 60 L52 60 L58 48 L72 48 L72 66 A6 6 0 0 1 66 72 L30 72 A6 6 0 0 1 28 66 Z" fill="white"/></svg>`,
+vest:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M34 28 L42 28 L50 42 L58 28 L66 28 L66 74 L34 74 Z" fill="white"/><rect x="34" y="54" width="32" height="5" fill="#ffcc00"/></svg>`,
+harness:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="32" r="8" fill="white"/><path d="M38 44 L62 44 L58 74 L42 74 Z" fill="none" stroke="white" stroke-width="5"/><line x1="30" y1="52" x2="70" y2="52" stroke="white" stroke-width="5"/></svg>`,
+shield:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M30 26 L70 26 L70 58 A20 18 0 0 1 50 74 A20 18 0 0 1 30 58 Z" fill="white" fill-opacity="0.9"/><rect x="28" y="24" width="44" height="7" rx="3" fill="white"/></svg>`,
+lanyard:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><circle cx="50" cy="28" r="7" fill="none" stroke="white" stroke-width="4"/><path d="M50 35 L38 62 L62 62 Z" fill="none" stroke="white" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="68" r="6" fill="white"/></svg>`,
+eglov:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><rect x="38" y="38" width="24" height="36" rx="8" fill="white"/><path d="M44 46 L56 46 L50 60 Z" fill="#ffcc00"/></svg>`,
+coverall:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M38 26 L46 26 L50 38 L54 26 L62 26 L62 74 L54 74 L54 52 L46 52 L46 74 L38 74 Z" fill="white"/></svg>`,
+welding:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#0b5cff"/><path d="M30 30 L70 30 L70 56 A20 18 0 0 1 50 72 A20 18 0 0 1 30 56 Z" fill="white"/><rect x="38" y="42" width="24" height="14" rx="3" fill="#0b5cff"/></svg>`
+};
+
+const RULES=[
+ {icon:ICONS.bypass,title:['সেফটি কন্ট্রোল বাইপাস','Bypassing Safety Controls','सुरक्षा कंट्रोल बायपास','سیفٹی کنٹرول بائی پاس'],benefit:['সুরক্ষা ব্যবস্থা সচল থাকে; অনুমতি ছাড়া বন্ধ করবেন না','Protection stays active; get approval before overriding','सुरक्षा प्रणाली चालू रहती है; बिना अनुमति बंद न करें','حفاظتی نظام فعال رہتا ہے؛ بغیر اجازت بند نہ کریں'],danger:['অ্যালার্ম কাজ না করে বিস্ফোরণ বা মৃত্যু হতে পারে','Failed alarms can lead to explosion or death','अलार्म न बजने से विस्फोट या मौत हो सकती है','الارم نہ بجنے سے دھماکا یا موت ہو سکتی ہے']},
+ {icon:ICONS.confined,title:['কনফাইন্ড স্পেস','Confined Space','सीमित स्थान','محدود جگہ'],benefit:['গ্যাস টেস্ট, পারমিট ও স্ট্যান্ডবাই ম্যান জীবন বাঁচায়','Gas test, permit and standby person save lives','गैस टेस्ट, परमिट और स्टैंडबाय व्यक्ति जान बचाते हैं','گیس ٹیسٹ، پرمٹ اور اسٹینڈ بائی شخص جان بچاتے ہیں'],danger:['শ্বাসরোধ, বিষাক্ত গ্যাস, আগুন','Suffocation, toxic gas, fire','दम घुटना, ज़हरीली गैस, आग','دم گھٹنا، زہریلی گیس، آگ']},
+ {icon:ICONS.driving,title:['ড্রাইভিং','Driving','ड्राइविंग','ڈرائیونگ'],benefit:['সিটবেল্ট পরা, ফোন বন্ধ ও নিয়ন্ত্রিত গতিতে নিরাপদে পৌঁছানো যায়','Seatbelt, no phone and safe speed get you home','सीटबेल्ट, फ़ोन बंद और सही गति से सुरक्षित पहुँचते हैं','سیٹ بیلٹ، فون بند اور مناسب رفتار سے محفوظ پہنچتے ہیں'],danger:['সংঘর্ষ, গাড়ি উল্টে যাওয়া, গুরুতর আঘাত','Collision, rollover, serious injury','टक्कर, गाड़ी पलटना, गंभीर चोट','ٹکر، گاڑی الٹنا، شدید چوٹ']},
+ {icon:ICONS.energy,title:['এনার্জি আইসোলেশন','Energy Isolation','ऊर्जा आइसोलेशन','انرجی آئسولیشن'],benefit:['লক-ট্যাগ ও শূন্য এনার্জি যাচাই করলে হঠাৎ চালু হয় না','Lock, tag and verify zero energy to prevent start-up','लॉक-टैग और शून्य ऊर्जा जाँच से अचानक चालू होना रुकता है','لاک، ٹیگ اور صفر توانائی کی جانچ سے اچانک چلنا رکتا ہے'],danger:['বৈদ্যুতিক শক, পোড়া, মেশিনে আটকে যাওয়া','Electric shock, burns, caught in machinery','बिजली का झटका, जलना, मशीन में फँसना','بجلی کا جھٹکا، جلنا، مشین میں پھنسنا']},
+ {icon:ICONS.hotwork,title:['হট ওয়ার্ক','Hot Work','हॉट वर्क','ہاٹ ورک'],benefit:['দাহ্য বস্তু সরানো ও ফায়ার ওয়াচ আগুন ঠেকায়','Removing flammables and a fire watch prevent fires','ज्वलनशील चीज़ें हटाना और फ़ायर वॉच आग रोकते हैं','آتش گیر اشیا ہٹانا اور فائر واچ آگ روکتے ہیں'],danger:['আগুন, বিস্ফোরণ, পোড়া','Fire, explosion, burns','आग, विस्फोट, जलना','آگ، دھماکا، جلنا']},
+ {icon:ICONS.lineoffire,title:['লাইন অব ফায়ার','Line of Fire','लाइन ऑफ़ फ़ायर','لائن آف فائر'],benefit:['বিপদের পথের বাইরে থাকলে আঘাত এড়ানো যায়','Staying out of the danger path avoids injury','ख़तरे के रास्ते से दूर रहने पर चोट से बचते हैं','خطرے کے راستے سے دور رہ کر چوٹ سے بچتے ہیں'],danger:['পড়ন্ত বস্তু, চলন্ত গাড়ি বা প্রেশারের আঘাত','Struck by falling objects, vehicles or pressure','गिरती वस्तु, वाहन या प्रेशर से चोट','گرتی چیز، گاڑی یا پریشر سے چوٹ']},
+ {icon:ICONS.lifting,title:['নিরাপদ মেকানিক্যাল লিফটিং','Safe Mechanical Lifting','सुरक्षित लिफ़्टिंग','محفوظ لفٹنگ'],benefit:['লিফট প্ল্যান ও ব্যারিকেড মানুষ ও মালামাল রক্ষা করে','Lift plan and barricades protect people and loads','लिफ़्ट प्लान और बैरिकेड लोगों व सामान को बचाते हैं','لفٹ پلان اور رکاوٹیں لوگوں اور سامان کو بچاتی ہیں'],danger:['লোড পড়ে চাপা, ক্রেন উল্টে যাওয়া','Crushed by dropped load, crane overturn','लोड गिरने से दबना, क्रेन पलटना','لوڈ گرنے سے کچلا جانا، کرین الٹنا']},
+ {icon:ICONS.workauth,title:['ওয়ার্ক অথরাইজেশন','Work Authorisation','कार्य अनुमति','ورک اجازت نامہ'],benefit:['বৈধ পারমিটে ঝুঁকি ও নিয়ন্ত্রণ সবাই জানে','A valid permit makes risks and controls clear','वैध परमिट से जोखिम और बचाव सबको पता रहते हैं','درست پرمٹ سے خطرات اور بچاؤ سب کو معلوم ہوتے ہیں'],danger:['অজানা ঝুঁকি, একই জায়গায় সংঘাতপূর্ণ কাজ','Unknown hazards, conflicting jobs','अनजाने ख़तरे, टकराने वाले काम','نامعلوم خطرات، متصادم کام']},
+ {icon:ICONS.height,title:['উচ্চতায় কাজ','Working at Height','ऊँचाई पर काम','بلندی پر کام'],benefit:['হারনেস সবসময় অ্যাঙ্করে লাগালে পড়ে যাওয়া ঠেকে','A harness tied off at all times stops falls','हार्नेस हमेशा एंकर से जुड़ा हो तो गिरने से बचाव','ہارنس ہر وقت اینکر سے جڑا ہو تو گرنے سے بچاؤ'],danger:['উঁচু থেকে পড়ে মৃত্যু বা পঙ্গুত্ব','Death or disability from a fall','गिरकर मौत या अपंगता','گر کر موت یا معذوری']},
+ {icon:ICONS.stopwork,title:['কাজ থামানোর অধিকার','Stop Work Authority','काम रोकने का अधिकार','کام روکنے کا اختیار'],benefit:['যে কেউ অনিরাপদ কাজ থামাতে পারে, দুর্ঘটনার আগেই','Anyone can stop unsafe work before harm happens','कोई भी असुरक्षित काम पहले ही रोक सकता है','کوئی بھی غیر محفوظ کام پہلے ہی روک سکتا ہے'],danger:['চুপ থাকলে সহকর্মী আহত বা নিহত হতে পারে','Staying silent can get a co-worker hurt or killed','चुप रहने से साथी घायल या मृत हो सकता है','خاموشی سے ساتھی زخمی یا ہلاک ہو سکتا ہے']}
+];
+
+const PPE=[
+ {icon:ICONS.helmet,title:['হেলমেট','Helmet','हेलमेट','ہیلمٹ'],benefit:['মাথা রক্ষা করে','Protects your head','सिर की रक्षा करता है','سر کی حفاظت کرتا ہے'],danger:['মাথায় মারাত্মক আঘাত','Serious head injury','सिर में गंभीर चोट','سر پر شدید چوٹ']},
+ {icon:ICONS.goggles,title:['সেফটি গগলস','Safety Goggles','सेफ़्टी चश्मा','حفاظتی چشمہ'],benefit:['ধুলা, কণা ও কেমিক্যাল থেকে চোখ বাঁচায়','Shields eyes from dust, particles, chemicals','धूल, कण और रसायन से आँखें बचाता है','گرد، ذرات اور کیمیکل سے آنکھیں بچاتا ہے'],danger:['চোখের ক্ষতি বা অন্ধত্ব','Eye damage or blindness','आँख की क्षति या अंधापन','آنکھ کا نقصان یا اندھا پن']},
+ {icon:ICONS.ear,title:['ইয়ার প্রোটেকশন','Ear Protection','कान सुरक्षा','کان کا تحفظ'],benefit:['উচ্চ শব্দ থেকে কান বাঁচায়','Protects against loud noise','तेज़ शोर से बचाती है','تیز شور سے بچاتا ہے'],danger:['স্থায়ী শ্রবণশক্তি হ্রাস','Permanent hearing loss','स्थायी बहरापन','مستقل بہرا پن']},
+ {icon:ICONS.mask,title:['রেসপিরেটর / মাস্ক','Respirator / Mask','रेस्पिरेटर / मास्क','ریسپیریٹر / ماسک'],benefit:['সঠিক ফিল্টার ধুলা ও ধোঁয়া আটকায়','The right filter blocks dust and fumes','सही फ़िल्टर धूल और धुआँ रोकता है','درست فلٹر گرد اور دھواں روکتا ہے'],danger:['ফুসফুসের রোগ, বিষক্রিয়া','Lung disease, poisoning','फेफड़ों की बीमारी, विषाक्तता','پھیپھڑوں کی بیماری، زہر خورانی']},
+ {icon:ICONS.gloves,title:['গ্লাভস','Gloves','दस्ताने','دستانے'],benefit:['হাত কাটা, তাপ ও কেমিক্যাল থেকে রক্ষা','Protects hands from cuts, heat, chemicals','कट, गर्मी और रसायन से हाथ बचाते हैं','کٹ، گرمی اور کیمیکل سے ہاتھ بچاتے ہیں'],danger:['কাটা, পোড়া, চর্মরোগ','Cuts, burns, skin disease','कटना, जलना, त्वचा रोग','کٹنا، جلنا، جلدی بیماری']},
+ {icon:ICONS.shoes,title:['সেফটি শু','Safety Shoes','सेफ़्टी जूते','حفاظتی جوتے'],benefit:['ভারী বস্তু, পেরেক ও পিছলানো থেকে রক্ষা','Guards against crushing, nails and slips','भारी वस्तु, कील और फिसलन से बचाव','بھاری چیز، کیل اور پھسلن سے بچاؤ'],danger:['পা ভাঙা, ছিদ্র, পিছলে পড়া','Broken foot, puncture, slips','पैर टूटना, कील चुभना, फिसलना','پاؤں ٹوٹنا، کیل چبھنا، پھسلنا']},
+ {icon:ICONS.vest,title:['হাই-ভিজ ভেস্ট','Hi-Vis Vest','हाई-विज़ जैकेट','ہائی وِز جیکٹ'],benefit:['চালক ও অপারেটর সহজে দেখতে পায়','Drivers and operators can see you','चालक आपको आसानी से देखते हैं','ڈرائیور آپ کو آسانی سے دیکھتے ہیں'],danger:['গাড়ির ধাক্কা','Struck by vehicles','वाहन से टक्कर','گاڑی سے ٹکر']},
+ {icon:ICONS.harness,title:['ফুল বডি হারনেস','Full Body Harness','फ़ुल बॉडी हार्नेस','فل باڈی ہارنس'],benefit:['পড়ে যাওয়া আটকায়','Arrests a fall','गिरने से रोकता है','گرنے سے روکتا ہے'],danger:['পড়ে মৃত্যু বা গুরুতর আঘাত','Fatal or serious fall injury','गिरकर मौत या गंभीर चोट','گر کر موت یا شدید چوٹ']},
+ {icon:ICONS.shield,title:['ফেস শিল্ড','Face Shield','फ़ेस शील्ड','فیس شیلڈ'],benefit:['গ্রাইন্ডিং ও কেমিক্যালের ছিটা থেকে পুরো মুখ বাঁচায়','Protects the face from grinding sparks and splashes','चिंगारी और छींटों से चेहरा बचाती है','چنگاریوں اور چھینٹوں سے چہرہ بچاتی ہے'],danger:['মুখে কাটা, পোড়া, চোখের ক্ষতি','Facial cuts, burns, eye injury','चेहरे पर कट, जलन, आँख की चोट','چہرے پر کٹ، جلن، آنکھ کی چوٹ']},
+ {icon:ICONS.lanyard,title:['ল্যানইয়ার্ড','Lanyard','लैनयार्ड','لین یارڈ'],benefit:['হারনেসকে অ্যাঙ্করে যুক্ত রাখে ও পতনের ধাক্কা কমায়','Connects harness to anchor and reduces fall impact','हार्नेस को एंकर से जोड़ता है और झटका घटाता है','ہارنس کو اینکر سے جوڑتا ہے اور جھٹکا کم کرتا ہے'],danger:['অ্যাঙ্কর ছাড়া পড়ে গেলে মৃত্যু হতে পারে','An unconnected fall can kill','बिना जुड़े गिरना जानलेवा है','بغیر جڑے گرنا جان لیوا ہے']},
+ {icon:ICONS.eglov,title:['ইলেকট্রিক্যাল গ্লাভস','Electrical Insulating Gloves','इंसुलेटिंग दस्ताने','انسولیٹنگ دستانے'],benefit:['সঠিক ভোল্টেজ রেটিং গ্লাভস শক থেকে রক্ষা করে','Tested gloves of the right voltage rating protect against shock','सही वोल्टेज रेटिंग वाले दस्ताने झटके से बचाते हैं','درست وولٹیج ریٹنگ والے دستانے جھٹکے سے بچاتے ہیں'],danger:['বৈদ্যুতিক শক, পোড়া, মৃত্যু','Electric shock, burns, death','बिजली का झटका, जलना, मौत','بجلی کا جھٹکا، جلنا، موت']},
+ {icon:ICONS.coverall,title:['কভারঅল','Coverall','कवरऑल','کور آل'],benefit:['শরীরকে ময়লা, তাপ ও ছিটা থেকে রক্ষা করে','Protects the body','शरीर की रक्षा करता है','جسم کی حفاظت کرتا ہے'],danger:['ত্বক পোড়া ও ক্ষতি','Burns and skin injury','जलना और त्वचा को चोट','جلنا اور جلد کو نقصان']},
+ {icon:ICONS.welding,title:['ওয়েল্ডিং হেলমেট','Welding Helmet','वेल्डिंग हेलमेट','ویلڈنگ ہیلمٹ'],benefit:['তীব্র আলো, UV ও স্ফুলিঙ্গ থেকে চোখ-মুখ বাঁচায়','Protects eyes and face from arc light, UV and sparks','तेज़ रोशनी, UV और चिंगारी से बचाता है','تیز روشنی، UV اور چنگاریوں سے بچاتا ہے'],danger:['আর্ক আই, পোড়া, দৃষ্টির ক্ষতি','Arc eye, burns, vision damage','आर्क आई, जलना, नज़र کو नुकसान','آرک آئی، جلنا، بینائی کو نقصان']}
+];
+
+const EXTRA={
+"Bypassing Safety Controls":{do:['অনুমতি নিয়ে, পারমিট নিয়ে কাজ করো। অ্যালার্ম / সেন্সর চালু রাখো।','Take permit and approval. Keep alarms / sensors ON.','परमिट और अनुमति लेकर काम करें। अलार्म / सेंसर चालू रखें।','پرمنٹ اور اجازت لے کر کام کریں۔ الارم / سینسر آن رکھیں۔'],dont:['অনুমতি ছাড়া বাইপাস করবে না। তার কেটে / জাম্পার লাগাবে না।','Never bypass without approval. Never cut wire / put jumper.','बिना अनुमति बायपास न करें। तार न काटें / जम्पर न लगाएं।','بغیر اجازت بائی پاس نہ کریں۔ تار نہ کاٹیں / جمپر نہ لگائیں۔'],check:['পারমিট আছে? অ্যালার্ম টেস্ট হয়েছে? সুপারভাইজার জানে?','Permit? Alarm tested? Supervisor informed?','परमिट है? अलार्म टेस्ट हुआ? सुपरवाइज़र को पता है?','پرمنٹ ہے؟ الارم ٹیسٹ ہوا؟ سپروائزر کو معلوم ہے؟']},
+"Confined Space":{do:['গ্যাস টেস্ট করো, পারমিট নাও, স্ট্যান্ডবাই ম্যান রাখো।','Gas test, permit, standby man.','गैस टेस्ट, परमिट, स्टैंडबाय मैन रखें।','گیس ٹیسٹ، پرمنٹ، اسٹینڈ بائی مین رکھیں۔'],dont:['একা ঢুকবে না। টেস্ট ছাড়া ঢুকবে না।','Never enter alone. Never enter without gas test.','अकेले न घुसें। टेस्ट के बिना न घुसें।','اکیلے نہ جائیں۔ ٹیسٹ کے بغیر نہ جائیں۔'],check:['O2 / গ্যাস টেস্ট? ভেন্টিলেশন? উদ্ধার প্ল্যান?','O2 / gas test? Ventilation? Rescue plan?','O2 / गैस टेस्ट? वेंटिलेशन? रेस्क्यू प्लान?','O2 / گیس ٹیسٹ؟ وینٹیلیشن؟ ریسکیو پلان؟']},
+"Driving":{do:['সিটবেল্ট পরো, গতি কম রাখো, ফোন দূরে রাখো।','Seatbelt, slow speed, phone away.','सीटबेल्ट, धीमी गति, फ़ोन दूर रखें।','سیٹ بیلٹ، کم رفتار، فون دور رکھیں۔'],dont:['ফোনে কথা বলে গাড়ি চালাবে না। ঘুম / ক্লান্ত অবস্থায় চালাবে না।','No phone driving. No driving when sleepy / tired.','फ़ोन पर बात करते हुए न चलाएं। नींद / थकान में न चलाएं।','فون پر بات کرتے ہوئے نہ چلائیں۔ نیند / تھکاوٹ میں نہ چلائیں۔'],check:['সিটবেল্ট? ব্রেক? লাইট? লাইসেন্স?','Seatbelt? Brake? Light? Licence?','सीटबेल्ट? ब्रेक? लाइट? लाइसेंस?','سیٹ بیلٹ؟ بریک؟ لائٹ؟ لائسنس؟']},
+"Energy Isolation":{do:['লক করো, ট্যাগ লাগাও, শূন্য এনার্জি যাচাই করো।','Lock, tag, verify zero energy.','लॉक, टैग, शून्य ऊर्जा जाँच करें।','لاک، ٹیگ، صفر توانائی کی جانچ کریں۔'],dont:['লক ছাড়া মেশিনে হাত দিবে না। অন্যের লক খুলবে না।','No work without lock. Never remove others lock.','लॉक के बिना काम न करें। दूसरे का लॉक न खोलें।','لاک کے بغیر کام نہ کریں۔ دوسرے کا لاک نہ کھولیں۔'],check:['LOTO করা? টেস্ট করে দেখা? সব এনার্জি বন্ধ?','LOTO done? Tested? All energy off?','LOTO हुआ? टेस्ट किया? सारी ऊर्जा बंद?','LOTO ہوا؟ ٹیسٹ کیا؟ ساری توانائی بند؟']},
+"Hot Work":{do:['দাহ্য বস্তু সরাও, ফায়ার ওয়াচ রাখো, এক্সটিংগুইশার রাখো।','Remove flammables, fire watch, extinguisher ready.','ज्वलनशील चीज़ें हटाएं, फ़ायर वॉच, एक्सटिंग्विशर रखें।','آتش گیر چیزیں ہٹائیں، فائر واچ، ایکسٹنگوئشر رکھیں۔'],dont:['পারমিট ছাড়া ওয়েল্ডিং / গ্রাইন্ডিং করবে না।','No hot work without permit.','परमिट के बिना हॉट वर्क न करें।','پرمنٹ کے بغیر ہاٹ ورک نہ کریں۔'],check:['পারমিট? ফায়ার ওয়াচ? এক্সটিংগুইশার? চারপাশ পরিষ্কার?','Permit? Fire watch? Extinguisher? Area clean?','परमिट? फ़ायर वॉच? एक्सटिंग्विशर? जगह साफ़?','پرمنٹ؟ فائر واچ؟ ایکسٹنگوئشر؟ جگہ صاف؟']},
+"Line of Fire":{do:['ক্রেন / লোডের নিচে নয়, নিরাপদ দূরত্বে দাঁড়াও।','Stay away from load / crane path.','लोड / क्रेन के रास्ते से दूर रहें।','لوڈ / کرین کے راستے سے دور رہیں۔'],dont:['ঝুলন্ত লোডের নিচে দাঁড়াবে না। চলন্ত গাড়ির সামনে যাবে না।','Never stand under suspended load.','झूलते लोड के नीचे न खड़े हों।','جھولتے لوڈ کے نیچے نہ کھڑے ہوں۔'],check:['ব্যারিকেড? সিগন্যালম্যান? লোডের রাস্তা খালি?','Barricade? Signalman? Load path clear?','बैरिकेड? सिग्नलमैन? लोड का रास्ता खाली?','رکاوٹ؟ سگنل مین؟ لوڈ کا راستہ خالی؟']},
+"Safe Mechanical Lifting":{do:['লিফট প্ল্যান দেখো, সিগন্যালম্যানের কথা শোনো।','Follow lift plan, follow signalman.','लिफ़्ट प्लान देखें, सिग्नलमैन की सुनें।','لفٹ پلان دیکھیں، سگنل مین کی سنیں۔'],dont:['ওভারলোড তুলবে না। মানুষের উপর দিয়ে লোড নিবে না।','No overload. No load over people.','ओवरलोड न उठाएं। लोगों के ऊपर से लोड न ले जाएं।','اوور لوڈ نہ اٹھائیں۔ لوگوں کے اوپر سے لوڈ نہ لے جائیں۔'],check:['ক্রেন চেক? স্লিং চেক? ওজন জানা?','Crane checked? Sling checked? Weight known?','क्रेन चेक? स्लिंग चेक? वज़न पता है?','کرین چیک؟ سلنگ چیک؟ وزن معلوم ہے؟']},
+"Work Authorisation":{do:['কাজের আগে পারমিট নাও, টুলবক্স টক করো।','Take permit, do toolbox talk.','काम से पहले परमिट लें, टूलबॉक्स टॉक करें।','کام سے پہلے پرمنٹ لیں، ٹول باکس ٹاک کریں۔'],dont:['পারমিট ছাড়া কাজ শুরু করবে না।','Never start without permit.','परमिट के बिना काम शुरू न करें।','پرمنٹ کے بغیر کام شروع نہ کریں۔'],check:['পারমিট? ঝুঁকি বোঝা? সবাই জানে?','Permit? Risk understood? All informed?','परमिट? जोखिम समझा? सबको पता है?','پرمنٹ؟ خطرہ سمجھا؟ سب کو معلوم ہے؟']},
+"Working at Height":{do:['হারনেস পরো, সবসময় অ্যাঙ্করে লাগাও, টুল বাঁধো।','Wear harness, always tie-off, tie tools.','हार्नेस पहनें, हमेशा एंकर से जोड़ें, टूल बाँधें।','ہارنس پہنیں، ہمیشہ اینکر سے جوڑیں، ٹول باندھیں۔'],dont:['হারনেস ছাড়া উপরে উঠবে না। রেলিং খুলে কাজ করবে না।','No height work without harness.','हार्नेस के बिना ऊपर न जाएं।','ہارنس کے بغیر اوپر نہ جائیں۔'],check:['হারনেস চেক? অ্যাঙ্কর শক্ত? টুল বাঁধা?','Harness checked? Anchor strong? Tools tied?','हार्नेस चेक? एंकर मज़बूत? टूल बँधे?','ہارنس چیک؟ اینکر مضبوط؟ ٹول بندھے؟']},
+"Stop Work Authority":{do:['অনিরাপদ লাগলে সাথে সাথে কাজ থামাও, সুপারভাইজারকে বলো।','Stop unsafe work at once, inform supervisor.','असुरक्षित लगे तो तुरंत काम रोकें, सुपरवाइज़र को बताएं।','غیر محفوظ لگے تو فوراً کام روکیں، سپروائزر کو بتائیں۔'],dont:['ভয়ে চুপ থাকবে না। কেউ থামালে রাগ করবে না।','Never stay silent. Never get angry when someone stops work.','डर से चुप न रहें। कोई रोके तो गुस्सा न करें।','ڈر سے خاموش نہ رہیں۔ کوئی روکے تو غصہ نہ کریں۔'],check:['কিছু অনিরাপদ লাগছে? সবাই নিরাপদ?','Anything unsafe? Everyone safe?','कुछ असुरक्षित लग रहा है? सब सुरक्षित हैं?','کچھ غیر محفوظ لگ رہا ہے؟ سب محفوظ ہیں؟']},
+"Helmet":{do:['সবসময় পরে থাকো, চিন স্ট্র্যাপ লাগাও।','Always wear, strap on.','हमेशा पहनें, स्ट्रैप लगाएं।','ہمیشہ پہنیں، اسٹریپ لگائیں۔'],dont:['ভাঙা / ফাটা হেলমেট পরবে না।','No cracked helmet.','टूटा हेलमेट न पहनें।','ٹوٹا ہیلمٹ نہ پہنیں۔'],check:['ফাটা? স্ট্র্যাপ ঠিক? মেয়াদ?','Cracked? Strap ok? Expiry?','टूटा? स्ट्रैप ठीक? एक्सपायरी?','ٹوٹا؟ اسٹریپ ٹھیک؟ میعاد؟']},
+"Safety Goggles":{do:['কাজের আগে পরো, পরিষ্কার রাখো।','Wear before work, keep clean.','काम से पहले पहनें, साफ़ रखें।','کام سے پہلے پہنیں، صاف رکھیں۔'],dont:['ঘোলা / ভাঙা গগলস দিয়ে কাজ করবে না।','No foggy / broken goggles.','धुँधला / टूटा चश्मा न पहनें।','دھندلا / ٹوٹا چشمہ نہ پہنیں۔'],check:['পরিষ্কার? ফিট?','Clean? Fit?','साफ़? फिट?','صاف؟ فٹ؟']},
+"Ear Protection":{do:['উচ্চ শব্দে সবসময় পরো।','Always wear in loud noise.','तेज़ शोर में हमेशा पहनें।','تیز شور میں ہمیشہ پہنیں۔'],dont:['এক কানে পরবে না।','Not in one ear only.','एक कान में न पहनें।','ایک کان میں نہ پہنیں۔'],check:['দুই কানে? ঠিকমতো লাগানো?','Both ears? Fitted?','दोनों कान में? ठीक से लगा?','دونوں کانوں میں؟ ٹھیک سے لگا؟']},
+"Respirator / Mask":{do:['সঠিক ফিল্টার লাগাও, ফিট টেস্ট করো।','Right filter, fit test.','सही फ़िल्टर, फिट टेस्ट।','درست فلٹر، فٹ ٹیسٹ۔'],dont:['ভেজা / ছেঁড়া মাস্ক পরবে না।','No wet / torn mask.','गीला / फटा मास्क न पहनें।','گیلا / پھٹا ماسک نہ پہنیں۔'],check:['ফিল্টার? ফিট?','Filter? Fit?','फ़िल्टर? फिट?','فلٹر؟ فٹ؟']},
+"Gloves":{do:['কাজ অনুযায়ী সঠিক গ্লাভস পরো।','Right gloves for the job.','काम के अनुसार सही दस्ताने।','کام کے مطابق درست دستانے۔'],dont:['ঘূর্ণায়মান মেশিনের কাছে ঢিলা গ্লাভস পরবে না।','No loose gloves near rotating machine.','घूमती मशीन के पास ढीले दस्ताने न पहनें।','گھومتی مشین کے پاس ڈھیلے دستانے نہ پہنیں۔'],check:['ছেঁড়া? সঠিক সাইজ?','Torn? Right size?','फटा? सही साइज़?','پھٹا؟ درست سائز؟']},
+"Safety Shoes":{do:['সবসময় পরে থাকো, লেস বাঁধো।','Always wear, lace tied.','हमेशा पहनें, लेस बाँधें।','ہمیشہ پہنیں، لیس باندھیں۔'],dont:['স্যান্ডেল / খোলা জুতা পরে সাইটে যাবে না।','No sandals / open shoes on site.','साइट पर सैंडल / खुला जूता नहीं।','سائٹ پر سینڈل / کھلا جوتا نہیں۔'],check:['সোল? টো-ক্যাপ?','Sole? Toe-cap?','सोल? टो-कैप?','سول؟ ٹو کیپ؟']},
+"Hi-Vis Vest":{do:['সাইটে সবসময় পরো।','Always wear on site.','साइट पर हमेशा पहनें।','سائٹ پر ہمیشہ پہنیں۔'],dont:['ভেস্ট খুলে রাস্তায় হাঁটবে না।','No walking on road without vest.','वेस्ट के बिना सड़क पर न चलें।','ویسٹ کے بغیر سڑک پر نہ چلیں۔'],check:['পরেছো? ছেঁড়া?','Worn? Torn?','पहना? फटा?','پہنا؟ پھٹا؟']},
+"Full Body Harness":{do:['সব বাকল লাগাও, অ্যাঙ্করে জোড়ো।','All buckles, tie to anchor.','सारे बकल, एंकर से जोड़ें।','سارے بکل، اینکر سے جوڑیں۔'],dont:['অ্যাঙ্কর ছাড়া উপরে যাবে না।','No height without anchor.','एंकर के बिना ऊपर न जाएं।','اینکر کے بغیر اوپر نہ جائیں۔'],check:['বাকল? অ্যাঙ্কর? ল্যানইয়ার্ড?','Buckles? Anchor? Lanyard?','बकल? एंकर? लैनयार्ड?','بکل؟ اینکر؟ لین یارڈ؟']},
+"Face Shield":{do:['গগলসের সাথে পরো।','Wear with goggles.','चश्मे के साथ पहनें।','چشمے کے ساتھ پہنیں۔'],dont:['শুধু শিল্ড দিয়ে ওয়েল্ডিং করবে না।','No welding with shield only.','केवल शील्ड से वेल्डिंग न करें।','صرف شیلڈ سے ویلڈنگ نہ کریں۔'],check:['পরিষ্কার? ফিট?','Clean? Fit?','साफ़? फिट?','صاف؟ فٹ؟']},
+"Lanyard":{do:['হারনেস + অ্যাঙ্কর দুইটাতেই লাগাও।','Connect harness + anchor both.','हार्नेस + एंकर दोनों से जोड़ें।','ہارنس + اینکر دونوں سے جوڑیں۔'],dont:['শক অ্যাবজর্বার ছাড়া ল্যানইয়ার্ড ব্যবহার করবে না।','No lanyard without shock absorber.','शॉक एब्ज़ॉर्बर के बिना लैनयार्ड नहीं।','شاک ابزاربر کے بغیر لین یارڈ نہیں۔'],check:['হুক? অ্যাবজর্বার?','Hook? Absorber?','हुक? एब्ज़ॉर्बर?','ہک؟ ابزاربر؟']},
+"Electrical Insulating Gloves":{do:['ব্যবহারের আগে এয়ার টেস্ট করো।','Air test before use.','इस्तेमाल से पहले एयर टेस्ट करें।','استعمال سے پہلے ایئر ٹیسٹ کریں۔'],dont:['ভেজা / ছেঁড়া গ্লাভস দিয়ে বিদ্যুতের কাজ করবে না।','No wet / torn gloves for electrical work.','गीले / फटे दस्ताने से बिजली का काम नहीं।','گیلے / پھٹے دستانوں سے بجلی کا کام نہیں۔'],check:['টেস্ট? মেয়াদ? ছেঁড়া?','Tested? Expiry? Torn?','टेस्ट? एक्सपायरी? फटा?','ٹیسٹ؟ میعاد؟ پھٹا؟']},
+"Coverall":{do:['সঠিক সাইজ পরো, চেইন লাগাও।','Right size, zip closed.','सही साइज़, ज़िप बंद।','درست سائز، زپ بند۔'],dont:['আগুনের কাজে সাধারণ কভারঅল পরবে না, FR পরো।','No normal coverall for fire work, use FR.','आग के काम में सामान्य कवरऑल नहीं, FR पहनें।','آگ کے کام میں عام کور آل نہیں، FR پہنیں۔'],check:['FR? ফিট?','FR? Fit?','FR? फिट?','FR؟ فٹ؟']},
+"Welding Helmet":{do:['ওয়েল্ডিংয়ের আগে পরো, লেন্স চেক করো।','Wear before welding, check lens.','वेल्डिंग से पहले पहनें, लेंस देखें।','ویلڈنگ سے پہلے پہنیں، لینس دیکھیں۔'],dont:['হেলমেট তুলে ওয়েল্ডিং করবে না।','No welding with helmet up.','हेलमेट उठाकर वेल्डिंग न करें।','ہیلمٹ اٹھا کر ویلڈنگ نہ کریں۔'],check:['লেন্স? ফিট?','Lens? Fit?','लेंस? फिट?','لینس؟ فٹ؟']}
+};
+
+const ADVICE={
+"Bypassing Safety Controls":[
+  ["১. অ্যালার্ম বা ইন্টারলক বাইপাস করা মানে নিজের সতর্কতা সংকেত বন্ধ করা।","২. প্রোডাকশন বাড়াতে সেন্সর ফোর্স বা জাম্পার লাগাবেন না।","৩. লিখিত অনুমোদন ও মোকাবিলা পরিকল্পনা ছাড়া বাইপাস করবেন না।","৪. বাইপাস চলাকালীন ম্যানুয়াল ওয়াচ ও অতিরিক্ত গ্যাস মনিটরিং রাখুন।","৫. কাজ শেষ হলে সঙ্গে সঙ্গে স্বাভাবিক সেফটি অবস্থায় ফিরিয়ে দিন।"],
+  ["1. Bypassing an alarm or interlock silences your early warning.","2. Never force sensors or fit jumpers just to finish faster.","3. Require written approval and a mitigation plan before overriding.","4. Keep manual watches and extra gas monitoring active during bypass.","5. Restore normal protection immediately once the task ends."],
+  ["१. अलार्म या इंटरलॉक बायपास करना अपनी चेतावनी बंद करना है।","२. काम तेज़ करने के लिए सेंसर फ़ोर्स या जम्पर न लगाएं।","३. लिखित अनुमति और बचाव योजना के बिना बायपास न करें।","४. बायपास के दौरान मैनुअल वॉच और अतिरिक्त गैस निगरानी रखें।","५. काम पूरा होते ही सामान्य सुरक्षा स्थिति बहाल करें।"],
+  ["۱۔ الارم یا انٹرلاک بائی پاس کرنا اپنی وارننگ بند کرنا ہے۔","۲۔ کام تیز کرنے کے لیے سینسر فورس یا جمپر نہ لگائیں۔","۳۔ تحریری اجازت اور بچاؤ کے منصوبے کے بغیر بائی پاس نہ کریں۔","۴۔ بائی پاس کے دوران دستی نگرانی اور اضافی گیس چیک رکھیں۔","۵۔ کام ختم ہوتے ہی عام حفاظتی حالت بحال کریں۔"]
+],
+"Confined Space":[
+  ["১. ট্যাংক বা ম্যানহোলে ঢোকার আগে বাইরে থেকে O2, H2S ও LEL টেস্ট করুন।","২. কূপ বা পকেটের নিচে ভারী গ্যাস জমে থাকতে পারে—শুধু ঢাকনা খোলায় ভরসা করবেন না।","৩. রেসকিউ ট্রাইপড ও হুইঞ্চ ছাড়া ভেতরে প্রবেশ করবেন না।","৪. ভেতরের কর্মীর সাথে নিয়মিত ভয়েস বা রেডিও যোগাযোগ রাখুন।","৫. কেউ অজ্ঞান হলে ভেতরে ঝাঁপ দেবেন না; রেসকিউ টিম ডাকুন।"],
+  ["1. Test O2, H2S, and LEL from outside before breaking plane.","2. Heavy gases settle in sumps—never trust an open hatch alone.","3. Do not enter without a rescue tripod, winch, and retrieval plan.","4. Maintain continuous voice or radio checks with the entrant.","5. Never rush in to rescue a collapsed worker; summon the rescue team."],
+  ["१. टैंक या मैनहोल में जाने से पहले बाहर से O2, H2S और LEL जांचें।","२. गड्ढों में भारी गैस जमा हो सकती है—सिर्फ़ ढक्कन खुलने पर भरोसा न करें।","३. रेस्क्यू ट्राइपॉड और बचाव योजना के बिना अंदर न जाएं।","४. अंदर के व्यक्ति से लगातार आवाज़ या रेडियो संपर्क रखें।","५. कोई बेहोश हो जाए तो खुद न कूदें; रेस्क्यू टीम बुलाएं।"],
+  ["۱۔ ٹینک یا مین ہول میں جانے سے پہلے باہر سے O2، H2S اور LEL چیک کریں۔","۲۔ گڑھوں میں بھاری گیس جمع ہو سکتی ہے؛ صرف ڈھکن کھلنے پر بھروسہ نہ کریں۔","۳۔ ریسکیو ٹرائی پاڈ اور بچاؤ کے منصوبے کے بغیر اندر نہ جائیں۔","۴۔ اندر موجود فرد سے مسلسل آواز یا ریڈیو رابطہ رکھیں۔","۵۔ کوئی بے ہوش ہو جائے تو خود اندر نہ جائیں؛ ریسکیو ٹیم بلائیں۔"]
+],
+"Driving":[
+  ["১. গাড়ি স্টার্ট করার আগেই চালক ও যাত্রীদের সিটবেল্ট নিশ্চিত করুন।","২. হ্যান্ডস-ফ্রি হলেও জটিল ট্রাফিকে কল বা মেসেজ এড়িয়ে চলুন।","৩. সরু সাইট রোড ও অন্ধ বাঁকে হর্ন ও কম গতি বজায় রাখুন।","৪. রিভার্স করার সময় স্পটার বা ক্যামেরা ছাড়া পেছনে যাবেন না।","৫. বৃষ্টির ভেজা রাস্তায় ব্রেকিং দূরত্ব দ্বিগুণ ধরে রাখুন।"],
+  ["1. Confirm seatbelts for every occupant before putting the vehicle in gear.","2. Avoid calls or messages in heavy traffic even with hands-free.","3. Hold low speed and sound caution on blind corners and narrow lanes.","4. Never reverse blindly without a spotter or verified camera view.","5. Double your stopping distance on wet or oil-slicked roads."],
+  ["१. गाड़ी चलाने से पहले चालक और यात्रियों की सीटबेल्ट पक्की करें।","२. व्यस्त ट्रैफ़िक में हैंड्स-फ़्री होने पर भी कॉल या मैसेज से बचें।","३. तंग रास्तों और अंधे मोड़ों पर धीमी गति रखें।","४. स्पॉटर या कैमरे के बिना गाड़ी पीछे न लें।","५. गीली सड़क पर रुकने की दूरी दोगुनी मानकर चलें।"],
+  ["۱۔ گاڑی چلانے سے پہلے ڈرائیور اور مسافروں کی سیٹ بیلٹ یقینی بنائیں۔","۲۔ مصروف ٹریفک میں ہینڈز فری پر بھی کال یا میسج سے گریز کریں۔","۳۔ تنگ راستوں اور اندھے موڑوں پر کم رفتار رکھیں۔","۴۔ اسپاٹر یا کیمرے کے بغیر گاڑی ریورس نہ کریں۔","۵۔ گیلی سڑک پر رکنے کا فاصلہ دگنا رکھیں۔"]
+],
+"Energy Isolation":[
+  ["১. ব্রেকার অফ করাই যথেষ্ট নয়—নিজের পার্সোনাল লক (LOTO) লাগান।","২. স্টার্ট বাটন চেপে 'Try/Test' করে জিরো এনার্জি নিশ্চিত করুন।","৩. হাইড্রোলিক ও নিউম্যাটিক লাইনের অবশিষ্ট চাপ নিরাপদে ছাড়ুন।","৪. ক্যাপাসিটর বা ব্যাটারি ব্যাংক থাকলে ডিসচার্জ ও গ্রাউন্ড যাচাই করুন।","৫. গ্রুপ লকের ক্ষেত্রে প্রতিটি কর্মীর আলাদা লক থাকা চাই।"],
+  ["1. Switching off is not isolation—apply your personal LOTO lock.","2. Perform a try/test start check to confirm zero energy.","3. Bleed trapped hydraulic, pneumatic, and spring energy safely.","4. Verify discharge and earthing on capacitors or battery banks.","5. In group work, every exposed worker needs their own lock."],
+  ["१. केवल स्विच ऑफ़ काफ़ी नहीं—अपना पर्सनल LOTO लॉक लगाएं।","२. ट्राई/टेस्ट करके शून्य ऊर्जा की पुष्टि करें।","३. हाइड्रोलिक, न्यूमैटिक और स्प्रिंग का बचा दबाव सुरक्षित निकालें।","४. कैपेसिटर या बैटरी बैंक में डिस्चार्ज व अर्थिंग जांचें।","५. ग्रुप काम में हर व्यक्ति का अपना लॉक होना चाहिए।"],
+  ["۱۔ صرف آف کرنا کافی نہیں؛ اپنا ذاتی LOTO لاک لگائیں۔","۲۔ ٹرائی/ٹیسٹ کے ذریعے صفر توانائی کی تصدیق کریں۔","۳۔ ہائیڈرولک، نیومیٹک اور اسپرنگ کا دباؤ محفوظ طریقے سے خارج کریں۔","۴۔ کیپسیٹر یا بیٹری بینک میں ڈسچارج اور ارتھنگ چیک کریں۔","۵۔ گروپ کام میں ہر کارکن کا اپنا لاک ہونا ضروری ہے۔"]
+],
+"Hot Work":[
+  ["১. স্পার্ক ছিটকে যাওয়ার আগে ১০ মিটারের মধ্যে দাহ্য তরল ও কাগজ সরান।","২. ড্রেন, ক্যাবল ট্রে ও ফাটলগুলো ফায়ার ব্ল্যাঙ্কেট দিয়ে সিল করুন।","৩. গ্যাস সিলিন্ডারে ফ্ল্যাশব্যাক অ্যারেস্টার লাগানো আছে কি না দেখুন।","৪. হট ওয়ার্ক শেষে অন্তত ৩০–৬০ মিনিট ফায়ার ওয়াচ সক্রিয় রাখুন।","৫. তরলভর্তি বা পুরোনো কেমিক্যাল ড্রামে সরাসরি কাটিং/ওয়েল্ডিং করবেন না।"],
+  ["1. Clear flammables, rags, and dry brush within the spark radius.","2. Seal drains, cable trenches, and gaps with fire-rated blankets.","3. Verify flashback arrestors are fitted on fuel and oxygen lines.","4. Keep the fire watch active for 30–60 minutes after welding stops.","5. Never cut or weld drums or tanks with unknown residue."],
+  ["१. चिंगारी के दायरे से ज्वलनशील तरल, कपड़े और कचरा हटाएं।","२. नालियों, केबल ट्रे और दरारों को फ़ायर ब्लैंकेट से ढकें।","३. गैस लाइनों पर फ़्लैशबैक अरेस्टर की जांच करें।","४. काम रुकने के बाद ३०–६० मिनट तक फ़ायर वॉच रखें।","५. अवशेष वाले ड्रम या टैंक पर वेल्डिंग या कटिंग न करें।"],
+  ["۱۔ چنگاری کے دائرے سے آتش گیر مائع، کپڑے اور کچرا ہٹائیں۔","۲۔ نالیوں، کیبل ٹرے اور دراڑوں کو فائر بلینکٹ سے ڈھانپیں۔","۳۔ گیس لائنوں پر فلیش بیک اریسٹر چیک کریں۔","۴۔ کام ختم ہونے کے بعد ۳۰ سے ۶۰ منٹ تک فائر واچ رکھیں۔","۵۔ باقیات والے ڈرم یا ٹینک پر ویلڈنگ یا کٹنگ نہ کریں۔"]
+],
+"Line of Fire":[
+  ["১. ঝুলন্ত লোড, বুমের নিচে বা টার্নিং রেডিয়াসের ভেতরে দাঁড়াবেন না।","২. ফ্ল্যাঞ্জ বোল্ট খোলার সময় স্প্রে শিল্ড ও শরীরের কোণ ঠিক রাখুন।","৩. টানটান তার, উইঞ্চ কেবল বা স্ন্যাপ-ব্যাক জোন থেকে দূরে থাকুন।","৪. গ্রাইন্ডিং ডিস্ক ভাঙলে টুকরো কোন দিকে ছিটকাতে পারে তা ভাবুন।","৫. কাজের আগে নিরাপদ সরে যাওয়ার (escape) পথ খোলা রাখুন।"],
+  ["1. Stay clear of suspended loads, boom swing arcs, and pinch points.","2. Angle your body and use shields when cracking pressurized flanges.","3. Keep out of snap-back zones near tensioned ropes and winches.","4. Anticipate wheel-burst trajectories during grinding or cutting.","5. Keep an unobstructed escape route before starting any task."],
+  ["१. लटके लोड, बूम के घूमने के दायरे और पिंच पॉइंट से दूर रहें।","२. प्रेशर वाले फ़्लैंज खोलते समय शील्ड और सुरक्षित कोण रखें।","३. खिंची रस्सियों और विंच के स्नैप-ব্যাক ज़ोन से बचें।","४. ग्राइंडिंग में डिस्क टूटने की संभावित दिशा समझें।","५. काम से पहले निकलने का रास्ता खुला रखें।"],
+  ["۱۔ لٹکے لوڈ، بوم کے گھومنے کے دائرے اور پنچ پوائنٹس سے دور رہیں۔","۲۔ پریشر والے فلینج کھولتے وقت شیلڈ اور محفوظ زاویہ رکھیں۔","۳۔ کھنچی رسیوں اور ونچ کے اسنیپ بیک زون سے بچیں۔","۴۔ گرائنڈنگ میں ڈسک ٹوٹنے کا ممکنہ رخ سمجھیں۔","۵۔ کام سے پہلے نکلنے کا راستہ کھلا رکھیں۔"]
+],
+"Safe Mechanical Lifting":[
+  ["১. স্লিংয়ের WLL ও কোণ (angle) হিসাব করে লোডের ওজন মেলান।","২. ধারালো কোণায় স্লিং কাটা ঠেকাতে সফট প্যাডিং ব্যবহার করুন।","৩. আউটরিগার প্যাড নরম মাটিতে ধসছে কি না লিফটের আগেই দেখুন।","৪. ট্যাগ লাইন ব্যবহার করুন; হাত দিয়ে লোড ঠেলে স্থির করবেন না।","৫. দমকা বাতাস বা বজ্রপাতের সতর্কতায় লিফট সাথে সাথে স্থগিত করুন।"],
+  ["1. Match load weight against sling WLL and rigging angles.","2. Use corner protectors so sharp edges do not sever web slings.","3. Check outrigger cribbing on soft ground before taking weight.","4. Control loads with tag lines—never push a swinging load by hand.","5. Suspend lifting immediately in high gusts or lightning alerts."],
+  ["१. लोड के वज़न के अनुसार स्लिंग WLL और कोण जांचें।","२. तेज़ किनारों पर स्लिंग बचाने के लिए पैडिंग लगाएं।","३. उठाने से पहले नरम ज़मीन पर आउट्रिगर पैड जांचें।","४. टैग लाइन का उपयोग करें; हाथ से झूलता लोड न रोकें।","५. तेज़ हवा या बिजली चमकने पर लिफ़्ट रोक दें।"],
+  ["۱۔ لوڈ کے وزن کے مطابق سلنگ WLL اور زاویہ چیک کریں۔","۲۔ تیز کناروں پر سلنگ بچانے کے لیے پیڈنگ لگائیں۔","۳۔ اٹھانے سے پہلے نرم زمین پر آؤٹ ٹرگر پیڈ چیک کریں۔","۴۔ ٹیگ لائن استعمال کریں؛ ہاتھ سے جھولتا لوڈ نہ روکیں۔","۵۔ تیز ہوا یا بجلی چمکنے پر لفٹ روک دیں۔"]
+],
+"Work Authorisation":[
+  ["১. মৌখিক আশ্বাসে নয়—সাইটে বৈধ পারমিট (PTW) যাচাই করে কাজ শুরু করুন।","২. SIMOPS দেখুন: পাশের টিমের কাজ আপনার এলাকায় ঝুঁকি তৈরি করছে কি না।","৩. পারমিটের মেয়াদ শেষ হলে কাজ থামিয়ে রিনিউ বা ক্লোজ করুন।","৪. টুলবক্স টকে জরুরি নম্বর ও অ্যাসেম্বলি পয়েন্ট সবাইকে মনে করান।","৫. জটিল কাজে JSA/TRA-এর প্রতিটি ধাপ ফিল্ডে মিলিয়ে নিন।"],
+  ["1. Verify a signed PTW at the jobsite—never act on verbal instructions.","2. Check SIMOPS so nearby contractors do not create conflicting hazards.","3. Stop and re-authorize when permit hours expire or scope shifts.","4. Confirm emergency numbers and muster points during the toolbox talk.","5. Walk down JSA/TRA controls against actual field conditions."],
+  ["१. मौखिक बात पर नहीं—साइट पर मान्य PTW देखकर काम शुरू करें।","२. SIMOPS जांचें कि पास के काम से नया ख़तरा तो नहीं है।","३. परमिट समाप्त होने या काम बदलने पर रुकें और नवीनीकरण करें।","४. टूलबॉक्स टॉक में आपात नंबर और मस्टर पॉइंट दोहराएं।","५. JSA/TRA के बचाव वास्तविक जगह से मिलाएं।"],
+  ["۱۔ زبانی بات پر نہیں؛ سائٹ پر درست PTW دیکھ کر کام شروع کریں۔","۲۔ SIMOPS چیک کریں کہ قریبی کام سے نیا خطرہ تو نہیں۔","۳۔ پرمٹ ختم ہونے یا کام بدلنے پر رکیں اور تجدید کرائیں۔","۴۔ ٹول باکس ٹاک میں ہنگامی نمبر اور مسٹر پوائنٹ دہرائیں۔","۵۔ JSA/TRA کے اقدامات اصل جگہ سے ملائیں۔"]
+],
+"Working at Height":[
+  ["১. ডাবল ল্যানইয়ার্ড বা রেট্র্যাক্টেবল দিয়ে স্থানান্তরের সময়ও ১০০% টাই-অফ রাখুন।","২. অ্যাঙ্কর পয়েন্টের নিচে নয়—সমান বা উঁচুতে নির্বাচন করলে ফল ক্লিয়ারেন্স বাঁচে।","৩. স্ক্যাফোল্ড ট্যাগ সবুজ ও গার্ডরেইল/টো-বোর্ড সম্পূর্ণ কি না দেখুন।","৪. রেঞ্চ, বোল্ট ও ফোন টুল-ল্যানইয়ার্ডে বেঁধে রাখুন যাতে নিচে না পড়ে।","৫. সাসপেনশন ট্রমা মোকাবিলায় উদ্ধার পরিকল্পনা প্রস্তুত রাখুন।"],
+  ["1. Keep 100% tie-off with twin lanyards or SRLs even while crossing.","2. Choose anchors at or above D-ring height to preserve fall clearance.","3. Confirm a current scaffold tag plus intact guardrails and toe-boards.","4. Tether wrenches, fasteners, and radios so dropped tools cannot strike below.","5. Verify a rescue plan for suspension trauma before climbing."],
+  ["१. ट्विन लैनयार्ड या SRL से चलते समय भी १००% टाई-ऑफ़ रखें।","२. एंकर डी-रिंग के बराबर या ऊपर रखें ताकि फ़ॉल क्लीयरेंस रहे।","३. हरी स्कैफ़ोल्ड टैग, रेलिंग और टो-बोर्ड पूरे होने की जांच करें।","४. औज़ार और फ़ोन बांधकर रखें ताकि नीचे न गिरें।","५. सस्पेंशन ट्रॉमा के लिए बचाव योजना तैयार रखें।"],
+  ["۱۔ ٹوئن لین یارڈ یا SRL سے حرکت کرتے وقت بھی ۱۰۰٪ ٹائی آف رکھیں۔","۲۔ اینکر ڈی رنگ کے برابر یا اوپر رکھیں تاکہ فال کلیئرنس رہے۔","۳۔ ہرا اسکیفولڈ ٹیگ، ریلنگ اور ٹو بورڈ مکمل ہونے کی جانچ کریں۔","۴۔ اوزار اور فون باندھ کر رکھیں تاکہ نیچے نہ گریں۔","۵۔ سسپنشن ٹراما کے لیے ریسکیو پلان تیار رکھیں۔"]
+],
+"Stop Work Authority":[
+  ["১. ঝুঁকি দেখলে অনুমতির অপেক্ষা না করে সাথে সাথে কাজ থামান।","২. কাজ থামানো কারও বিরুদ্ধে অভিযোগ নয়—এটি জীবন বাঁচানোর অধিকার।","৩. কেউ কাজ থামালে তর্ক না করে যৌথভাবে সমাধান খুঁজুন।","৪. সমস্যা সমাধান ও সাইন-অফ না হওয়া পর্যন্ত পুনরায় চালু করবেন না।","৫. নিরাপদ হস্তক্ষেপের অভিজ্ঞতা টিম মিটিংয়ে শেয়ার করুন।"],
+  ["1. Stop the task immediately on spotting a hazard—do not wait for sign-off.","2. Stopping work is a life-saving right, not a personal complaint.","3. Thank anyone who pauses a job and resolve the hazard together.","4. Do not restart until controls are verified and signed off.","5. Share stop-work lessons openly so peers learn without fear."],
+  ["१. ख़तरा दिखते ही तुरंत काम रोकें—मंज़ूरी का इंतज़ार न करें।","२. काम रोकना शिकायत नहीं, जीवन बचाने का अधिकार है।","३. कोई काम रोके तो बहस के बजाय मिलकर समाधान निकालें।","४. सुधार और पुष्टि होने तक काम दोबारा शुरू न करें।","५. बिना डर के सीखे गए सबक टीम से साझा करें।"],
+  ["۱۔ خطرہ نظر آتے ہی فوراً کام روکیں؛ منظوری کا انتظار نہ کریں۔","۲۔ کام روکنا شکایت نہیں بلکہ جان بچانے کا حق ہے۔","۳۔ کوئی کام روکے تو بحث کے بجائے مل کر حل نکالیں۔","۴۔ اصلاح اور تصدیق تک کام دوبارہ شروع نہ کریں۔","۵۔ بغیر خوف کے سیکھے گئے سبق ٹیم سے بانٹیں۔"]
+],
+"Helmet":[
+  ["১. শেলের ভেতরের সাসপেনশন স্ট্র্যাপ মাথা ও শেলের মাঝে গ্যাপ রাখে।","২. চিন স্ট্র্যাপ বাঁধা না থাকলে পড়ে গেলে হেলমেট খুলে যাবে।","৩. হেলমেটের ভেতরে স্টিকার, তেল বা সলভেন্ট লাগিয়ে শেল দুর্বল করবেন না।","৪. ভারী আঘাত বা ক্ষয় দেখা গেলে মেয়াদ বাকি থাকলেও বদলে ফেলুন।","৫. সূর্যের তাপে ড্যাশবোর্ডে ফেলে রাখলে প্লাস্টিক ভঙ্গুর হয়।"],
+  ["1. Internal suspension straps preserve the gap that absorbs impact.","2. An unfastened chin strap lets the helmet fly off during a fall.","3. Avoid solvents, paints, or harsh adhesives that weaken the shell.","4. Retire a helmet after any heavy blow even before its expiry date.","5. Prolonged dashboard heat degrades polycarbonate shells faster."],
+  ["१. अंदरूनी सस्पेंशन स्ट्रैप सिर और शेल के बीच गैप बनाए रखता है।","२. चिन स्ट्रैप न हो तो गिरने पर हेलमेट निकल जाएगा।","३. शेल को कमज़ोर करने वाले सॉल्वेंट या रंग न लगाएं।","४. भारी चोट लगने पर एक्सपायरी से पहले भी हेलमेट बदलें।","५. तेज़ धूप और डैशबोर्ड की गर्मी से शेल खराब होता है।"],
+  ["۱۔ اندرونی سسپنشن اسٹریپ سر اور شیل کے درمیان فاصلہ رکھتا ہے۔","۲۔ چن اسٹریپ نہ ہو تو گرنے پر ہیلمٹ اتر جائے گا۔","۳۔ شیل کمزور کرنے والے سالوینٹس یا رنگ نہ لگائیں۔","۴۔ شدید چوٹ لگنے پر میعاد سے پہلے بھی ہیلمٹ بدلیں۔","۵۔ تیز دھوپ اور ڈیش بورڈ کی گرمی شیل خراب کرتی ہے۔"]
+],
+"Safety Goggles":[
+  ["১. ডাইরেক্ট ভেন্ট গগলস কেমিক্যাল ছিটায় নয়—ইনডাইরেক্ট ভেন্ট বেছে নিন।","২. অ্যান্টি-ফগ কোটিং বাঁচাতে গগলস শুকনো কাপড়ে ঘষে পরিষ্কার করবেন না।","৩. সাধারণ চশমার ওপর পরলে ফ্রেমে ফাঁক তৈরি হয়ে ধুলা ঢুকতে পারে।","৪. লেন্সে গভীর আঁচড় পড়লে আলো ছড়িয়ে দৃষ্টি বিভ্রম ঘটে।","৫. ব্যবহার শেষে কেসে রাখুন যাতে চাপ লেগে বেঁকে না যায়।"],
+  ["1. Choose indirect-vented goggles for liquid splashes rather than direct vents.","2. Rinse grit first instead of dry-rubbing anti-fog lenses.","3. Watch for gaps over prescription glasses that let dust bypass.","4. Replace deeply scratched lenses that scatter glare and distort vision.","5. Store in a hard case so straps and frames do not warp."],
+  ["१. तरल छींटों के लिए डायरेक्ट नहीं, इनडायरेक्ट वेंट गॉगल्स चुनें।","२. एंटी-फ़ॉग लेंस को सूखा न रगड़ें; पहले धोएं।","३. सामान्य चश्मे के ऊपर पहनने पर किनारे से धूल जा सकती है।","४. गहरी खरोंच वाले लेंस से चकाचौंध बढ़ती है।","५. आकार बचाने के लिए केस में रखें।"],
+  ["۱۔ مائع چھینٹوں کے لیے ڈائریکٹ نہیں، ان ڈائریکٹ وینٹ چشمہ لیں۔","۲۔ اینٹی فوگ لینس خشک نہ رگڑیں؛ پہلے دھوئیں۔","۳۔ عام چشمے کے اوپر پہننے پر کنارے سے گرد جا سکتی ہے۔","۴۔ گہری خراش والے لینس سے روشنی پھیلتی ہے۔","۵۔ شکل برقرار رکھنے کے لیے کیس میں رکھیں۔"]
+],
+"Ear Protection":[
+  ["১. ফোম ইয়ারপ্লাগ আঙুলে রোল করে কানের খাল টেনে সোজা করে বসান।","২. খুলে রাখার প্রতি মিনিট গড় শব্দের সুরক্ষা মারাত্মকভাবে কমিয়ে দেয়।","৩. চশমার আর্ম ইয়ারমাফ কুশনে ফাঁক তৈরি করলে শব্দ ঢুকে পড়ে।","৪. ডাবল প্রোটেকশন (প্লাগ + মাফ) অত্যন্ত উচ্চ শব্দে কাজে লাগে।","৫. ফাটা বা শক্ত কুশন থাকলে সঙ্গে সঙ্গে নতুন কুশন লাগান।"],
+  ["1. Roll foam plugs tightly and pull the pinna up and back for a seal.","2. Even brief removal slashes your effective noise attenuation.","3. Thick temple arms can break earmuff seals and leak sound.","4. Pair plugs with earmuffs when exposure exceeds high-noise thresholds.","5. Swap hardened or split cushions immediately."],
+  ["१. फ़ोम प्लग को रोल करके कान खींचते हुए सही सील बनाएं।","२. थोड़ी देर भी हटाने से शोर से बचाव काफ़ी कम हो जाता है।","३. मोटे चश्मे की डंडी से ईयरमफ़ की सील टूट सकती है।","४. बहुत तेज़ शोर में प्लग और मफ़ दोनों लगाएं।","५. सख़्त या फटे कुशन तुरंत बदलें।"],
+  ["۱۔ فوم پلگ رول کر کے کان کھینچتے ہوئے درست سیل بنائیں۔","۲۔ تھوڑی دیر بھی ہٹانے سے شور کا تحفظ کافی کم ہو جاتا ہے۔","۳۔ موٹے چشمے کی ڈنڈی سے ایئر مف کی سیل ٹوٹ سکتی ہے۔","۴۔ شدید شور میں پلگ اور مف دونوں استعمال کریں۔","۵۔ سخت یا پھٹے کشن فوراً تبدیل کریں۔"]
+],
+"Respirator / Mask":[
+  ["১. ধুলা (P/N), অ্যাসিড গ্যাস বা অর্গানিক ভেপার অনুযায়ী কার্টিজ মেলান।","২. মুখের দাড়ি রেসপিরেটরের রাবার সিলের নিচে ফাঁক তৈরি করে।","৩. প্রতিবার পরার পর পজিটিভ ও নেগেটিভ প্রেসার সিল চেক করুন।","৪. রেসপিরেটর গন্ধ বা স্বাদ টের পেলে সাথে সাথে কার্টিজ বদলান।","৫. জীবাণুমুক্ত সিল করা ব্যাগে রাখুন; বাতাসে খোলা ফেলে রাখবেন না।"],
+  ["1. Match cartridges to the exact hazard—particulates, organics, or acid gas.","2. Facial hair under the seal prevents a reliable airtight fit.","3. Run positive- and negative-pressure seal checks every time you don it.","4. Exit and replace cartridges at the first sign of breakthrough odor.","5. Store in a sealed clean bag rather than hanging in contaminated air."],
+  ["१. धूल, ऑर्गेनिक वेपर या एसिड गैस के हिसाब से कार्ट्रिज चुनें।","२. सील के नीचे दाढ़ी होने से हवा लीक हो सकती है।","३. हर बार पहनने पर पॉज़िटिव और नेगेटिव सील जांचें।","४. गंध या स्वाद आते ही कार्ट्रिज बदलें।","५. दूषित हवा में लटकाने के बजाय बंद बैग में रखें।"],
+  ["۱۔ گرد، آرگینک ویپر یا ایسڈ گیس کے مطابق کارٹریج منتخب کریں۔","۲۔ سیل کے نیچے داڑھی ہونے سے ہوا لیک ہو سکتی ہے۔","۳۔ ہر بار پہننے پر پازیٹو اور نیگیٹو سیل چیک کریں۔","۴۔ بو یا ذائقہ محسوس ہوتے ہی کارٹریج بدلیں۔","۵۔ آلودہ ہوا میں لٹکانے کے بجائے بند بیگ میں رکھیں۔"]
+],
+"Gloves":[
+  ["১. ড্রিল, লেদ বা বেল্টের কাছে ঢিলা কাফ গ্লাভস টেনে নিতে পারে।","২. কাজের ঝুঁকি অনুযায়ী কাট, তাপ বা কেমিক্যাল রেটিং বেছে নিন।","৩. গ্লাভসের ভেতর তরল ঢুকলে ধুয়ে শুকিয়ে তারপর পরুন।","৪. পাতলা ডিসপোজেবল গ্লাভস দিয়ে ধারালো ধাতু ধরবেন না।","৫. গ্লাভস পরা অবস্থাতেও হাতের অবস্থান পিঞ্চ পয়েন্ট থেকে দূরে রাখুন।"],
+  ["1. Loose cuffs can snag and pull hands into drills, lathes, or rollers.","2. Match EN/ANSI cut, heat, or chemical ratings to the actual task.","3. Flush and dry inside liners if liquids ever breach the cuff.","4. Never handle sheet metal or burrs in thin examination gloves.","5. Keep fingers clear of pinch points even when gloved."],
+  ["१. ड्रिल या रोलर के पास ढीले कफ़ मशीन में फंस सकते हैं।","२. काम के अनुसार कट, गर्मी या केमिकल रेटिंग चुनें।","३. अंदर तरल जाए तो धोकर सुखाकर ही पहनें।","४. पतले दस्तानों से तेज़ धार वाली चादर न पकड़ें।","५. दस्ताने पहनकर भी पिंच पॉइंट से दूर रहें।"],
+  ["۱۔ ڈرل یا رولر کے پاس ڈھیلے کف مشین میں پھنس سکتے ہیں۔","۲۔ کام کے مطابق کٹ، گرمی یا کیمیکل ریٹنگ منتخب کریں۔","۳۔ اندر مائع جائے تو دھو کر خشک کر کے پہنیں۔","۴۔ پتلے دستانوں سے تیز دھار چادر نہ پکڑیں۔","۵۔ دستانے پہن کر بھی پنچ پوائنٹس سے دور رہیں۔"]
+],
+"Safety Shoes":[
+  ["১. স্টিল বা কম্পোজিট টো-ক্যাপ ভারী আঘাতে আঙুল চাপা ঠেকায়।","২. খোলা লেস সিঁড়ি বা গ্র্যাটিংয়ে আটকে হোঁচট খাওয়াতে পারে।","৩. তেল ও গ্রিজের কাজে অ্যান্টি-স্লিপ আউটসোল জরুরি।","৪. পেরেক বা স্ক্র্যাপের এলাকায় পাংচার-রেজিস্ট্যান্ট মিডসোল দেখুন।","৫. ভেজা জুতা রাতে ভেন্টেড জায়গায় শুকিয়ে পরুন।"],
+  ["1. Steel or composite toe caps protect toes from crushing impacts.","2. Loose laces can catch on stairs or grating and cause trips.","3. Prioritize slip-resistant treads where oils or coolants spill.","4. Look for puncture-resistant midsoles around nails and scrap.","5. Air-dry soaked boots away from direct heat sources."],
+  ["१. स्टील या कंपोज़िट टो-कैप भारी चोट से उंगलियां बचाता है।","२. ढीले लेस सीढ़ी या ग्रैटिंग में फंस सकते हैं।","३. तेल या कूलेंट वाली जगह पर एंटी-स्लिप सोल चुनें।","४. कील व स्क्रैप के लिए पंचर-रेज़िस्टेंट सोल देखें।","५. भीगे जूते सीधी आग के बिना सुखाएं।"],
+  ["۱۔ اسٹیل یا کمپوزٹ ٹو کیپ بھاری چوٹ سے انگلیاں بچاتی ہے۔","۲۔ ڈھیلے لیس سیڑھی یا گریٹنگ میں پھنس سکتے ہیں۔","۳۔ تیل یا کولنٹ والی جگہ اینٹی سلپ سول منتخب کریں۔","۴۔ کیل اور اسکریپ کے لیے پنکچر ریزسٹنٹ سول دیکھیں۔","۵۔ گیلے جوتے براہِ راست آگ کے بغیر سکھائیں۔"]
+],
+"Hi-Vis Vest":[
+  ["১. রিফ্লেক্টিভ স্ট্রিপ হেডলাইটের আলো ফিরিয়ে রাতের দৃশ্যমানতা বাড়ায়।","২. ফর্কলিফট ও ডাম্পার জোনে ধুলা বা কাদায় ঢেকে গেলে কাজ কমে।","৩. ব্রেক-অ্যাওয়ে ফিচার থাকলে ঘূর্ণায়মান অংশে আটকালে খুলে যায়।","৪. ব্যাকপ্যাক বা লম্বা কোটের নিচে ঢেকে পরবেন না।","৫. ফ্লুরোসেন্ট রঙ ফিকে হলে নতুন ভেস্ট নিন।"],
+  ["1. Retroreflective bands bounce headlights back for night visibility.","2. Mud or dust over stripes cancels out high-visibility protection.","3. Break-away panels release if caught near moving equipment.","4. Do not hide the vest under backpacks or long outer coats.","5. Replace faded fluorescent fabric that no longer stands out."],
+  ["१. रिफ़्लेक्टिव पट्टियां हेडलाइट की रोशनी से रात में दिखने में मदद करती हैं।","२. कीचड़ या धूल से पट्टियां ढकने पर सुरक्षा घटती है।","३. ब्रेक-अवे डिज़ाइन फंसने पर जल्दी अलग हो सकता है।","४. बैग या लंबे कोट के नीचे न छिपाएं।","५. फीका पड़ने पर जैकेट बदलें।"],
+  ["۱۔ ریفلیکٹیو پٹیاں ہیڈلائٹ کی روشنی سے رات میں نظر آتی ہیں۔","۲۔ کیچڑ یا گرد سے پٹیاں ڈھکنے پر تحفظ کم ہوتا ہے۔","۳۔ بریک اوے ڈیزائن پھنسنے پر جلد الگ ہو سکتا ہے۔","۴۔ بیگ یا لمبے کوٹ کے نیچے نہ چھپائیں۔","۵۔ رنگ اڑنے پر جیکٹ تبدیل کریں۔"]
+],
+"Full Body Harness":[
+  ["১. লেগ, চেস্ট ও শোল্ডার স্ট্র্যাপ ঠিকমতো টাইট করে স্ল্যাক কমান।","২. ডর্সাল (পিঠের) D-রিং ফল অ্যারেস্টে এবং সাইড রিং পজিশনিংয়ে থাকে।","৩. পড়ে গেলে নিচে কতটা ক্লিয়ারেন্স লাগবে তা আগে হিসাব করুন।","৪. ফল অ্যারেস্টে পড়া হারনেস আর ব্যবহার করবেন না—রিজেক্ট করুন।","৫. দাগ, কেমিক্যাল পোড়া বা ছেঁড়া সেলাই দেখলে বাতিল করুন।"],
+  ["1. Snug leg, chest, and shoulder straps limit dangerous slack.","2. Use the dorsa
