@@ -734,13 +734,13 @@ const R=[{"img": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAMAAAAJ
 const $=id=>document.getElementById(id),bn=n=>n.toLocaleString('bn-BD'),done=new Set();
 let cur=0,timer;
 R.forEach((r,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',r.en);b.innerHTML=`<img src="${r.img}" alt=""><i>✓</i>`;b.onclick=()=>open(i);$('grid').appendChild(b)});
-function count(){$('count').textContent=`পড়া হয়ছ: ${bn(done.size)} / ${bn(9)}`}
+function count(){$('count').textContent=`Read: ${bn(done.size)} / ${bn(9)}`}
 function open(i){clearInterval(timer);cur=i;const r=R[i];$('book').style.display='flex';
 const p=$('page');p.style.animation='none';p.offsetWidth;p.style.animation='';p.scrollTop=0;
 $('pi').src=r.img;$('pb').textContent=r.bn;$('pe').textContent=r.en;
 for(const k of ['rb','re'])$(k).innerHTML=r[k].map(t=>`<li>${t}</li>`).join('');
 let left=done.has(i)?0:60;
-const show=()=>{$('fill').style.width=(60-left)/60*100+'%';$('time').textContent=left?`Balance: ${bn(left)} সেকেন্ড`:'পড়া সম্পন্ন';
+const show=()=>{$('fill').style.width=(60-left)/60*100+'%';$('time').textContent=left?`Balance: ${bn(left)} Second`:'Read';
 $('next').disabled=left>0||i==8;$('prev').disabled=i==0;if(!left){done.add(i);$('grid').children[i].classList.add('done');count()}};
 show();if(left)timer=setInterval(()=>{if(document.hidden)return;left--;show();if(!left)clearInterval(timer)},1000)}
 function shut(){clearInterval(timer);$('book').style.display='none'}
